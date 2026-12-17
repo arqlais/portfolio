@@ -157,23 +157,29 @@ secoes:
       legenda: estudos de caso
     - imagem: /assets/img/estudantes/aurora-prancha-3.webp
       legenda: projeto
+  - nome: Casa Woodora
+    credito: estrutura em madeira · 2 pranchas
+    imagens:
+    - imagem: /assets/img/estudantes/prancha-woodora-1.webp
+      legenda: arquitetura e detalhes
+    - imagem: /assets/img/estudantes/prancha-woodora-2.webp
+      legenda: estrutura e elevações
+  - nome: Pavilhão em bambu
+    credito: estrutura e corte detalhado
+    imagens:
+    - imagem: /assets/img/estudantes/prancha-pavilhao.webp
+      legenda: estrutura e corte detalhado
   - nome: Fundação Casa
     credito: prancha 90×120 · Fabrine C.
     imagens:
     - imagem: /assets/img/estudantes/prancha-fundacao.webp
       legenda: prancha final
   - nome: Habitação multifamiliar
-    credito: Maria J.
+    credito: diagramação · Maria J.
     imagens:
-    - imagem: /assets/img/projetos/habitacao-02.webp
-      legenda: implantação
-    - imagem: /assets/img/projetos/habitacao-03.webp
-      legenda: planta humanizada
-    - imagem: /assets/img/projetos/habitacao-01.webp
-      legenda: elevação
-    - imagem: /assets/img/projetos/habitacao-04.webp
-      legenda: elevação
-    fiz: modelagem 3D e imagens das pranchas
+    - imagem: /assets/img/estudantes/prancha-habitacao-completa.webp
+      legenda: prancha completa
+    fiz: diagramação da prancha (o projeto, a modelagem e as imagens são da aluna)
     softwares:
     - SketchUp
   - nome: Mirante e nascente
@@ -195,6 +201,51 @@ secoes:
   curto: pranchas
   frase: a banca entende de primeira
   icone: prancha
+- id: diagramas
+  tipo: diagramas
+  chamada: diagramas
+  titulo: ideias que se *explicam*
+  texto: 'evolução da forma, estrutura, fluxos e números: o projeto entendido num olhar.'
+  botao: quero diagramas pro meu TCC
+  fiz: 'diagramas e infográficos: ilustração, ícones e diagramação'
+  softwares:
+  - SketchUp
+  - Illustrator
+  - Canva
+  curto: diagramas
+  frase: o projeto entendido num olhar
+  icone: cubo
+  projetos:
+  - nome: evolução da forma
+    credito: do terreno ao volume, passo a passo
+    imagens:
+    - imagem: /assets/img/estudantes/diag-evolucao-prancha.webp
+      legenda: evolução da forma
+  - nome: diagrama estrutural
+    credito: como o prédio se monta
+    imagens:
+    - imagem: /assets/img/estudantes/diag-estrutural.webp
+      legenda: diagrama estrutural
+  - nome: programa e fluxos
+    credito: ambientes, áreas e percursos
+    imagens:
+    - imagem: /assets/img/estudantes/diag-fluxos.webp
+      legenda: programa e fluxos
+  - nome: o projeto em números
+    credito: infográfico de índices
+    imagens:
+    - imagem: /assets/img/estudantes/diag-numeros.webp
+      legenda: o projeto em números
+  - nome: partido
+    credito: os conceitos em ícones
+    imagens:
+    - imagem: /assets/img/estudantes/diag-partido.webp
+      legenda: partido
+  - nome: paleta de materiais
+    credito: do ripado ao jardim
+    imagens:
+    - imagem: /assets/img/estudantes/diag-materiais.webp
+      legenda: paleta de materiais
 - id: slides
   tipo: slides
   chamada: slides de apresentação

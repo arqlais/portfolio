@@ -31,7 +31,8 @@ permalink: /arquitetos/
     <div class="guide-row">
       <a href="#detalhamento">{% include icone.html nome="lapis" %}detalhamento</a>
       <a href="#ia">{% include icone.html nome="imagem" %}render com IA</a>
-      <a href="#vray">{% include icone.html nome="cubo" %}V-Ray</a>
+      <a href="#modelagem">{% include icone.html nome="cubo" %}modelagem 3D</a>
+      <a href="#vray">{% include icone.html nome="imagem" %}V-Ray</a>
       <a href="#book">{% include icone.html nome="maleta" %}book de vendas</a>
       <a href="#servicos">{% include icone.html nome="cubo" %}serviços</a>
       <a href="#como">{% include icone.html nome="check" %}como funciona</a>
@@ -62,6 +63,16 @@ permalink: /arquitetos/
       <p class="sub">{{ aq.projetos_titulo | remove: '*' | escape }} <span>{{ aq.projetos.size }} projetos</span></p>
       {% include projetos.html lista=aq.projetos id="arq" %}
       <a class="next" href="#book">próximo: <span>book de vendas</span>{% include icone.html nome="seta" %}</a>
+    </section>
+
+    <!-- MODELAGEM -->
+    <section class="sec" id="modelagem">
+      <div class="sec-head">
+        <span class="step"><b>✦</b>{{ aq.modelagem_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=aq.modelagem_titulo %}</h2>
+        <p>{{ aq.modelagem_texto | escape }}</p>
+      </div>
+      {% include projetos.html lista=aq.modelagem_projetos id="modelagem" %}
     </section>
 
     <!-- V-RAY -->

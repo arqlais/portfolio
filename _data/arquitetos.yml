@@ -439,3 +439,44 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
+
+modelagem_chamada: modelagem 3D
+modelagem_titulo: o projeto em *3D*
+modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, pronto pra virar imagem.
+modelagem_projetos:
+- nome: Casa com pé-direito duplo
+  credito: living, cozinha e gourmet
+  arquiteto: Carol F.
+  imagens:
+  - imagem: /assets/img/projetos/modelagem-carol-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-05.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-06.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-07.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-carol-08.webp
+    legenda: ''
+  fiz: modelagem 3D completa no SketchUp (mobiliário, materiais e iluminação)
+  softwares:
+  - SketchUp
+- nome: Living e jantar
+  credito: apartamento
+  arquiteto: Cristina L.
+  imagens:
+  - imagem: /assets/img/projetos/modelagem-cristina-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-cristina-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-cristina-03.webp
+    legenda: ''
+  fiz: modelagem 3D completa no SketchUp (mobiliário, materiais e iluminação)
+  softwares:
+  - SketchUp

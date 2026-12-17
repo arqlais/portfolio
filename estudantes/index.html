@@ -42,7 +42,7 @@ permalink: /estudantes/
         <p>{{ s.texto | escape }}</p>
       </div>
       {%- if s.comparacoes.size > 0 %}{% include comparar.html lista=s.comparacoes %}<p class="sub">projetos <span>{{ s.projetos.size }}</span></p>{% endif %}
-      {%- if s.tipo == 'mapas' %}{% assign aj = 'redondo' %}{% elsif s.tipo == 'slides' %}{% assign aj = 'slide' %}{% elsif s.id == 'pranchas' %}{% assign aj = 'inteira' %}{% else %}{% assign aj = '' %}{% endif %}
+      {%- if s.tipo == 'mapas' %}{% assign aj = 'redondo' %}{% elsif s.tipo == 'slides' %}{% assign aj = 'slide' %}{% elsif s.id == 'pranchas' or s.id == 'diagramas' %}{% assign aj = 'inteira' %}{% else %}{% assign aj = '' %}{% endif %}
       {%- if s.tipo == 'slides' %}{% assign am = 'aqui vai só uma amostra: a apresentação completa fica com o cliente.' %}{% else %}{% assign am = '' %}{% endif %}
       {% include projetos.html lista=s.projetos id=s.id ajuste=aj fiz=s.fiz softwares=s.softwares amostra=am %}
       {%- if prox %}
