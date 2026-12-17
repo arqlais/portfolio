@@ -39,100 +39,132 @@ secoes:
   tipo: mapas
   chamada: mapas urbanos
   titulo: leitura do *território*
-  texto: uso e ocupação, gabarito, estudo solar, mobilidade, verde e mais. cada um com a sua linguagem.
+  texto: 'cada mapa com uma linguagem: uso do solo, gabarito, mobilidade, verde e mais.'
   capa: /assets/img/estudantes/canoas-01-c.webp
   botao: quero mapas pro meu TCC
   projetos:
   - nome: Canoas
-    credito: uso do solo
+    capa: /assets/img/estudantes/canoas-01-c.webp
+    credito: RS · Bárbara F.
     imagens:
-    - imagem: /assets/img/estudantes/canoas-04-c.webp
-      legenda: uso do solo
-  - nome: Sapopemba
-    credito: cheios e vazios
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-2-c.webp
-      legenda: cheios e vazios
-  - nome: Tatuapé
-    credito: gabarito de altura
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-02-c.webp
-      legenda: gabarito de altura
-  - nome: Santana de Parnaíba
-    credito: estudo solar e ventilação
-    imagens:
-    - imagem: /assets/img/estudantes/santana-08-c.webp
-      legenda: estudo solar e ventilação
-  - nome: Pituba
-    credito: topografia
-    imagens:
-    - imagem: /assets/img/estudantes/salvador-05-c.webp
-      legenda: topografia
-  - nome: Mogi das Cruzes
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/mogi-01-c.webp
-      legenda: uso e ocupação do solo
-  - nome: Parambu
-    credito: vegetação
-    imagens:
-    - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
-      legenda: vegetação
-  - nome: Sapopemba
-    credito: mobilidade urbana
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-3-c.webp
-      legenda: mobilidade urbana
-  - nome: Canoas
-    credito: hierarquia viária
-    imagens:
+    - imagem: /assets/img/estudantes/canoas-01-c.webp
+      legenda: equipamentos e bairros
     - imagem: /assets/img/estudantes/canoas-02-c.webp
       legenda: hierarquia viária
-  - nome: Santana de Parnaíba
-    credito: zoneamento
-    imagens:
-    - imagem: /assets/img/estudantes/santana-01-c.webp
-      legenda: zoneamento
-  - nome: Campinas
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
-      legenda: uso e ocupação do solo
-  - nome: Tatuapé
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-01-c.webp
-      legenda: uso e ocupação do solo
-  - nome: Mogi das Cruzes
-    credito: estudo solar e ventilação
-    imagens:
-    - imagem: /assets/img/estudantes/mogi-04-c.webp
-      legenda: estudo solar e ventilação
-  - nome: Pituba
-    credito: gabarito
-    imagens:
-    - imagem: /assets/img/estudantes/salvador-02-c.webp
+    - imagem: /assets/img/estudantes/canoas-03-c.webp
+      legenda: mobilidade urbana
+    - imagem: /assets/img/estudantes/canoas-04-c.webp
+      legenda: uso do solo
+    - imagem: /assets/img/estudantes/canoas-05-c.webp
       legenda: gabarito
-  - nome: Sapopemba
-    credito: áreas verdes
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-4-c.webp
-      legenda: áreas verdes
-  - nome: Canoas
-    credito: topografia
-    imagens:
     - imagem: /assets/img/estudantes/canoas-07-c.webp
       legenda: topografia
   - nome: Sapopemba
-    credito: hipsometria
+    capa: /assets/img/estudantes/aurora-1-c.webp
+    credito: São Paulo, SP
     imagens:
+    - imagem: /assets/img/estudantes/aurora-1-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/aurora-2-c.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/aurora-3-c.webp
+      legenda: mobilidade urbana
+    - imagem: /assets/img/estudantes/aurora-4-c.webp
+      legenda: áreas verdes
+    - imagem: /assets/img/estudantes/aurora-5-c.webp
+      legenda: equipamentos
     - imagem: /assets/img/estudantes/aurora-6-c.webp
       legenda: hipsometria
-  - nome: Santana de Parnaíba
-    credito: cheios e vazios
+    - imagem: /assets/img/estudantes/aurora-7-c.webp
+      legenda: zoneamento
+  - nome: Tatuapé
+    credito: São Paulo, SP · trabalho em grupo
     imagens:
+    - imagem: /assets/img/estudantes/tatuape-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/tatuape-02-c.webp
+      legenda: gabarito de altura
+    - imagem: /assets/img/estudantes/tatuape-03-c.webp
+      legenda: sistema de áreas livres
+    - imagem: /assets/img/estudantes/tatuape-04-c.webp
+      legenda: hierarquia viária
+    capa: /assets/img/estudantes/tatuape-01-c.webp
+  - nome: Santana de Parnaíba
+    capa: /assets/img/estudantes/santana-01-c.webp
+    credito: SP
+    imagens:
+    - imagem: /assets/img/estudantes/santana-01-c.webp
+      legenda: zoneamento
     - imagem: /assets/img/estudantes/santana-04-c.webp
       legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/santana-05-c.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/santana-06-c.webp
+      legenda: equipamentos urbanos
+    - imagem: /assets/img/estudantes/santana-07-c.webp
+      legenda: sistema viário e modais
+    - imagem: /assets/img/estudantes/santana-08-c.webp
+      legenda: estudo solar e ventilação
+  - nome: Pituba
+    capa: /assets/img/estudantes/salvador-01-c.webp
+    credito: Salvador, BA · Cleice F.
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/salvador-02-c.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/salvador-03-c.webp
+      legenda: sistema viário
+    - imagem: /assets/img/estudantes/salvador-04-c.webp
+      legenda: vegetação
+    - imagem: /assets/img/estudantes/salvador-05-c.webp
+      legenda: topografia
+  - nome: Mogi das Cruzes
+    capa: /assets/img/estudantes/mogi-01-c.webp
+    credito: SP · Fabrine C.
+    imagens:
+    - imagem: /assets/img/estudantes/mogi-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/mogi-02-c.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/mogi-03-c.webp
+      legenda: sistema viário
+    - imagem: /assets/img/estudantes/mogi-04-c.webp
+      legenda: estudo solar e ventilação
+  - nome: São Paulo e Guarulhos
+    capa: /assets/img/projetos/mapa-guarulhos-01-c.webp
+    credito: SP · Mylena B.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-guarulhos-01-c.webp
+      legenda: mapa 1
+    - imagem: /assets/img/projetos/mapa-guarulhos-02-c.webp
+      legenda: mapa 2
+    - imagem: /assets/img/projetos/mapa-guarulhos-03-c.webp
+      legenda: mapa 3
+    - imagem: /assets/img/projetos/mapa-guarulhos-04-c.webp
+      legenda: mapa 4
+  - nome: Parambu
+    capa: /assets/img/projetos/mapa-ceara-01-c.webp
+    credito: CE · Cleice F.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-ceara-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/projetos/mapa-ceara-02-c.webp
+      legenda: gabarito
+    - imagem: /assets/img/projetos/mapa-ceara-03-c.webp
+      legenda: sistema viário
+    - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
+      legenda: vegetação
+    - imagem: /assets/img/projetos/mapa-ceara-05-c.webp
+      legenda: topografia
+  - nome: Campinas
+    capa: /assets/img/projetos/mapa-campinas-01-c.webp
+    credito: SP · Giovanna N.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/projetos/mapa-campinas-02-c.webp
+      legenda: estudo solar e ventilação
   fiz: 'mapas urbanos: base, leitura e pós-produção'
   softwares:
   - QGIS
