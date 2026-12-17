@@ -48,76 +48,61 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/canoas-07-c.webp
       legenda: topografia
-  - nome: Sapopemba
-    credito: hipsometria
+  - nome: Tatuapé
+    credito: gabarito de altura
     imagens:
-    - imagem: /assets/img/estudantes/aurora-6-c.webp
-      legenda: hipsometria
+    - imagem: /assets/img/estudantes/tatuape-02-c.webp
+      legenda: gabarito de altura
+  - nome: Mogi das Cruzes
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/estudantes/mogi-01-c.webp
+      legenda: uso e ocupação do solo
   - nome: Santana de Parnaíba
+    credito: zoneamento
+    imagens:
+    - imagem: /assets/img/estudantes/santana-01-c.webp
+      legenda: zoneamento
+  - nome: Sapopemba
+    credito: mobilidade urbana
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-3-c.webp
+      legenda: mobilidade urbana
+  - nome: Campinas
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
+      legenda: uso e ocupação do solo
+  - nome: Sapopemba
     credito: cheios e vazios
     imagens:
-    - imagem: /assets/img/estudantes/santana-04-c.webp
+    - imagem: /assets/img/estudantes/aurora-2-c.webp
       legenda: cheios e vazios
   - nome: Canoas
     credito: uso do solo
     imagens:
     - imagem: /assets/img/estudantes/canoas-04-c.webp
       legenda: uso do solo
-  - nome: Sapopemba
-    credito: cheios e vazios
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-2-c.webp
-      legenda: cheios e vazios
-  - nome: Tatuapé
-    credito: gabarito de altura
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-02-c.webp
-      legenda: gabarito de altura
   - nome: Santana de Parnaíba
     credito: estudo solar e ventilação
     imagens:
     - imagem: /assets/img/estudantes/santana-08-c.webp
       legenda: estudo solar e ventilação
-  - nome: Pituba
-    credito: topografia
-    imagens:
-    - imagem: /assets/img/estudantes/salvador-05-c.webp
-      legenda: topografia
-  - nome: Mogi das Cruzes
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/mogi-01-c.webp
-      legenda: uso e ocupação do solo
   - nome: Parambu
     credito: vegetação
     imagens:
     - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
       legenda: vegetação
+  - nome: Pituba
+    credito: topografia
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-05-c.webp
+      legenda: topografia
   - nome: Sapopemba
-    credito: mobilidade urbana
+    credito: hipsometria
     imagens:
-    - imagem: /assets/img/estudantes/aurora-3-c.webp
-      legenda: mobilidade urbana
-  - nome: Canoas
-    credito: hierarquia viária
-    imagens:
-    - imagem: /assets/img/estudantes/canoas-02-c.webp
-      legenda: hierarquia viária
-  - nome: Santana de Parnaíba
-    credito: zoneamento
-    imagens:
-    - imagem: /assets/img/estudantes/santana-01-c.webp
-      legenda: zoneamento
-  - nome: Campinas
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
-      legenda: uso e ocupação do solo
-  - nome: Tatuapé
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-01-c.webp
-      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/aurora-6-c.webp
+      legenda: hipsometria
   - nome: Mogi das Cruzes
     credito: estudo solar e ventilação
     imagens:
@@ -128,11 +113,26 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/salvador-02-c.webp
       legenda: gabarito
+  - nome: Tatuapé
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/estudantes/tatuape-01-c.webp
+      legenda: uso e ocupação do solo
   - nome: Sapopemba
     credito: áreas verdes
     imagens:
     - imagem: /assets/img/estudantes/aurora-4-c.webp
       legenda: áreas verdes
+  - nome: Canoas
+    credito: hierarquia viária
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-02-c.webp
+      legenda: hierarquia viária
+  - nome: Santana de Parnaíba
+    credito: cheios e vazios
+    imagens:
+    - imagem: /assets/img/estudantes/santana-04-c.webp
+      legenda: cheios e vazios
   fiz: 'mapas urbanos: base, leitura e pós-produção'
   softwares:
   - QGIS
