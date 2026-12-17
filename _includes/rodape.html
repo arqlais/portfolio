@@ -6,9 +6,7 @@
 {%- capture wa_msg -%}{{ wa }}{% if include.mensagem %}&text={{ include.mensagem | url_encode | replace: '+', '%20' }}{% endif %}{%- endcapture -%}
   <div class="wrap">
     <section class="cta reveal" id="contato">
-      <em>{{ ct.frase | escape }}</em>
-      <h2>{{ ct.titulo | escape }}</h2>
-      <p>{{ ct.texto | escape }}</p>
+      <h2>vamos <em>conversar?</em></h2>
       <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ ct.botao_orcamento | escape }}</a>
       <a href="mailto:{{ g.email }}" class="cta-mail">ou mande um e-mail</a>
     </section>
@@ -17,12 +15,14 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-card">
+    <div class="foot-card foot-line">
+      <div class="foot-top">
       <a href="{{ '/' | relative_url }}" class="logo"><b>laís</b><i class="logo-dot">·</i><em>3d</em></a>
       <div class="foot-social">
         <a href="{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% include icone.html nome="whatsapp" %}</a>
         <a href="{{ insta }}" target="_blank" rel="noopener" aria-label="Instagram">{% include icone.html nome="insta2" %}</a>
         <a href="mailto:{{ g.email }}" aria-label="E-mail">{% include icone.html nome="email2" %}</a>
+      </div>
       </div>
       <small>© <span class="js-year">{{ site.data.inicio.ano | escape }}</span> {{ g.nome | escape }} · @{{ g.instagram_usuario | escape }}</small>
     </div>
