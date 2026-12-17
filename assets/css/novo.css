@@ -443,3 +443,12 @@ body{padding-bottom:84px}
 .card b{font-size:14px}
 .next{font-size:13px}
 @media (min-width:760px){.intro-name h1{font-size:50px}}
+
+/* desenhos técnicos sempre inteiros e centralizados no quadro branco */
+.fit .card-img{background:#fff}
+.fit .card-img img{object-fit:contain;object-position:center;padding:8px}
+.stack.is-fit img{object-fit:contain;padding:3px;background:#fff}
+.pj-slide img{margin:auto}
+/* "muito prazer" em Poppins, maiúsculo e espaçado */
+.intro .hi{font-family:"Poppins",sans-serif;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-dark);line-height:1.4}
+@media (min-width:760px){.intro .hi{font-size:13px}}

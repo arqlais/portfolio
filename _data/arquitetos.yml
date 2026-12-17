@@ -36,6 +36,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-casa-01-capa.webp
 - nome: Sobrado
   credito: marcenaria e pedras · térreo
   imagens:
@@ -52,6 +53,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-sobrado-01-capa.webp
 - nome: Apartamento
   credito: executivo · pisos, revestimentos e portas
   imagens:
@@ -68,6 +70,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-executivo-01-capa.webp
 - nome: Suíte com closet
   credito: marcenaria cotada
   imagens:
@@ -84,6 +87,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-marcenaria-01-capa.webp
 - nome: Apartamento compacto
   credito: marcenaria e pedras
   imagens:
@@ -100,6 +104,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-apto-01-capa.webp
 - nome: Escritório comercial
   credito: marcenaria · recepção e salas
   imagens:
@@ -114,6 +119,7 @@ detalhamentos:
   softwares:
   - SketchUp
   - LayOut
+  capa: /assets/img/detalhamento/detalh-comercial-01-capa.webp
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: você manda o print, eu devolvo o render. arraste pra ver a diferença.
