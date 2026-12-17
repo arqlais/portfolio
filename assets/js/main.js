@@ -123,7 +123,6 @@ document.addEventListener('DOMContentLoaded', () => {
       miniaturas.innerHTML = imagens.length > 1 ? imagens.map((im, i) => `<button aria-label="imagem ${i + 1}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('') : '';
       miniaturas.hidden = imagens.length < 2;
       $$('button', miniaturas).forEach((b, i) => b.addEventListener('click', () => ir(i)));
-      $$('.pj-slide', palco).forEach((s, i) => s.addEventListener('click', () => abrirZoom(imagens.map((x) => x.src), imagens.map((x) => x.alt), i)));
       pj.hidden = false;
       pj.scrollTop = 0;
       palco.scrollLeft = 0;

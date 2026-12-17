@@ -899,3 +899,9 @@ main,.top,.faixa{max-width:100vw}
 .lightbox img{max-width:min(96vw,1400px)!important;max-height:80vh!important;width:auto;height:auto}
 .pj-slide img{max-width:calc(100vw - 32px)!important}
 @media (min-width:760px){.pj-slide img{max-width:calc(100vw - 64px)!important}}
+
+/* abre uma vez só: a folha já mostra a imagem no tamanho máximo */
+.pj-slide{cursor:default!important}
+/* desenhos já têm a marca gravada em cima: sem a do canto pra não duplicar */
+.pj-slide img[src*="/nichos/"]~.wm,.pj-slide img[src*="/detalhamento/"]~.wm{display:none}
+#detalhamento .card-img::after{content:none}
