@@ -465,3 +465,8 @@ body{padding-bottom:84px}
 .cta{border-radius:32px}
 .guide a{padding:0 16px}
 .switch{padding:4px}
+
+/* proteção: sem zoom de pinça, sem selecionar/copiar texto e sem salvar imagem segurando o dedo */
+html,body{touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;pointer-events:auto}
+input,textarea{-webkit-user-select:text;user-select:text}

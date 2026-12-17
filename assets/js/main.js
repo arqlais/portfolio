@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- Proteção: sem zoom, sem menu de salvar imagem, sem copiar ---------- */
+  const bloquear = (e) => e.preventDefault();
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => document.addEventListener(ev, bloquear, { passive: false }));
+  document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  let ultimoToque = 0;
+  document.addEventListener('touchend', (e) => { const agora = Date.now(); if (agora - ultimoToque < 300) e.preventDefault(); ultimoToque = agora; }, { passive: false });
+  document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+  ['copy', 'cut'].forEach((ev) => document.addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest('input, textarea')) e.preventDefault(); }));
+  document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['s', 'c', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault(); });
+
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
   const travar = (sim) => { document.documentElement.style.overflow = sim ? 'hidden' : ''; };
 
