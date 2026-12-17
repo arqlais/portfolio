@@ -81,10 +81,10 @@ detalhamentos:
   credito: pontos, tomadas e circuitos · 4 pranchas
   capa: /assets/img/nichos/capa-eltrica.webp
   imagens:
-  - imagem: /assets/img/nichos/elet-victor.webp
-    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/elet-steph.webp
     legenda: arq. Stephany A.
+  - imagem: /assets/img/nichos/elet-victor.webp
+    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/elet-rr.webp
     legenda: arq. Renato R.
   - imagem: /assets/img/nichos/elet-ls.webp
@@ -98,12 +98,12 @@ detalhamentos:
   credito: pontos de água e esgoto · 5 pranchas
   capa: /assets/img/nichos/capa-hidrulica.webp
   imagens:
+  - imagem: /assets/img/nichos/hidr-rr.webp
+    legenda: arq. Renato R.
   - imagem: /assets/img/nichos/hidr-victor.webp
     legenda: arq. Victor A.
   - imagem: /assets/img/nichos/hidr-steph.webp
     legenda: arq. Stephany A.
-  - imagem: /assets/img/nichos/hidr-rr.webp
-    legenda: arq. Renato R.
   - imagem: /assets/img/nichos/hidr-eds.webp
     legenda: arq. Lettycia C.
   - imagem: /assets/img/nichos/hidr-mtg.webp
@@ -117,10 +117,10 @@ detalhamentos:
   credito: luminárias, circuitos e rebaixos · 10 pranchas
   capa: /assets/img/nichos/capa-iluminaoeforro.webp
   imagens:
-  - imagem: /assets/img/nichos/ilum-victor.webp
-    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/ilum-wm.webp
     legenda: arq. Letícia G.
+  - imagem: /assets/img/nichos/ilum-victor.webp
+    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/ilum-eds.webp
     legenda: arq. Lettycia C.
   - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
