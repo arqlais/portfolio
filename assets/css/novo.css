@@ -884,3 +884,7 @@ main,.top,.faixa{max-width:100vw}
 .pj-close:active,.rail-btn:active,.lightbox .lb-close:active,.lightbox .lb-nav:active{transform:scale(.92)}
 @media (hover:hover){.pj-close:hover,.rail-btn:hover,.lightbox .lb-close:hover,.lightbox .lb-nav:hover{box-shadow:inset 0 0 0 1px rgba(171,142,134,.9),0 6px 18px rgba(43,52,58,.12)!important;background:#fff!important}}
 .lightbox .lb-close,.lightbox .lb-nav{background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)!important}
+/* apresentação: texto ao lado da foto centralizado na altura, sem vazio embaixo */
+.intro{align-items:center}
+.intro-name{align-self:center}
+.intro-roles li span{white-space:normal}
