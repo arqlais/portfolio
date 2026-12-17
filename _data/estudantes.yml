@@ -35,159 +35,411 @@ servicos:
     titulo: "monografia"
     texto: "formatação e diagramação da monografia, com capa, sumário, figuras e tabelas padronizadas."
 secoes:
-  - id: "mapas"
-    tipo: "mapas"
-    chamada: "mapas urbanos"
-    titulo: "leitura do *território*"
-    texto: "com legenda, escala e norte, prontos pra prancha."
-    capa: "/assets/img/estudantes/aurora-1-circulo.webp"
-    botao: "quero mapas pro meu TCC"
-    grupos:
-      - nome: "TFG Aurora"
-        credito: "Sapopemba, São Paulo · Laís A. Vieira"
-        formato: "circular"
-        imagens:
-          - imagem: "/assets/img/estudantes/aurora-1.webp"
-            legenda: "uso e ocupação do solo"
-          - imagem: "/assets/img/estudantes/aurora-2.webp"
-            legenda: "cheios e vazios"
-          - imagem: "/assets/img/estudantes/aurora-3.webp"
-            legenda: "mobilidade urbana"
-          - imagem: "/assets/img/estudantes/aurora-4.webp"
-            legenda: "áreas verdes"
-          - imagem: "/assets/img/estudantes/aurora-5.webp"
-            legenda: "equipamentos"
-          - imagem: "/assets/img/estudantes/aurora-6.webp"
-            legenda: "hipsometria"
-          - imagem: "/assets/img/estudantes/aurora-7.webp"
-            legenda: "zoneamento"
-          - imagem: "/assets/img/estudantes/aurora-8.webp"
-            legenda: "análise da microárea"
-          - imagem: "/assets/img/estudantes/aurora-9.webp"
-            legenda: "localização"
-      - nome: "diagnóstico do entorno"
-        credito: "Canoas, RS · Bárbara F."
-        formato: "folha"
-        cartao_final: "sim"
-        imagens:
-          - imagem: "/assets/img/estudantes/canoas-01.webp"
-            legenda: "equipamentos e bairros do entorno"
-          - imagem: "/assets/img/estudantes/canoas-02.webp"
-            legenda: "hierarquia viária"
-          - imagem: "/assets/img/estudantes/canoas-03.webp"
-            legenda: "mobilidade urbana"
-          - imagem: "/assets/img/estudantes/canoas-04.webp"
-            legenda: "uso do solo"
-          - imagem: "/assets/img/estudantes/canoas-05.webp"
-            legenda: "gabarito"
-          - imagem: "/assets/img/estudantes/canoas-06.webp"
-            legenda: "cheios e vazios"
-          - imagem: "/assets/img/estudantes/canoas-07.webp"
-            legenda: "topografia"
-  - id: "pranchas"
-    tipo: "pranchas"
-    chamada: "diagramação de prancha"
-    titulo: "pranchas que *contam* o projeto"
-    texto: "organizadas pra banca entender o projeto de primeira."
-    capa: "/assets/img/estudantes/aurora-prancha-1.webp"
-    botao: "quero minhas pranchas assim"
-    grupos:
-      - nome: "TFG Aurora"
-        credito: "centro-dia em Sapopemba · Laís A. Vieira"
-        imagens:
-          - imagem: "/assets/img/estudantes/aurora-prancha-1.webp"
-            legenda: "prancha 01 · diagnóstico"
-          - imagem: "/assets/img/estudantes/aurora-prancha-2.webp"
-            legenda: "prancha 02 · estudos de caso"
-          - imagem: "/assets/img/estudantes/aurora-prancha-3.webp"
-            legenda: "prancha 03 · projeto"
-  - id: "slides"
-    tipo: "slides"
-    chamada: "slides de apresentação"
-    titulo: "uma apresentação pra *banca*"
-    texto: "diagramação dos slides com começo, meio e fim. arraste pro lado."
-    capa: "/assets/img/estudantes/slides-bomretiro-07.webp"
-    botao: "quero meus slides assim"
-    grupos:
-      - nome: "TCC II · Estação Bom Retiro"
-        credito: "São Paulo · Kevin R."
-        imagens:
-          - imagem: "/assets/img/estudantes/slides-bomretiro-01.webp"
-            legenda: "o percurso da apresentação"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-02.webp"
-            legenda: "entre a Luz e a Barra Funda"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-03.webp"
-            legenda: "o contexto do Bom Retiro"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-04.webp"
-            legenda: "três mapas, uma barreira"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-05.webp"
-            legenda: "o lote, a rua e o sol"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-06.webp"
-            legenda: "estudo de caso"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-07.webp"
-            legenda: "como a forma chegou lá"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-08.webp"
-            legenda: "isométrica estrutural"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-09.webp"
-            legenda: "a plataforma por dentro"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-10.webp"
-            legenda: "prédio de funcionários"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-11.webp"
-            legenda: "perspectivas"
-          - imagem: "/assets/img/estudantes/slides-bomretiro-12.webp"
-            legenda: "perspectiva da implantação"
-  - id: "modelagem"
-    tipo: "galeria"
-    chamada: "modelagem 3D"
-    titulo: "o projeto em *três* dimensões"
-    texto: "edifício, implantação e paisagismo no SketchUp."
-    capa: "/assets/img/estudantes/modelagem-01.webp"
-    botao: "quero meu projeto modelado"
-    grupos:
-      - nome: "TCC · conjunto com edifício histórico"
-        credito: "modelagem no SketchUp"
-        imagens:
-          - imagem: "/assets/img/estudantes/modelagem-01.webp"
-            legenda: "vista aérea"
-          - imagem: "/assets/img/estudantes/modelagem-02.webp"
-            legenda: "implantação"
-          - imagem: "/assets/img/estudantes/modelagem-03.webp"
-            legenda: "fachada principal"
-          - imagem: "/assets/img/estudantes/modelagem-04.webp"
-            legenda: "elevação com brises"
-          - imagem: "/assets/img/estudantes/modelagem-07.webp"
-            legenda: "pátio interno"
-          - imagem: "/assets/img/estudantes/modelagem-08.webp"
-            legenda: "playground"
-  - id: "renders-tcc"
-    tipo: "galeria"
-    chamada: "renders pro TCC"
-    titulo: "o projeto ganha *vida*"
-    texto: "do print do SketchUp ao render com IA. arraste pra comparar."
-    capa: "/assets/img/compare/poty-fachada-ia.webp"
-    botao: "quero renders pro meu TCC"
-    grupos:
-      - nome: "TCC II · Arena Poty"
-        credito: "Cláudio C."
-        comparacoes:
-          - ambiente: "fachada"
-            credito: "Arena Poty"
-            imagem_print: "/assets/img/compare/poty-fachada-print.webp"
-            imagem_ia: "/assets/img/compare/poty-fachada-ia.webp"
-          - ambiente: "quadras e pergolado"
-            credito: "Arena Poty"
-            imagem_print: "/assets/img/compare/poty-quadras-print.webp"
-            imagem_ia: "/assets/img/compare/poty-quadras-ia.webp"
-        imagens: []
-      - nome: "TFG Aurora"
-        credito: "Laís A. Vieira"
-        imagens:
-          - imagem: "/assets/img/estudantes/aurora-perspectiva-1.webp"
-            legenda: "perspectiva"
-          - imagem: "/assets/img/estudantes/aurora-perspectiva-2.webp"
-            legenda: "perspectiva"
-          - imagem: "/assets/img/estudantes/aurora-perspectiva-3.webp"
-            legenda: "perspectiva"
+- id: mapas
+  tipo: mapas
+  chamada: mapas urbanos
+  titulo: leitura do *território*
+  texto: um projeto por cartão. toque pra ver todos os mapas.
+  capa: /assets/img/estudantes/aurora-1-circulo.webp
+  botao: quero mapas pro meu TCC
+  projetos:
+  - nome: TFG Aurora
+    credito: Sapopemba, SP
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-1.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/aurora-2.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/aurora-3.webp
+      legenda: mobilidade urbana
+    - imagem: /assets/img/estudantes/aurora-4.webp
+      legenda: áreas verdes
+    - imagem: /assets/img/estudantes/aurora-5.webp
+      legenda: equipamentos
+    - imagem: /assets/img/estudantes/aurora-6.webp
+      legenda: hipsometria
+    - imagem: /assets/img/estudantes/aurora-7.webp
+      legenda: zoneamento
+    - imagem: /assets/img/estudantes/aurora-8.webp
+      legenda: análise da microárea
+    - imagem: /assets/img/estudantes/aurora-9.webp
+      legenda: localização
+  - nome: Santana de Parnaíba
+    credito: SP
+    imagens:
+    - imagem: /assets/img/estudantes/santana-01.webp
+      legenda: zoneamento
+    - imagem: /assets/img/estudantes/santana-02.webp
+      legenda: topografia
+    - imagem: /assets/img/estudantes/santana-03.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/santana-04.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/santana-05.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/santana-06.webp
+      legenda: equipamentos urbanos
+    - imagem: /assets/img/estudantes/santana-07.webp
+      legenda: sistema viário e modais
+    - imagem: /assets/img/estudantes/santana-08.webp
+      legenda: estudo solar e ventilação
+  - nome: Canoas
+    credito: RS · Bárbara F.
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-01.webp
+      legenda: equipamentos e bairros
+    - imagem: /assets/img/estudantes/canoas-02.webp
+      legenda: hierarquia viária
+    - imagem: /assets/img/estudantes/canoas-03.webp
+      legenda: mobilidade urbana
+    - imagem: /assets/img/estudantes/canoas-04.webp
+      legenda: uso do solo
+    - imagem: /assets/img/estudantes/canoas-05.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/canoas-06.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/canoas-07.webp
+      legenda: topografia
+  - nome: Pituba, Salvador
+    credito: BA · Cleice F.
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-01.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/salvador-02.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/salvador-03.webp
+      legenda: sistema viário
+    - imagem: /assets/img/estudantes/salvador-04.webp
+      legenda: vegetação
+    - imagem: /assets/img/estudantes/salvador-05.webp
+      legenda: topografia
+  - nome: Parambu
+    credito: CE · Cleice F.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-ceara-01.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/projetos/mapa-ceara-02.webp
+      legenda: gabarito
+    - imagem: /assets/img/projetos/mapa-ceara-03.webp
+      legenda: sistema viário
+    - imagem: /assets/img/projetos/mapa-ceara-04.webp
+      legenda: vegetação
+    - imagem: /assets/img/projetos/mapa-ceara-05.webp
+      legenda: topografia
+  - nome: Mogi das Cruzes
+    credito: SP · Fabrine C.
+    imagens:
+    - imagem: /assets/img/estudantes/mogi-01.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/mogi-02.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/mogi-03.webp
+      legenda: sistema viário
+    - imagem: /assets/img/estudantes/mogi-04.webp
+      legenda: estudo solar e ventilação
+  - nome: Campinas
+    credito: SP · Giovanna N.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-campinas-01.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/projetos/mapa-campinas-02.webp
+      legenda: estudo solar e ventilação
+  - nome: Guarulhos
+    credito: SP · Mylena B.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-guarulhos-01.webp
+      legenda: mapa 1
+    - imagem: /assets/img/projetos/mapa-guarulhos-02.webp
+      legenda: mapa 2
+    - imagem: /assets/img/projetos/mapa-guarulhos-03.webp
+      legenda: mapa 3
+    - imagem: /assets/img/projetos/mapa-guarulhos-04.webp
+      legenda: mapa 4
+  - nome: Tatuapé
+    credito: SP · trabalho em grupo
+    imagens:
+    - imagem: /assets/img/estudantes/tatuape-01.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/tatuape-02.webp
+      legenda: gabarito de altura
+    - imagem: /assets/img/estudantes/tatuape-03.webp
+      legenda: sistema de áreas livres
+    - imagem: /assets/img/estudantes/tatuape-04.webp
+      legenda: hierarquia viária
+- id: pranchas
+  tipo: pranchas
+  chamada: diagramação de prancha
+  titulo: pranchas que *contam* o projeto
+  texto: organizadas pra banca entender de primeira.
+  capa: /assets/img/estudantes/aurora-prancha-1.webp
+  botao: quero minhas pranchas assim
+  projetos:
+  - nome: TFG Aurora
+    credito: 3 pranchas A1
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-prancha-1.webp
+      legenda: diagnóstico
+    - imagem: /assets/img/estudantes/aurora-prancha-2.webp
+      legenda: estudos de caso
+    - imagem: /assets/img/estudantes/aurora-prancha-3.webp
+      legenda: projeto
+  - nome: Fundação Casa
+    credito: prancha 90×120 · Fabrine C.
+    imagens:
+    - imagem: /assets/img/estudantes/prancha-fundacao.webp
+      legenda: prancha final
+  - nome: Habitação multifamiliar
+    credito: Maria J.
+    imagens:
+    - imagem: /assets/img/projetos/habitacao-02.webp
+      legenda: implantação
+    - imagem: /assets/img/projetos/habitacao-03.webp
+      legenda: planta humanizada
+    - imagem: /assets/img/projetos/habitacao-01.webp
+      legenda: elevação
+    - imagem: /assets/img/projetos/habitacao-04.webp
+      legenda: elevação
+  - nome: Mirante e nascente
+    credito: concurso · Fabrício C.
+    imagens:
+    - imagem: /assets/img/projetos/mirante-01.webp
+      legenda: implantação
+    - imagem: /assets/img/projetos/mirante-02.webp
+      legenda: mirante
+    - imagem: /assets/img/projetos/mirante-03.webp
+      legenda: nascente
+- id: slides
+  tipo: slides
+  chamada: slides de apresentação
+  titulo: uma apresentação pra *banca*
+  texto: diagramação dos slides, com começo, meio e fim.
+  capa: /assets/img/estudantes/slides-poty-02.webp
+  botao: quero meus slides assim
+  projetos:
+  - nome: Arena Poty
+    credito: Teresina, PI · Cláudio C.
+    imagens:
+    - imagem: /assets/img/estudantes/slides-poty-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-06.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-08.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-10.webp
+      legenda: ''
+  - nome: Centro de Reabilitação do Idoso
+    credito: Mooca, SP · Rafaela M.
+    imagens:
+    - imagem: /assets/img/estudantes/slides-idoso-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-06.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-08.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-10.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-11.webp
+      legenda: ''
+  - nome: Vértice Canoas
+    credito: RS · Bárbara F.
+    imagens:
+    - imagem: /assets/img/estudantes/slides-vertice-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-06.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-08.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-10.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-11.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-12.webp
+      legenda: ''
+  - nome: Estação Bom Retiro
+    credito: SP · Kevin R.
+    imagens:
+    - imagem: /assets/img/estudantes/slides-bomretiro-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-06.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-08.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-10.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-11.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-12.webp
+      legenda: ''
+- id: portfolios
+  tipo: slides
+  chamada: portfólio
+  titulo: seu portfólio *pronto* pro estágio
+  texto: diagramação de portfólio pra vaga de estágio ou emprego.
+  capa: /assets/img/estudantes/portfolio-giulia-01.webp
+  botao: quero meu portfólio
+  projetos:
+  - nome: Portfólio de interiores
+    credito: Giulia S.
+    imagens:
+    - imagem: /assets/img/estudantes/portfolio-giulia-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-06.webp
+      legenda: ''
+  - nome: Portfólio de arquitetura
+    credito: Kevin R.
+    imagens:
+    - imagem: /assets/img/estudantes/portfolio-kevin-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-06.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-08.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-10.webp
+      legenda: ''
+- id: modelagem
+  tipo: galeria
+  chamada: modelagem 3D
+  titulo: o projeto em *três* dimensões
+  texto: edifício, implantação e paisagismo no SketchUp.
+  capa: /assets/img/estudantes/modelagem-01.webp
+  botao: quero meu projeto modelado
+  projetos:
+  - nome: Conjunto com edifício histórico
+    credito: modelagem no SketchUp
+    imagens:
+    - imagem: /assets/img/estudantes/modelagem-01.webp
+      legenda: vista aérea
+    - imagem: /assets/img/estudantes/modelagem-02.webp
+      legenda: implantação
+    - imagem: /assets/img/estudantes/modelagem-03.webp
+      legenda: fachada principal
+    - imagem: /assets/img/estudantes/modelagem-04.webp
+      legenda: elevação com brises
+    - imagem: /assets/img/estudantes/modelagem-07.webp
+      legenda: pátio interno
+    - imagem: /assets/img/estudantes/modelagem-08.webp
+      legenda: playground
+- id: renders-tcc
+  tipo: galeria
+  chamada: renders pro TCC
+  titulo: o projeto ganha *vida*
+  texto: do print do SketchUp ao render com IA. arraste pra comparar.
+  capa: /assets/img/compare/poty-fachada-ia.webp
+  botao: quero renders pro meu TCC
+  comparacoes:
+  - ambiente: fachada
+    credito: Arena Poty
+    imagem_print: /assets/img/compare/poty-fachada-print.webp
+    imagem_ia: /assets/img/compare/poty-fachada-ia.webp
+  - ambiente: quadras e pergolado
+    credito: Arena Poty
+    imagem_print: /assets/img/compare/poty-quadras-print.webp
+    imagem_ia: /assets/img/compare/poty-quadras-ia.webp
+  projetos:
+  - nome: Centro paralímpico
+    credito: Bernardo G.
+    imagens:
+    - imagem: /assets/img/projetos/paralimpico-01.webp
+      legenda: ''
+    - imagem: /assets/img/projetos/paralimpico-02.webp
+      legenda: ''
+    - imagem: /assets/img/projetos/paralimpico-03.webp
+      legenda: ''
+    - imagem: /assets/img/projetos/paralimpico-04.webp
+      legenda: ''
+  - nome: Arena Poty
+    credito: Cláudio C.
+    imagens:
+    - imagem: /assets/img/compare/poty-fachada-ia.webp
+      legenda: ''
+    - imagem: /assets/img/compare/poty-quadras-ia.webp
+      legenda: ''
+  - nome: Espaços internos
+    credito: Suelen M.
+    imagens:
+    - imagem: /assets/img/projetos/suelen-01.webp
+      legenda: ''
+    - imagem: /assets/img/projetos/suelen-02.webp
+      legenda: ''
+    - imagem: /assets/img/projetos/suelen-03.webp
+      legenda: ''
+  - nome: TFG Aurora
+    credito: Laís A. Vieira
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-perspectiva-1.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/aurora-perspectiva-2.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/aurora-perspectiva-3.webp
+      legenda: ''
 etapas_chamada: "simples assim"
 etapas_titulo: "como *funciona*"
 etapas:

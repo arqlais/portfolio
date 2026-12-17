@@ -68,53 +68,8 @@ permalink: /estudantes/
         <p>{{ s.texto | escape }}</p>
       </div>
 
-      {%- if s.grupos.size > 1 %}
-      <div class="switch reveal" role="tablist">
-        {%- for gr in s.grupos %}
-        <button class="switch-btn{% if forloop.first %} active{% endif %}" data-target="{{ s.id }}-{{ forloop.index }}" data-switch="{{ s.id }}" role="tab" aria-selected="{{ forloop.first }}">{{ gr.nome | escape }}</button>
-        {%- endfor %}
-      </div>
-      {%- endif %}
-
-      {%- for gr in s.grupos %}
-      {%- assign grupo_id = s.id | append: '-' | append: forloop.index %}
-      <div class="work-group" id="{{ grupo_id }}" data-pane-de="{{ s.id }}"{% unless forloop.first %} hidden{% endunless %}>
-        <div class="work-credit"><b>{{ gr.nome | escape }}</b>{% if gr.credito %}<span>{{ gr.credito | escape }}</span>{% endif %}</div>
-
-        {%- if gr.comparacoes.size > 0 %}<div class="work-cmp">{% include comparar.html lista=gr.comparacoes %}</div>{% endif %}
-        {%- if gr.imagens.size == 0 %}
-        {%- elsif s.tipo == 'slides' %}
-        <div class="slides-track" data-trilho>
-          {%- for im in gr.imagens %}
-          <figure class="slide" data-lb="{{ grupo_id }}" data-caption="{{ im.legenda | escape }} · {{ gr.nome | escape }}">
-            <img src="{{ im.imagem | relative_url }}" alt="Slide: {{ im.legenda | escape }}" loading="lazy" decoding="async">
-            <figcaption><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ im.legenda | escape }}</figcaption>
-          </figure>
-          {%- endfor %}
-        </div>
-        <div class="slides-nav">
-          <button class="slides-btn" data-trilho-ir="-1" aria-label="slide anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button class="slides-btn" data-trilho-ir="1" aria-label="próximo slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-        </div>
-        {%- else %}
-        <div class="work-grid work-grid-{{ s.tipo }}{% if gr.formato %} formato-{{ gr.formato }}{% endif %} reveal-stagger">
-          {%- for im in gr.imagens %}
-          <figure class="work-item" data-lb="{{ grupo_id }}" data-caption="{{ im.legenda | escape }} · {{ gr.nome | escape }}">
-            <div class="work-img"><img src="{{ im.imagem | relative_url }}"{% include enquadramento.html e=im.enquadramento %} alt="{{ im.legenda | escape }}" loading="lazy" decoding="async"></div>
-            <figcaption>{{ im.legenda | escape }}</figcaption>
-          </figure>
-          {%- endfor %}
-          {%- if gr.cartao_final == 'sim' %}
-          <a class="work-cta" href="{{ wa_msg }}" target="_blank" rel="noopener">
-            <span class="script">quer assim?</span>
-            <b>mapas pro seu TCC</b>
-            <span class="work-cta-go">pedir orçamento {% include icone.html nome="seta" %}</span>
-          </a>
-          {%- endif %}
-        </div>
-        {%- endif %}
-      </div>
-      {%- endfor %}
+      {%- if s.comparacoes.size > 0 %}<div class="work-cmp">{% include comparar.html lista=s.comparacoes %}</div>{% endif %}
+      {% include projetos.html lista=s.projetos id=s.id %}
       {%- if s.botao %}
       {%- capture msg %}Olá, Laís! Sou estudante de arquitetura e vi seus trabalhos de {{ s.chamada }}. Quero um orçamento!{% endcapture %}
       <div class="work-next reveal">

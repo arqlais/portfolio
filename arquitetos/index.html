@@ -46,6 +46,22 @@ permalink: /arquitetos/
       {% include comparar.html lista=aq.comparacoes %}
       <div class="work-next reveal">
         <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ aq.ia_botao | escape }}</a>
+        <a class="work-skip" href="#projetos-ia">próximo: mais projetos ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAIS PROJETOS COM IA (um cartão por projeto) ============ -->
+  <section id="projetos-ia" class="work work-alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{ aq.projetos_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=aq.projetos_titulo %}</h2>
+        <p>{{ aq.projetos_texto | escape }}</p>
+      </div>
+      {% include projetos.html lista=aq.projetos id="arq" %}
+      <div class="work-next reveal">
+        <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ aq.ia_botao | escape }}</a>
         <a class="work-skip" href="#book">próximo: book de vendas ↓</a>
       </div>
     </div>
@@ -140,34 +156,6 @@ permalink: /arquitetos/
         </div>
       </div>
       {% endfor %}
-    </div>
-  </section>
-
-  <!-- ============ ACERVO DE RENDERS ============ -->
-  {%- assign pf = site.data.portfolio %}
-  <section id="portfolio" class="gallery">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ pf.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=pf.titulo %}</h2>
-      </div>
-      <div class="filters reveal" data-filtros="galeria">
-        <button class="filter-btn active" data-filter="all">todos</button>
-        <button class="filter-btn" data-filter="ia">com IA</button>
-        <button class="filter-btn" data-filter="vray">V-Ray</button>
-      </div>
-      <div class="g-grid" id="gallery-grid" data-grade="galeria" data-limite="15" data-limite-celular="8">
-        {%- for item in pf.imagens %}
-        {%- if item.tipo == 'ia' %}{% assign tipo_nome = 'render com IA' %}{% else %}{% assign tipo_nome = 'V-Ray' %}{% endif %}
-        <div class="g-item" data-tag="{{ item.tipo | default: 'vray' }}" data-lb="galeria" data-caption="projeto: {{ item.projeto | escape }} — {{ tipo_nome }}">
-          <img src="{{ item.imagem | relative_url }}"{% include enquadramento.html e=item.enquadramento %} alt="Render 3D — Projeto {{ item.projeto | escape }}" loading="lazy" decoding="async">
-          <div class="g-overlay"><span class="proj">{{ item.projeto | escape }}</span><span class="tag">{{ tipo_nome }}</span></div>
-        </div>
-        {%- endfor %}
-      </div>
-      <div class="g-more-wrap" data-mais="galeria">
-        <button class="btn btn-ghost g-more" type="button">ver mais fotos</button>
-      </div>
     </div>
   </section>
 

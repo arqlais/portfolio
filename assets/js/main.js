@@ -97,10 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const navs = $$('.lb-nav', lightbox);
     let grupo = [], pos = 0;
     const fonte = (el) => (el.tagName === 'IMG' ? el : el.querySelector('img'));
+    const endereco = (el) => el.dataset.src || fonte(el).currentSrc || fonte(el).src;
     const mostrar = () => {
       const el = grupo[pos];
-      lbImg.src = fonte(el).currentSrc || fonte(el).src;
-      lbCap.textContent = el.dataset.caption || fonte(el).alt || '';
+      lbImg.src = endereco(el);
+      lbCap.textContent = el.dataset.caption || (fonte(el) ? fonte(el).alt : '') || '';
     };
     const abrir = (el) => {
       grupo = $$(`[data-lb="${el.dataset.lb}"]`).filter((x) => !x.classList.contains('hide') && !x.closest('[hidden]'));
@@ -112,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const fechar = () => { lightbox.classList.remove('open'); document.body.style.overflow = ''; };
     const passo = (d) => { if (grupo.length < 2) return; pos = (pos + d + grupo.length) % grupo.length; mostrar(); };
-    $$('[data-lb]').forEach((el) => el.addEventListener('click', () => abrir(el)));
+    $$('[data-lb]').forEach((el) => { if (!el.classList.contains('lb-extra')) el.addEventListener('click', () => abrir(el)); });
     lightbox.querySelector('.lb-close').addEventListener('click', fechar);
     lightbox.querySelector('.lb-prev').addEventListener('click', () => passo(-1));
     lightbox.querySelector('.lb-next').addEventListener('click', () => passo(1));
@@ -153,8 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Trilho de slides (setas) ---------- */
   $$('[data-trilho-ir]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const trilho = btn.closest('.work-group').querySelector('[data-trilho]');
-      const slide = trilho.querySelector('.slide');
+      const trilho = btn.closest('.proj-wrap, .work-group').querySelector('[data-trilho]');
+      const slide = trilho.querySelector('.slide, .proj-card');
       const passo = slide ? slide.getBoundingClientRect().width + 18 : trilho.clientWidth;
       trilho.scrollBy({ left: passo * parseInt(btn.dataset.trilhoIr, 10), behavior: 'smooth' });
     });

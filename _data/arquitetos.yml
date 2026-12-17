@@ -1,132 +1,202 @@
-chamada: "para arquitetos, escritórios e construtoras"
-titulo: "você projeta, eu *produzo*"
-texto: "renders com IA, book de vendas, detalhamento e executivo. você entrega mais, sem aumentar a equipe."
-imagem: "/assets/img/ia/terra-24.webp"
-imagem_alt: "Render com IA da fachada de casas em condomínio ao entardecer"
-botao: "pedir orçamento"
-mensagem_whatsapp: "Olá, Laís! Sou arquiteto(a) e quero um orçamento."
+chamada: para arquitetos, escritórios e construtoras
+titulo: você projeta, eu *produzo*
+texto: renders com IA, book de vendas, detalhamento e executivo. você entrega mais, sem aumentar a equipe.
+imagem: /assets/img/ia/terra-24.webp
+imagem_alt: Render com IA da fachada de casas em condomínio ao entardecer
+botao: pedir orçamento
+mensagem_whatsapp: Olá, Laís! Sou arquiteto(a) e quero um orçamento.
 etiquetas:
-  - "render com IA"
-  - "book de vendas"
-  - "implantação"
-  - "planta humanizada"
-  - "modelagem 3D"
-  - "detalhamento"
-  - "executivo"
-ia_chamada: "render com inteligência artificial"
-ia_titulo: "do print do SketchUp ao *render*"
-ia_texto: "você manda o print, eu devolvo o render. arraste pra ver a diferença."
+- render com IA
+- book de vendas
+- implantação
+- planta humanizada
+- modelagem 3D
+- detalhamento
+- executivo
+ia_chamada: render com inteligência artificial
+ia_titulo: do print do SketchUp ao *render*
+ia_texto: você manda o print, eu devolvo o render. arraste pra ver a diferença.
 ia_vantagens:
-  - icone: "alvo"
-    titulo: "fiel ao projeto"
-    texto: "segue o seu modelo"
-  - icone: "imagem"
-    titulo: "entrega rápida"
-    texto: "em dias, não semanas"
-  - icone: "medalha"
-    titulo: "qualidade de book"
-    texto: "pronta pra vender"
+- icone: alvo
+  titulo: fiel ao projeto
+  texto: segue o seu modelo
+- icone: imagem
+  titulo: entrega rápida
+  texto: em dias, não semanas
+- icone: medalha
+  titulo: qualidade de book
+  texto: pronta pra vender
 comparacoes:
-  - ambiente: "fachada"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-fachada-print.webp"
-    imagem_ia: "/assets/img/compare/tv-fachada-ia.webp"
-  - ambiente: "cozinha"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-cozinha-print.webp"
-    imagem_ia: "/assets/img/compare/tv-cozinha-ia.webp"
-  - ambiente: "portaria"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-portaria-print.webp"
-    imagem_ia: "/assets/img/compare/tv-portaria-ia.webp"
-  - ambiente: "sala de estar"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-estar-print.webp"
-    imagem_ia: "/assets/img/compare/tv-estar-ia.webp"
-  - ambiente: "área de lazer"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-praca-print.webp"
-    imagem_ia: "/assets/img/compare/tv-praca-ia.webp"
-  - ambiente: "vista aérea"
-    credito: "Residencial Terra Vitta"
-    imagem_print: "/assets/img/compare/tv-aerea-print.webp"
-    imagem_ia: "/assets/img/compare/tv-aerea-ia.webp"
-book_chamada: "book de vendas"
-book_botao: "quero um book pro meu empreendimento"
-ia_botao: "quero meus renders com IA"
-book_titulo: "um empreendimento *inteiro* com IA"
-book_texto: "do condomínio à casa decorada, tudo pra lançar e vender na planta."
-book_nome: "Residencial Terra Vitta"
+- ambiente: fachada
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-fachada-print.webp
+  imagem_ia: /assets/img/compare/tv-fachada-ia.webp
+- ambiente: cozinha
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-cozinha-print.webp
+  imagem_ia: /assets/img/compare/tv-cozinha-ia.webp
+- ambiente: portaria
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-portaria-print.webp
+  imagem_ia: /assets/img/compare/tv-portaria-ia.webp
+- ambiente: sala de estar
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-estar-print.webp
+  imagem_ia: /assets/img/compare/tv-estar-ia.webp
+- ambiente: área de lazer
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-praca-print.webp
+  imagem_ia: /assets/img/compare/tv-praca-ia.webp
+- ambiente: vista aérea
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-aerea-print.webp
+  imagem_ia: /assets/img/compare/tv-aerea-ia.webp
+book_chamada: book de vendas
+book_botao: quero um book pro meu empreendimento
+ia_botao: quero meus renders com IA
+book_titulo: um empreendimento *inteiro* com IA
+book_texto: do condomínio à casa decorada, tudo pra lançar e vender na planta.
+book_nome: Residencial Terra Vitta
 book_ficha:
-  - rotulo: "imagens"
-    valor: "36 renders com IA"
-  - rotulo: "conteúdo"
-    valor: "implantação, áreas comuns, fachadas, interiores e planta"
-  - rotulo: "base"
-    valor: "modelo 3D em SketchUp"
+- rotulo: imagens
+  valor: 36 renders com IA (aqui, uma amostra)
+- rotulo: conteúdo
+  valor: implantação, áreas comuns, fachadas, interiores e planta
+- rotulo: base
+  valor: modelo 3D em SketchUp
 book_imagens:
-  - imagem: "/assets/img/ia/terra-31.webp"
-    legenda: "implantação"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-30.webp"
-    legenda: "vista aérea"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-28.webp"
-    legenda: "portaria"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-29.webp"
-    legenda: "área de lazer"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-26.webp"
-    legenda: "rua interna"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-27.webp"
-    legenda: "acesso de pedestres"
-    grupo: "condominio"
-  - imagem: "/assets/img/ia/terra-24.webp"
-    legenda: "fachada"
-    grupo: "casa"
-  - imagem: "/assets/img/ia/terra-25.webp"
-    legenda: "fachada"
-    grupo: "casa"
-  - imagem: "/assets/img/ia/terra-08.webp"
-    legenda: "piscina"
-    grupo: "casa"
-  - imagem: "/assets/img/ia/terra-01.webp"
-    legenda: "cozinha"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-02.webp"
-    legenda: "jantar"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-03.webp"
-    legenda: "sala de estar"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-04.webp"
-    legenda: "sala de estar"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-07.webp"
-    legenda: "área gourmet"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-11.webp"
-    legenda: "suíte"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-14.webp"
-    legenda: "quarto"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-17.webp"
-    legenda: "quarto"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-10.webp"
-    legenda: "banheiro"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-13.webp"
-    legenda: "quarto"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-22.webp"
-    legenda: "closet"
-    grupo: "interiores"
-  - imagem: "/assets/img/ia/terra-19.webp"
-    legenda: "banheiro"
-    grupo: "interiores"
-book_planta: "/assets/img/ia/terra-planta.webp"
-book_planta_legenda: "planta humanizada"
+- imagem: /assets/img/ia/terra-31.webp
+  legenda: implantação
+  grupo: condominio
+- imagem: /assets/img/ia/terra-30.webp
+  legenda: vista aérea
+  grupo: condominio
+- imagem: /assets/img/ia/terra-28.webp
+  legenda: portaria
+  grupo: condominio
+- imagem: /assets/img/ia/terra-29.webp
+  legenda: área de lazer
+  grupo: condominio
+- imagem: /assets/img/ia/terra-24.webp
+  legenda: fachada
+  grupo: casa
+- imagem: /assets/img/ia/terra-08.webp
+  legenda: piscina
+  grupo: casa
+- imagem: /assets/img/ia/terra-01.webp
+  legenda: cozinha
+  grupo: interiores
+- imagem: /assets/img/ia/terra-03.webp
+  legenda: sala de estar
+  grupo: interiores
+- imagem: /assets/img/ia/terra-11.webp
+  legenda: suíte
+  grupo: interiores
+book_planta: /assets/img/ia/terra-planta.webp
+book_planta_legenda: planta humanizada
+projetos_chamada: outros projetos
+projetos_titulo: mais projetos com *IA*
+projetos_texto: um projeto por cartão. toque pra ver as imagens.
+projetos:
+- nome: Apartamento integrado
+  credito: sala, cozinha, gourmet e suíte
+  imagens:
+  - imagem: /assets/img/projetos/apto-integrado-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-integrado-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-integrado-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-integrado-04.webp
+    legenda: ''
+- nome: Escritório
+  credito: sala de reunião e recepção
+  imagens:
+  - imagem: /assets/img/projetos/escritorio-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/escritorio-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/escritorio-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/escritorio-04.webp
+    legenda: ''
+- nome: Cozinha e gourmet
+  credito: apartamento
+  imagens:
+  - imagem: /assets/img/projetos/cozinha-gourmet-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
+    legenda: ''
+- nome: Apartamento de família
+  credito: sala, cozinha, suíte e varanda
+  imagens:
+  - imagem: /assets/img/projetos/apto-familia-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-familia-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-familia-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-familia-04.webp
+    legenda: ''
+- nome: Casa
+  credito: fachada, área externa e cozinha
+  imagens:
+  - imagem: /assets/img/projetos/casa-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/casa-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/casa-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/casa-04.webp
+    legenda: ''
+- nome: Lavabo e sala
+  credito: apartamento
+  imagens:
+  - imagem: /assets/img/projetos/lavabo-sala-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/lavabo-sala-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/lavabo-sala-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/lavabo-sala-04.webp
+    legenda: ''
+- nome: Living e jantar
+  credito: apartamento
+  imagens:
+  - imagem: /assets/img/projetos/living-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/living-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/living-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/living-04.webp
+    legenda: ''
+- nome: Salas comerciais
+  credito: reunião e espera
+  imagens:
+  - imagem: /assets/img/projetos/salas-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/salas-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/salas-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/salas-04.webp
+    legenda: ''
+- nome: Sala e quarto
+  credito: apartamento
+  imagens:
+  - imagem: /assets/img/projetos/apto-claro-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/apto-claro-02.webp
+    legenda: ''
+- nome: Casa com área de lazer
+  credito: fachada e área de lazer
+  imagens:
+  - imagem: /assets/img/projetos/externa-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/externa-02.webp
+    legenda: ''
