@@ -1,0 +1,55 @@
+{%- comment -%} Chamada final, rodapé, ficha do projeto e janela de ampliar imagens — comum a todas as páginas. {%- endcomment -%}
+{%- assign g = site.data.geral -%}
+{%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
+{%- capture insta -%}https://www.instagram.com/{{ g.instagram_usuario }}{%- endcapture -%}
+{%- assign ct = site.data.contato -%}
+{%- capture wa_msg -%}{{ wa }}{% if include.mensagem %}&text={{ include.mensagem | url_encode | replace: '+', '%20' }}{% endif %}{%- endcapture -%}
+  <div class="wrap">
+    <section class="cta reveal" id="contato">
+      <em>{{ ct.frase | escape }}</em>
+      <h2>{{ ct.titulo | escape }}</h2>
+      <p>{{ ct.texto | escape }}</p>
+      <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="wpp" %}{{ ct.botao_orcamento | escape }}</a>
+      <a href="mailto:{{ g.email }}" class="pill pill-light pill-big">{% include icone.html nome="email2" %}{{ ct.botao_email | escape }}</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-card">
+      <a href="{{ '/' | relative_url }}" class="logo"><b>laís</b><i class="logo-dot">·</i><em>3d</em></a>
+      <div class="foot-social">
+        <a href="{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% include icone.html nome="wpp" %}</a>
+        <a href="{{ insta }}" target="_blank" rel="noopener" aria-label="Instagram">{% include icone.html nome="insta2" %}</a>
+        <a href="mailto:{{ g.email }}" aria-label="E-mail">{% include icone.html nome="email2" %}</a>
+      </div>
+      <small>© <span class="js-year">{{ site.data.inicio.ano | escape }}</span> {{ g.nome | escape }} · @{{ g.instagram_usuario | escape }}</small>
+    </div>
+  </div>
+</footer>
+
+<div class="pj" hidden role="dialog" aria-modal="true" aria-label="projeto">
+  <div class="pj-top">
+    <button class="pj-close" aria-label="fechar">{% include icone.html nome="fechar" %}</button>
+    <div class="pj-head"><b class="pj-title"></b><small class="pj-n"></small></div>
+  </div>
+  <div class="pj-stage"></div>
+  <p class="pj-cap"></p>
+  <div class="pj-thumbs"></div>
+  <div class="pj-body">
+    <div class="pj-meta"></div>
+    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-dark pill-big pj-cta cta-anim">{% include icone.html nome="wpp" %}quero um projeto assim</a>
+  </div>
+</div>
+
+<div class="lightbox">
+  <button class="lb-close" aria-label="Fechar">{% include icone.html nome="fechar" %}</button>
+  <button class="lb-nav lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div><img src="" alt=""><div class="lb-cap"></div></div>
+  <button class="lb-nav lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script src="{{ '/assets/js/main.js' | relative_url }}?v=2026-12-17"></script>
+</body>
+</html>

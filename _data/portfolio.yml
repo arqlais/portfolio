@@ -1,7 +1,25 @@
-chamada: trabalhos
-titulo: portfólio de *renders*
-texto: uma seleção de imagens produzidas pra escritórios de arquitetura, designers e projetos autorais — em V-Ray e com renderização por IA.
+chamada: acervo
+titulo: mais *renders*
+texto: imagens produzidas pra escritórios de arquitetura, designers e projetos autorais. as mais recentes são feitas com IA; as mais antigas, em V-Ray.
 imagens:
+  - imagem: /assets/img/ia/terra-05.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
+  - imagem: /assets/img/ia/terra-12.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
+  - imagem: /assets/img/ia/terra-13.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
+  - imagem: /assets/img/ia/terra-21.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
+  - imagem: /assets/img/ia/terra-09.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
+  - imagem: /assets/img/ia/terra-15.webp
+    projeto: Residencial Terra Vitta
+    tipo: ia
   - imagem: /assets/img/gallery/g01.jpg
     projeto: Barlô Arquitetura
     tipo: vray

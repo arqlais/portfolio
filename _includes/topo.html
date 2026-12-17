@@ -1,0 +1,48 @@
+{%- comment -%}
+  Cabeçalho comum às páginas do site (início, arquitetos e estudantes).
+  Parâmetros: pagina = inicio | arquitetos | estudantes · titulo e descricao (opcionais, para a aba e o Google).
+{%- endcomment -%}
+{%- assign g = site.data.geral -%}
+{%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
+{%- assign titulo_aba = include.titulo | default: g.titulo_pagina -%}
+{%- assign descricao_aba = include.descricao | default: g.descricao_pagina -%}
+{%- if include.pagina == 'inicio' %}{% assign base = '' %}{% else %}{% assign base = '/' %}{% endif -%}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>{{ titulo_aba | escape }}</title>
+<meta name="description" content="{{ descricao_aba | escape }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234b5e6c'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' font-style='italic' fill='%23f5f2ee' text-anchor='middle'%3El%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#efe7dd">
+<link rel="preload" href="{{ '/assets/fonts/Poppins-Regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/novo.css' | relative_url }}?v=2026-12-17">
+{%- assign c = site.data.cores %}
+<style>:root{
+{%- if c.fundo %}--cream:{{ c.fundo }};{% endif %}{% if c.fundo_2 %}--cream-2:{{ c.fundo_2 }};{% endif %}{% if c.cartao %}--card:{{ c.cartao }};{% endif %}
+{%- if c.principal %}--navy:{{ c.principal }};--navy-soft:color-mix(in srgb,{{ c.principal }} 8%,transparent);{% endif %}{% if c.principal_escuro %}--navy-dark:{{ c.principal_escuro }};{% endif %}
+{%- if c.destaque %}--terra:{{ c.destaque }};{% endif %}{% if c.destaque_escuro %}--terra-dark:{{ c.destaque_escuro }};{% endif %}{% if c.destaque_suave %}--terra-soft:{{ c.destaque_suave }};{% endif %}{% if c.destaque_clarinho %}--terra-tint:{{ c.destaque_clarinho }};{% endif %}
+{%- if c.texto %}--ink:{{ c.texto }};{% endif %}{% if c.texto_suave %}--muted:{{ c.texto_suave }};{% endif %}{% if c.texto_claro %}--claro:{{ c.texto_claro }};{% endif %}{% if c.linhas %}--line:{{ c.linhas }};{% endif %}
+}</style>
+</head>
+<body class="pg-{{ include.pagina }}">
+
+<header class="top">
+  <div class="wrap">
+    <a href="{{ '/' | relative_url }}" class="logo" aria-label="laís 3d, início"><b>laís</b><i class="logo-dot">·</i><em>3d</em></a>
+    <nav class="top-nav">
+      <a href="{{ '/' | relative_url }}"{% if include.pagina == 'inicio' %} class="on"{% endif %}>início</a>
+      <a href="{{ '/arquitetos/' | relative_url }}"{% if include.pagina == 'arquitetos' %} class="on"{% endif %}>arquitetos</a>
+      <a href="{{ '/estudantes/' | relative_url }}"{% if include.pagina == 'estudantes' %} class="on"{% endif %}>estudantes</a>
+    </nav>
+    <a href="{{ wa }}" target="_blank" rel="noopener" class="pill pill-dark top-cta">{% include icone.html nome="wpp" %}<span>orçamento</span></a>
+  </div>
+</header>
+
+<nav class="tabbar glass" aria-label="menu">
+  <a href="{{ '/' | relative_url }}"{% if include.pagina == 'inicio' %} class="on"{% endif %}>{% include icone.html nome="casa2" %}<span>início</span></a>
+  <a href="{{ '/arquitetos/' | relative_url }}"{% if include.pagina == 'arquitetos' %} class="on"{% endif %}>{% include icone.html nome="predio" %}<span>arquitetos</span></a>
+  <a href="{{ '/estudantes/' | relative_url }}"{% if include.pagina == 'estudantes' %} class="on"{% endif %}>{% include icone.html nome="capelo" %}<span>estudantes</span></a>
+  <a href="{{ wa }}" target="_blank" rel="noopener" class="wa">{% include icone.html nome="wpp" %}<span>whatsapp</span></a>
+</nav>

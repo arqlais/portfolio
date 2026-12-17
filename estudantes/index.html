@@ -1,0 +1,67 @@
+---
+# Página para estudantes de arquitetura. Textos e imagens em _data/estudantes.yml. Editável pelo painel em /admin.
+permalink: /estudantes/
+---
+{%- assign g = site.data.geral -%}
+{%- assign est = site.data.estudantes -%}
+{%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
+{%- capture wa_msg -%}{{ wa }}&text={{ est.mensagem_whatsapp | url_encode | replace: '+', '%20' }}{%- endcapture -%}
+{% include topo.html pagina="estudantes" titulo="Laís Vieira — mapas, pranchas, slides e renders para TCC" descricao=est.texto %}
+
+<main>
+  <div class="wrap">
+    <section class="hero hero-grid">
+      <div>
+        <span class="eyebrow">{{ est.chamada | escape }}</span>
+        <h1>{% include destaque.html texto=est.titulo %}</h1>
+        <p class="lead">{{ est.texto | escape }}</p>
+        <div class="hero-actions">
+          <a href="#{{ est.secoes.first.id }}" class="pill pill-dark pill-big">ver trabalhos</a>
+          <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="wpp" %}orçamento</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="guide" aria-label="nesta página">
+    <div class="guide-row">
+      {%- for s in est.secoes %}
+      <a href="#{{ s.id }}"><i>{{ forloop.index }}</i>{{ s.curto | default: s.chamada | escape }}</a>
+      {%- endfor %}
+      <a href="#como"><i>{{ est.secoes.size | plus: 1 }}</i>como funciona</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    {%- for s in est.secoes %}
+    {%- assign prox = est.secoes[forloop.index] %}
+    <section class="sec" id="{{ s.id }}">
+      <div class="sec-head">
+        <span class="step"><b>{{ forloop.index }}</b>{{ s.chamada | escape }}</span>
+        <h2>{% include destaque.html texto=s.titulo %}</h2>
+        <p>{{ s.texto | escape }}</p>
+      </div>
+      {%- if s.comparacoes.size > 0 %}{% include comparar.html lista=s.comparacoes %}<p class="sub">projetos <span>{{ s.projetos.size }}</span></p>{% endif %}
+      {%- if s.tipo == 'mapas' %}{% assign aj = 'redondo' %}{% else %}{% assign aj = '' %}{% endif %}
+      {% include projetos.html lista=s.projetos id=s.id ajuste=aj fiz=s.fiz softwares=s.softwares %}
+      {%- if prox %}
+      <a class="next" href="#{{ prox.id }}">próximo: <span>{{ prox.chamada | escape }}</span>{% include icone.html nome="seta" %}</a>
+      {%- else %}
+      <a class="next" href="#como">próximo: <span>como funciona</span>{% include icone.html nome="seta" %}</a>
+      {%- endif %}
+    </section>
+    {%- endfor %}
+
+    <section class="sec" id="como">
+      <div class="sec-head">
+        <span class="step"><b>{{ est.secoes.size | plus: 1 }}</b>{{ est.etapas_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=est.etapas_titulo %}</h2>
+      </div>
+      <div class="steps">
+        {%- for e in est.etapas %}
+        <div class="stp"><i>0{{ forloop.index }}</i><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div>
+        {%- endfor %}
+      </div>
+    </section>
+  </div>
+{% include rodape.html mensagem=est.mensagem_whatsapp %}

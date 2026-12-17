@@ -1,9 +1,24 @@
-chamada_topo: "renderização · modelagem · detalhamento"
+titulo: "eu sou a *Laís*"
+texto: "cuido da parte técnica e visual do seu projeto: detalhamento, executivo e render com IA pra escritórios e arquitetos, e mapas, pranchas e slides pra quem está no TCC."
+papeis:
+  - {icone: "capelo", texto: "arquitetura e urbanismo · 10º período"}
+  - {icone: "predio", texto: "2 anos de estágio em escritório"}
+  - {icone: "lapis", texto: "designer e freelancer"}
+escolha: "por onde você quer começar?"
+atalhos_titulo: "o que eu *faço*"
+atalhos:
+  - {icone: "lapis", titulo: "detalhamento", texto: "marcenaria e pedras", link: "/arquitetos/#detalhamento"}
+  - {icone: "prancheta", titulo: "projeto executivo", texto: "plantas, elétrica e vistas", link: "/arquitetos/#detalhamento"}
+  - {icone: "imagem", titulo: "render com IA", texto: "do print ao foto-real", link: "/arquitetos/#ia"}
+  - {icone: "maleta", titulo: "book de vendas", texto: "empreendimentos", link: "/arquitetos/#book"}
+  - {icone: "mapa", titulo: "mapas urbanos", texto: "diagnóstico do entorno", link: "/estudantes/#mapas"}
+  - {icone: "tela", titulo: "slides e pranchas", texto: "pro TCC e banca", link: "/estudantes/#slides"}
+chamada_topo: "detalhamento · render IA · TCC"
 ano: "2026"
 foto: "/assets/img/profile.jpg"
 foto_alt: "Retrato de Laís Vieira"
 saudacao: "muito prazer!"
-apresentacao: "sou **Laís** — estudante de Arquitetura e Urbanismo, no 10º período, com experiência anterior na área de design gráfico que contribui pra minha organização visual, apresentação, composição e cuidado com as entregas.\n\n**você projeta, eu cuido da produção:** ofereço apoio e terceirização pra arquitetos, designers e escritórios — assumindo renderização, modelagem 3D, detalhamento e projeto executivo — e também atendo estudantes com demandas acadêmicas."
+apresentacao: "sou **Laís**, estudante de Arquitetura e Urbanismo e designer. **você projeta, eu cuido da produção:** renders com IA, detalhamento e executivo pra arquitetos, e mapas, pranchas e slides pra estudantes."
 selos:
   - icone: "formatura"
     titulo: "formando em Arquitetura"
@@ -15,24 +30,74 @@ selos:
     titulo: "experiência em escritório"
     texto: "2 anos de estágio + freelancer em andamento"
 botao_portfolio: "ver portfólio"
+botao_arquitetos: "sou arquiteto"
+botao_estudantes: "sou estudante"
 botao_whatsapp: "falar no whatsapp"
 faixa_rolante:
-  - "renderização"
-  - "modelagem 3d"
   - "detalhamento"
   - "projeto executivo"
+  - "render com IA"
+  - "book de vendas"
+  - "modelagem 3d"
   - "mapas urbanos"
   - "pranchas e monografia"
+  - "slides de TCC"
 numeros:
   - numero: 5
     sufixo: "+"
     legenda: "anos de experiência na área do design gráfico"
-  - numero: 150
+    curta: "anos de design"
+  - numero: 250
     sufixo: "+"
-    legenda: "imagens no portfólio"
+    legenda: "imagens entregues"
+    curta: "imagens entregues"
   - numero: 8
     sufixo: "+"
     legenda: "softwares dominados"
+    curta: "softwares"
 destaque_frase: "você projeta"
 destaque_titulo: "eu cuido da produção"
 destaque_texto: "ofereço apoio e terceirização de produção pra arquitetos, designers e escritórios — assumindo renderização, modelagem 3D, detalhamento e projeto executivo, pra você ganhar tempo e entregar com qualidade."
+portas_chamada: "para quem"
+portas_titulo: "escolha o seu *caminho*"
+portas_texto: "veja só o que importa pra você."
+portas:
+  - pagina: "arquitetos"
+    etiqueta: "arquitetos, escritórios e construtoras"
+    titulo: "terceirização *técnica*"
+    texto: "detalhamento executivo e de marcenaria, renders com IA, book de vendas e modelagem."
+    imagem: "/assets/img/ia/terra-28.webp"
+    imagem_alt: "Portaria de condomínio renderizada com IA ao entardecer"
+    itens:
+      - "detalhamento"
+      - "executivo"
+      - "render IA"
+    botao: "ver trabalhos pra arquitetos"
+  - pagina: "estudantes"
+    etiqueta: "estudantes de arquitetura"
+    titulo: "apoio pro seu *TCC*"
+    texto: "mapas urbanos, pranchas, slides de apresentação e renders pra você chegar na banca com segurança."
+    imagem: "/assets/img/estudantes/poty-fachada.webp"
+    imagem_alt: "Render com IA da fachada da Arena Poty, TCC do Cláudio C."
+    itens:
+      - "mapas"
+      - "pranchas"
+      - "slides"
+    botao: "ver trabalhos pra estudantes"
+ia_texto: "hoje todos os meus renders são feitos com IA, a partir do print do seu modelo. arraste o marcador e veja a diferença."
+ia_botao: "ver mais comparações"
+recentes_chamada: "trabalhos recentes"
+recentes_titulo: "um pouco do que eu *faço*"
+recentes:
+  - imagem: "/assets/img/ia/terra-28.webp"
+    legenda: "portaria · render com IA"
+  - imagem: "/assets/img/estudantes/aurora-1-ret.webp"
+    legenda: "mapa de uso e ocupação · TFG"
+  - imagem: "/assets/img/ia/terra-01.webp"
+    legenda: "cozinha · render com IA"
+  - imagem: "/assets/img/detalhamento/detalh-sobrado-01.webp"
+    legenda: "planta humanizada · detalhamento"
+  - imagem: "/assets/img/ia/terra-30.webp"
+    legenda: "vista aérea · book de vendas"
+  - imagem: "/assets/img/estudantes/salvador-01-ret.webp"
+    legenda: "mapa de uso do solo · diagnóstico"

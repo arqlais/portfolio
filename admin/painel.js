@@ -95,6 +95,35 @@
             fields: [{ type: 'duas', campos: [{ type: 'number', name: 'numero', label: 'número' }, texto('sufixo', 'depois do número (ex.: +)')] }, texto('legenda', 'legenda')],
             novo: () => ({ numero: 10, sufixo: '+', legenda: '' }) },
         ] },
+        { titulo: 'botões do início', campos: [
+          { type: 'duas', campos: [texto('botao_arquitetos', 'botão “sou arquiteto”'), texto('botao_estudantes', 'botão “sou estudante”')] },
+        ] },
+        { titulo: 'caminhos (arquitetos e estudantes)', campos: [
+          texto('portas_chamada', 'chamada'), titulo('portas_titulo'), textoLongo('portas_texto', 'texto'),
+          { type: 'list', name: 'portas', label: 'os dois cartões', singular: 'cartão', resumo: (p) => p.etiqueta,
+            fields: [
+              { type: 'image', name: 'imagem', label: 'imagem', pasta: 'assets/img', proporcao: '16/9', enquadramento: 'enquadramento' },
+              { type: 'duas', campos: [texto('etiqueta', 'etiqueta'), titulo()] },
+              textoLongo('texto', 'texto'),
+              { type: 'list', name: 'itens', label: 'itens da lista', singular: 'item', layout: 'chips' },
+              { type: 'duas', campos: [texto('botao', 'texto do link'), texto('imagem_alt', 'descrição da imagem')] },
+            ],
+            novo: () => ({ pagina: 'arquitetos', etiqueta: '', titulo: '', texto: '', imagem: '', itens: [], botao: '' }) },
+        ] },
+        { titulo: 'destaque da IA', campos: [
+          textoLongo('ia_texto', 'texto ao lado da comparação', { hint: 'a imagem é a primeira comparação da página dos arquitetos.' }),
+          texto('ia_botao', 'texto do botão'),
+        ] },
+        { titulo: 'trabalhos recentes', campos: [
+          texto('recentes_chamada', 'chamada'), titulo('recentes_titulo'),
+          { type: 'list', name: 'recentes', label: '', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
+            fields: [
+              { type: 'image', name: 'imagem', label: '', pasta: 'assets/img', proporcao: '16/10', enquadramento: 'enquadramento', curto: true },
+              texto('legenda', 'legenda'),
+              { type: 'opcoes', name: 'inteira', label: '', opcoes: [['', 'preencher'], ['sim', 'imagem inteira (mapas, slides)']] },
+            ],
+            novo: () => ({ imagem: '', legenda: '' }) },
+        ] },
         { titulo: 'faixa escura (“você projeta”)', campos: [
           texto('destaque_frase', 'frase em letra cursiva'), texto('destaque_titulo', 'título'), textoLongo('destaque_texto', 'texto'),
         ] },
@@ -181,20 +210,122 @@
       ],
     },
     {
-      arquivo: 'para_quem', nome: 'para quem', ancora: '#sobre',
-      titulo: 'para <span class="script">quem</span>',
-      descricao: 'as abas “sou arquiteto ou designer” e “sou estudante”.',
+      id: 'arq-topo', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · topo', ancora: '#topo',
+      titulo: 'página dos <span class="script">arquitetos</span>',
+      descricao: 'o começo da página /arquitetos: título, texto, etiquetas, imagem e botão do WhatsApp.',
       grupos: [
-        { titulo: 'abas', campos: [
-          { type: 'list', name: 'publicos', label: '', singular: 'aba', resumo: (p) => p.botao,
-            fields: [
-              { type: 'duas', campos: [texto('botao', 'texto do botão'), texto('etiqueta', 'etiqueta')] },
-              texto('titulo', 'título'), textoLongo('texto', 'texto'),
-              { type: 'list', name: 'itens', label: 'itens da lista', singular: 'item', layout: 'chips' },
-            ],
-            novo: () => ({ botao: '', etiqueta: '', titulo: '', texto: '', itens: [] }) },
+        { titulo: 'textos', campos: [texto('chamada', 'chamada'), titulo(), textoLongo('texto', 'texto'),
+          { type: 'list', name: 'etiquetas', label: 'etiquetas', singular: 'etiqueta', layout: 'chips' }] },
+        { titulo: 'imagem', campos: [
+          { type: 'image', name: 'imagem', label: 'imagem em arco', pasta: 'assets/img/ia', proporcao: '4/5', forma: 'arco', enquadramento: 'imagem_enquadramento' },
+          texto('imagem_alt', 'descrição da imagem'),
         ] },
-        { titulo: 'título da seção', campos: [texto('chamada', 'chamada'), titulo()] },
+        { titulo: 'botão', campos: [texto('botao', 'texto do botão'), texto('mensagem_whatsapp', 'mensagem que já vem escrita no WhatsApp')] },
+      ],
+    },
+    {
+      id: 'arq-ia', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · print × IA', ancora: '#ia',
+      titulo: 'print × <span class="script">IA</span>',
+      descricao: 'as comparações de arrastar. use imagens no formato paisagem (16:9), o print e o render do mesmo ângulo.',
+      grupos: [
+        { titulo: 'comparações', campos: [
+          { type: 'list', name: 'comparacoes', label: '', singular: 'comparação', resumo: (c) => c.ambiente,
+            fields: [
+              { type: 'duas', classe: 'comparacao-par', campos: [
+                { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '16/9', enquadramento: 'enquadramento', par: 'imagem_ia', curto: true },
+                { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '16/9', enquadramento: 'enquadramento', par: 'imagem_print', curto: true },
+              ] },
+              { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'crédito')] },
+            ],
+            novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }) },
+        ] },
+        { titulo: 'textos', campos: [texto('ia_chamada', 'chamada'), titulo('ia_titulo'), textoLongo('ia_texto', 'texto'),
+          { type: 'list', name: 'ia_vantagens', label: 'vantagens', singular: 'vantagem', resumo: (v) => v.titulo,
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), texto('texto', 'texto')],
+            novo: () => ({ icone: 'alvo', titulo: '', texto: '' }) }] },
+      ],
+    },
+    {
+      id: 'arq-book', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · book de vendas', ancora: '#book',
+      titulo: 'book de <span class="script">vendas</span>',
+      descricao: 'o empreendimento completo. a primeira imagem aparece grande. cada imagem tem um grupo (condomínio, casa ou interiores) para os filtros.',
+      grupos: [
+        { titulo: 'imagens', campos: [
+          { type: 'list', name: 'book_imagens', label: '', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
+            fields: [
+              { type: 'image', name: 'imagem', label: '', pasta: 'assets/img/ia', proporcao: '16/10', enquadramento: 'enquadramento', curto: true },
+              texto('legenda', 'legenda'),
+              { type: 'opcoes', name: 'grupo', label: '', opcoes: [['condominio', 'condomínio'], ['casa', 'casa'], ['interiores', 'interiores']] },
+            ],
+            novo: () => ({ imagem: '', legenda: '', grupo: 'interiores' }) },
+        ] },
+        { titulo: 'planta humanizada (ao lado)', campos: [
+          { type: 'image', name: 'book_planta', label: 'planta', pasta: 'assets/img/ia', proporcao: '9/16' },
+          texto('book_planta_legenda', 'legenda'),
+        ] },
+        { titulo: 'textos e ficha', campos: [texto('book_chamada', 'chamada'), titulo('book_titulo'), textoLongo('book_texto', 'texto'),
+          texto('book_nome', 'nome do empreendimento'),
+          { type: 'list', name: 'book_ficha', label: 'ficha', singular: 'linha', layout: 'linhas',
+            fields: [texto('rotulo', 'item'), texto('valor', 'valor')], novo: () => ({ rotulo: '', valor: '' }) }] },
+      ],
+    },
+    {
+      id: 'est-topo', arquivo: 'estudantes', modelo: 'estudantes/index.html', nome: 'estudantes · topo e serviços', ancora: '#topo',
+      titulo: 'página dos <span class="script">estudantes</span>',
+      descricao: 'o começo da página /estudantes, os cartões de serviço e o passo a passo.',
+      grupos: [
+        { titulo: 'textos', campos: [texto('chamada', 'chamada'), titulo(), textoLongo('texto', 'texto'),
+          { type: 'list', name: 'etiquetas', label: 'etiquetas', singular: 'etiqueta', layout: 'chips' }] },
+        { titulo: 'imagem (círculo)', campos: [
+          { type: 'image', name: 'imagem', label: 'imagem', pasta: 'assets/img/estudantes', proporcao: '1/1' },
+          texto('imagem_alt', 'descrição da imagem'),
+        ] },
+        { titulo: 'botão', campos: [texto('botao', 'texto do botão'), texto('mensagem_whatsapp', 'mensagem que já vem escrita no WhatsApp')] },
+        { titulo: 'serviços', campos: [texto('servicos_chamada', 'chamada'), titulo('servicos_titulo'),
+          { type: 'list', name: 'servicos', label: '', singular: 'serviço', resumo: (x) => x.titulo,
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), textoLongo('texto', 'texto')],
+            novo: () => ({ icone: 'mapa', titulo: '', texto: '' }) }] },
+        { titulo: 'passo a passo', campos: [texto('etapas_chamada', 'chamada'), titulo('etapas_titulo'),
+          { type: 'list', name: 'etapas', label: '', singular: 'etapa', resumo: (e) => e.titulo,
+            fields: [texto('titulo', 'título'), textoLongo('texto', 'texto')], novo: () => ({ titulo: '', texto: '' }) }] },
+      ],
+    },
+    {
+      id: 'est-trabalhos', arquivo: 'estudantes', modelo: 'estudantes/index.html', nome: 'estudantes · trabalhos', ancora: '#trabalhos',
+      titulo: 'mapas, pranchas e <span class="script">slides</span>',
+      descricao: 'cada bloco é uma parte da página (mapas, pranchas, slides ou galeria). dentro dele, cada projeto vira uma aba. nunca use imagem com carimbo, RGM ou dados de cliente.',
+      grupos: [
+        { titulo: 'blocos', campos: [
+          { type: 'list', name: 'secoes', label: '', singular: 'bloco', resumo: (x) => x.chamada,
+            fields: [
+              { type: 'opcoes', name: 'tipo', label: 'tipo', opcoes: [['mapas', 'mapas'], ['pranchas', 'pranchas'], ['slides', 'slides (arrastar)'], ['galeria', 'galeria']] },
+              { type: 'duas', campos: [texto('chamada', 'chamada (aparece no menu)'), titulo()] },
+              textoLongo('texto', 'texto'),
+              { type: 'list', name: 'grupos', label: 'projetos (abas)', singular: 'projeto', resumo: (g) => g.nome,
+                fields: [
+                  { type: 'duas', campos: [texto('nome', 'nome do projeto'), texto('credito', 'local · autor (sobrenome abreviado)')] },
+                  { type: 'opcoes', name: 'formato', label: 'mapas', opcoes: [['circular', 'mapas circulares'], ['folha', 'folha inteira (A4)']] },
+                  { type: 'opcoes', name: 'cartao_final', label: '', opcoes: [['', 'sem cartão'], ['sim', 'cartão “pedir orçamento” no fim']] },
+                  { type: 'list', name: 'comparacoes', label: 'print × IA (opcional)', singular: 'comparação', resumo: (c) => c.ambiente,
+                fields: [
+                  { type: 'duas', classe: 'comparacao-par', campos: [
+                    { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_ia', curto: true },
+                    { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_print', curto: true },
+                  ] },
+                  { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'crédito')] },
+                ],
+                novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }) },
+                  { type: 'list', name: 'imagens', label: 'imagens', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
+                fields: [
+                  { type: 'image', name: 'imagem', label: '', pasta: 'assets/img/estudantes', proporcao: '4/3', enquadramento: 'enquadramento', curto: true },
+                  texto('legenda', 'legenda'),
+                ],
+                novo: () => ({ imagem: '', legenda: '' }) },
+                ],
+                novo: () => ({ nome: '', credito: '', imagens: [] }) },
+            ],
+            novo: () => ({ id: 'bloco-' + Date.now().toString(36), tipo: 'galeria', chamada: '', titulo: '', texto: '', grupos: [] }) },
+        ] },
       ],
     },
     {
@@ -788,7 +919,7 @@
     // Modelos do site (para a prévia ao vivo): a página e os trechos em _includes/.
     try {
       const inc = await gh(`/repos/${REPO}/contents/_includes?ref=${sha}`);
-      const nomes = ['index.html', 'portfolio-pdf.html', ...inc.filter((f) => f.type === 'file').map((f) => `_includes/${f.name}`)];
+      const nomes = ['index.html', 'arquitetos/index.html', 'estudantes/index.html', 'portfolio-pdf.html', ...inc.filter((f) => f.type === 'file').map((f) => `_includes/${f.name}`)];
       await Promise.all(nomes.map(async (n) => {
         modelosSite[n.replace(/^_includes\//, '')] = await gh(`/repos/${REPO}/contents/${n}?ref=${sha}`, { cru: true });
       }));
@@ -1694,7 +1825,8 @@
     const linhas = campo.layout === 'linhas';
     const container = el('div', grade ? 'grade' : 'lista');
     let ferramentas = null;
-    if (grade && lista.length > 1) {
+    // A busca e os filtros (V-Ray, IA, fora do PDF) só fazem sentido na galeria de renders, que tem projeto e tipo.
+    if (grade && lista.length > 1 && campo.fields.some((f) => f.name === 'tipo')) {
       ferramentas = el('div', 'grade-ferramentas');
       const busca = el('input');
       busca.type = 'search';
@@ -1959,7 +2091,7 @@
   const ajustarSite = () => {
     if (!lateralSite) return;
     const palco = $('#lateral-palco');
-    const largura = lateralSite.modelo === 'index.html' ? larguraSite : LARGURA_A4;
+    const largura = lateralSite.modelo === 'portfolio-pdf.html' ? LARGURA_A4 : larguraSite;
     const escala = Math.min(1, (palco.clientWidth - 2) / largura);
     const q = lateralSite.quadro;
     q.style.width = `${largura}px`;
@@ -1987,7 +2119,7 @@
     palco.innerHTML = '';
     const folha = el('div', 'previa-folha previa-site');
     const quadro = el('iframe');
-    quadro.title = modelo === 'index.html' ? 'pré-visualização do site' : 'pré-visualização do portfólio em PDF';
+    quadro.title = modelo === 'portfolio-pdf.html' ? 'pré-visualização do portfólio em PDF' : 'pré-visualização do site';
     folha.append(quadro);
     palco.append(folha);
     lateralSite = { folha, quadro, modelo };
@@ -2145,7 +2277,7 @@
       topo.append(h1, p, barraPdf());
     } else {
       const link = el('a', null, 'ver no site ↗');
-      link.href = `/${secao.ancora}`;
+      link.href = `/${secao.modelo && secao.modelo !== 'index.html' ? secao.modelo.replace(/index\.html$/, '') : ''}${secao.ancora}`;
       link.target = '_blank';
       link.rel = 'noopener';
       p.append(link);

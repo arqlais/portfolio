@@ -1,0 +1,16 @@
+{%- comment -%} Arrastar para comparar (print × IA). Parâmetro: lista = lista de comparações. {%- endcomment -%}
+<div class="cmp-rail">
+  {%- for c in include.lista %}
+  <div class="cmp-col">
+    <div class="cmp" data-cmp>
+      <div class="cmp-hint">arraste ↔</div>
+      <div class="base"><img src="{{ c.imagem_ia | relative_url }}"{% include enquadramento.html e=c.enquadramento %} alt="{{ c.ambiente | escape }} — render com IA" loading="lazy" decoding="async"></div>
+      <div class="over"><img src="{{ c.imagem_print | relative_url }}"{% include enquadramento.html e=c.enquadramento %} alt="{{ c.ambiente | escape }} — print do modelo 3D" loading="lazy" decoding="async"></div>
+      <div class="handle"></div>
+      <span class="lbl lb-base">IA</span>
+      <span class="lbl lb-over">PRINT</span>
+    </div>
+    <div class="cmp-cap"><span class="cmp-env">{{ c.ambiente | escape }}</span>{% if c.credito %} <span class="cmp-credit">· {{ c.credito | escape }}</span>{% endif %}</div>
+  </div>
+  {%- endfor %}
+</div>

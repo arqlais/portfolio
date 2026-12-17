@@ -25,7 +25,15 @@ Ele guarda o contexto do projeto e o jeito de trabalhar combinado com a Laís, p
 
 ## Como o site funciona
 - **Jekyll no GitHub Pages** (deploy direto da `main`, domínio em `CNAME`). Não há build próprio: o Pages monta.
-- **Todo texto e imagem fica em `_data/*.yml`**; `index.html` e `_includes/` só desenham.
+- **Três páginas** (repaginação de dez/2026): `index.html` (início: apresentação, os dois caminhos, destaque da IA,
+  trabalhos recentes, sobre mim), `arquitetos/index.html` (`/arquitetos/`: print × IA, book de vendas, serviços,
+  estudos de caso, acervo de renders) e `estudantes/index.html` (`/estudantes/`: mapas, pranchas, slides e renders
+  de TCC, em blocos com abas por projeto). Cabeçalho e rodapé comuns em `_includes/topo.html` e `_includes/rodape.html`.
+- **Ela hoje faz todos os renders com IA** (não faz mais V-Ray): o site destaca a IA; o V-Ray fica só no acervo antigo.
+- Nomes de clientes estudantes aparecem com **sobrenome abreviado** (ex.: Bárbara F., Kevin R.).
+  Nunca mostrar RGM, nome de orientador ou carimbo de prancha/slide (apague antes de subir a imagem).
+- **Todo texto e imagem fica em `_data/*.yml`**; as páginas e `_includes/` só desenham.
+  `arquitetos.yml` e `estudantes.yml` guardam o conteúdo das páginas novas (`para_quem.yml` não é mais usado no site).
   - `inicio`, `portfolio` (renders; `tipo: vray|ia`; `pdf: nao` tira do PDF), `comparar` (print × IA),
     `projetos` (estudos de caso; `texto_servico` é a descrição usada no PDF), `servicos`, `para_quem`,
     `como_funciona`, `sobre_mim`, `contato`, `cores`, `geral` (nome, WhatsApp, e-mail, Instagram).
@@ -69,6 +77,8 @@ Ele guarda o contexto do projeto e o jeito de trabalhar combinado com a Laís, p
 gem install jekyll -v 4.4.1 --no-document   # se não tiver
 npm ci                                      # playwright + cópias locais do js-yaml e do Sortable
 jekyll build                                # monta em _site/
+node ferramentas/montar.mjs                 # alternativa sem Ruby (mesmo Liquid do painel), só para prévias
+node ferramentas/fatias.mjs /estudantes/ 390 /tmp/x   # prints em fatias de páginas muito altas
 node ferramentas/gerar-pdf.mjs _site /tmp/portfolio.pdf          # gera o PDF localmente
 node ferramentas/previas.mjs tudo previas                        # prints: site, PDF e painel
 node ferramentas/previas.mjs painel previas pdf-capa portfolio   # só algumas seções do painel
