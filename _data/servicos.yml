@@ -1,25 +1,25 @@
 chamada: o que eu faço
 titulo: serviços
-texto: da modelagem à entrega final — cada etapa pensada pra comunicar o projeto com clareza, qualidade e sensibilidade.
+texto: do modelo 3D à entrega final — cada etapa pensada pra comunicar o projeto com clareza e ajudar a vender.
 servicos:
   - icone: imagem
-    titulo: renderização
-    texto: imagens fotorrealistas em V-Ray e IA, com a atmosfera do projeto.
+    titulo: render com IA
+    texto: imagens realistas a partir do print do seu modelo, internas, externas e aéreas, fiéis ao projeto.
+  - icone: maleta
+    titulo: book de vendas
+    texto: o conjunto de imagens pra lançar um empreendimento — implantação, áreas comuns, fachadas e decorados.
+  - icone: prancha
+    titulo: planta humanizada
+    texto: plantas e implantações humanizadas, fáceis de entender pro cliente final.
   - icone: cubo
     titulo: modelagem 3d
     texto: o projeto ganha forma em 3D — visualize os espaços antes da obra.
   - icone: lapis
     titulo: detalhamento
-    texto: medidas, materiais e acabamentos definidos com precisão pra obra.
+    texto: marcenaria, marmoraria e serralheria com medidas, materiais e acabamentos definidos pra obra.
   - icone: prancheta
     titulo: projeto executivo
     texto: detalhamentos técnicos organizados, prontos pra execução.
-  - icone: mapa
-    titulo: mapas urbanos
-    texto: uso de solo, gabarito de altura, cheios e vazios, macrozoneamento, áreas verdes, hipsometria, etc.
-  - icone: prancha
-    titulo: pranchas e monografia
-    texto: diagramação de pranchas e monografias com identidade visual própria.
 botao: quero um orçamento personalizado
 mensagem_whatsapp: Olá! Quero um orçamento personalizado.
 softwares_chamada: bastidores

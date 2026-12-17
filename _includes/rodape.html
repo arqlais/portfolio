@@ -1,0 +1,82 @@
+{%- comment -%} Chamada final, rodapé, botão do WhatsApp e janela de ampliar imagens — comum a todas as páginas. {%- endcomment -%}
+{%- assign g = site.data.geral -%}
+{%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
+{%- capture insta -%}https://www.instagram.com/{{ g.instagram_usuario }}{%- endcapture -%}
+{%- assign ct = site.data.contato -%}
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <span class="script">{{ ct.frase | escape }}</span>
+        <h2>{{ ct.titulo | escape }}</h2>
+        <p>{{ ct.texto | escape }}</p>
+        <div class="cta-actions">
+          <a href="{{ wa }}{% if include.mensagem %}&text={{ include.mensagem | url_encode | replace: '+', '%20' }}{% endif %}" target="_blank" rel="noopener" class="btn btn-accent">
+            {% include icone.html nome="whatsapp" %}
+            {{ ct.botao_orcamento | escape }}
+          </a>
+          <a href="mailto:{{ g.email }}" class="btn btn-ghost btn-claro">
+            {% include icone.html nome="email" %}
+            {{ ct.botao_email | escape }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contato">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="{{ '/' | relative_url }}" class="brand"><b>{{ g.marca | escape }}</b><span class="dot">.</span></a>
+        <p>{{ g.rodape_descricao | escape }}</p>
+        <div class="footer-social">
+          <a href="{{ insta }}" target="_blank" rel="noopener" aria-label="Instagram">{% include icone.html nome="instagram" %}</a>
+          <a href="{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% include icone.html nome="whatsapp" %}</a>
+          <a href="mailto:{{ g.email }}" aria-label="E-mail">{% include icone.html nome="email" %}</a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>navegação</h4>
+          <a href="{{ '/' | relative_url }}">início</a>
+          <a href="{{ '/arquitetos/' | relative_url }}">para arquitetos</a>
+          <a href="{{ '/estudantes/' | relative_url }}">para estudantes</a>
+          <a href="{{ '/#sobre' | relative_url }}">sobre mim</a>
+        </div>
+        <div class="footer-col">
+          <h4>contato</h4>
+          <a href="mailto:{{ g.email }}">{{ g.email }}</a>
+          <a href="{{ wa }}" target="_blank" rel="noopener">{{ g.whatsapp_exibicao | escape }}</a>
+          <a href="{{ insta }}" target="_blank" rel="noopener">@{{ g.instagram_usuario | escape }}</a>
+          <a href="{{ '/assets/pdf/' | append: site.data.pdf.arquivo | relative_url }}" target="_blank" rel="noopener" download>baixar portfólio em PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span class="js-year">{{ site.data.inicio.ano | escape }}</span> {{ g.nome | escape }}. todos os direitos reservados.</span>
+      <span>{{ g.rodape_servicos | escape }}</span>
+    </div>
+  </div>
+</footer>
+
+<a href="{{ wa }}" target="_blank" rel="noopener" class="float-wa" aria-label="Falar no WhatsApp">
+  {% include icone.html nome="whatsapp" %}
+</a>
+
+<div class="lightbox">
+  <button class="lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-nav lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div>
+    <img src="" alt="">
+    <div class="lb-cap"></div>
+  </div>
+  <button class="lb-nav lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script src="{{ '/assets/js/main.js' | relative_url }}?v=2026-12-16"></script>
+</body>
+</html>

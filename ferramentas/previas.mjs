@@ -43,31 +43,34 @@ const erros = [];
 // Página inteira: rola até o fim (carrega as imagens e as animações de entrada) e fotografa com a altura toda.
 async function paginaInteira(pagina, arquivo) {
   await pagina.addStyleTag({ content: '.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}' });
+  await pagina.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
   const altura = await pagina.evaluate(async () => {
     const fim = document.documentElement.scrollHeight;
     for (let y = 0; y < fim; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
     scrollTo(0, 0);
     return document.documentElement.scrollHeight;
   });
-  const largura = pagina.viewportSize().width;
-  await pagina.setViewportSize({ width: largura, height: Math.min(altura, 16000) });
-  // Com a página toda na tela, as imagens "lazy" carregam; espera no máximo 10 s.
+  // Espera as imagens carregarem (no máximo 30 s) e fotografa a página inteira sem aumentar a janela
+  // (janelas muito altas fazem o Chromium deixar as imagens de baixo em branco).
   await pagina.evaluate(() => Promise.race([
     Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((ok) => { i.onload = i.onerror = ok; })))),
-    new Promise((ok) => setTimeout(ok, 10000)),
+    new Promise((ok) => setTimeout(ok, 30000)),
   ]));
   await pagina.waitForTimeout(400);
-  await pagina.screenshot({ path: arquivo });
+  await pagina.screenshot({ path: arquivo, fullPage: true });
 }
 
 async function site() {
   for (const [nome, opcoes] of Object.entries(DISPOSITIVOS)) {
-    const ctx = await navegador.newContext({ locale: 'pt-BR', ...opcoes });
-    const p = await ctx.newPage();
-    p.on('pageerror', (e) => erros.push(`site/${nome}: ${e.message}`));
-    await p.goto(BASE + '/', { waitUntil: 'networkidle' });
-    await paginaInteira(p, path.join(saida, `site-${nome}.png`));
-    await ctx.close();
+    // As três páginas do site: início, arquitetos e estudantes.
+    for (const [rota, prefixo] of [['/', 'site'], ['/arquitetos/', 'arquitetos'], ['/estudantes/', 'estudantes']]) {
+      const ctx = await navegador.newContext({ locale: 'pt-BR', ...opcoes });
+      const p = await ctx.newPage();
+      p.on('pageerror', (e) => erros.push(`${prefixo}/${nome}: ${e.message}`));
+      await p.goto(BASE + rota, { waitUntil: 'networkidle' });
+      await paginaInteira(p, path.join(saida, `${prefixo}-${nome}.png`));
+      await ctx.close();
+    }
   }
 }
 

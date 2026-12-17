@@ -1,233 +1,185 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
 
-  /* ---------- Header scroll state ---------- */
+  /* ---------- Cabeçalho ao rolar ---------- */
   const header = document.querySelector('.site-header');
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 30);
-  };
+  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 30);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Mobile nav ---------- */
+  /* ---------- Menu do celular ---------- */
   const navToggle = document.querySelector('.nav-toggle');
   const mobileNav = document.querySelector('.mobile-nav');
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    mobileNav.classList.toggle('open');
-    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-  });
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navToggle.classList.remove('open');
-    mobileNav.classList.remove('open');
-    document.body.style.overflow = '';
-  }));
-
-  /* ---------- Scrollspy ---------- */
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-desktop a');
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
-      }
+  const fecharMenu = () => {
+    navToggle.classList.remove('open'); mobileNav.classList.remove('open'); document.body.style.overflow = '';
+  };
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
     });
-  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
-  sections.forEach(s => spy.observe(s));
+    $$('a', mobileNav).forEach((a) => a.addEventListener('click', fecharMenu));
+  }
 
-  /* ---------- Reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+  /* ---------- Aparecer ao rolar ---------- */
   const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        revealObs.unobserve(entry.target);
-      }
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('in'); revealObs.unobserve(entry.target); }
     });
   }, { threshold: 0.12 });
-  revealEls.forEach(el => revealObs.observe(el));
+  $$('.reveal, .reveal-stagger').forEach((el) => revealObs.observe(el));
 
-  /* ---------- Animated stat counters ---------- */
-  const counters = document.querySelectorAll('.stat .num');
+  /* ---------- Números animados ---------- */
   const countObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const suffix = el.dataset.suffix || '';
-      const dur = 1400;
-      const start = performance.now();
+      const alvo = parseInt(el.dataset.count, 10);
+      const sufixo = document.createElement('span');
+      sufixo.textContent = el.dataset.suffix || '';
       el.textContent = '0';
-      const suffixSpan = document.createElement('span');
-      suffixSpan.textContent = suffix;
-      el.appendChild(suffixSpan);
-      const tick = (now) => {
-        const p = Math.min(1, (now - start) / dur);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.round(target * eased);
-        el.firstChild.textContent = val;
+      el.appendChild(sufixo);
+      const inicio = performance.now();
+      const tick = (agora) => {
+        const p = Math.min(1, (agora - inicio) / 1400);
+        el.firstChild.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
       countObs.unobserve(el);
     });
   }, { threshold: 0.2 });
-  counters.forEach(el => countObs.observe(el));
+  $$('.stat .num').forEach((el) => countObs.observe(el));
 
-  /* ---------- Gallery filter + show more (mobile) ---------- */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const gItems = document.querySelectorAll('.g-item');
-  const moreBtn = document.getElementById('gallery-more');
-  const moreWrap = document.querySelector('.g-more-wrap');
-  const MOBILE_LIMIT = 8;
-  const isMobileGallery = () => window.matchMedia('(max-width:600px)').matches;
-  let galleryExpanded = false;
-
-  const applyGalleryVisibility = () => {
-    const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
-    let shown = 0;
-    gItems.forEach(item => {
-      const matches = activeFilter === 'all' || item.dataset.tag === activeFilter;
-      let show = matches;
-      if (show && isMobileGallery() && !galleryExpanded) {
-        shown++;
-        if (shown > MOBILE_LIMIT) show = false;
-      }
-      item.classList.toggle('hide', !show);
+  /* ---------- Filtros das grades (galeria e book) + "ver mais" no celular ---------- */
+  const celular = () => window.matchMedia('(max-width:600px)').matches;
+  $$('[data-grade]').forEach((grade) => {
+    const nome = grade.dataset.grade;
+    const botoes = $$(`[data-filtros="${nome}"] .filter-btn`);
+    const itens = Array.from(grade.children);
+    const mais = document.querySelector(`[data-mais="${nome}"]`);
+    const botaoMais = mais && mais.querySelector('button');
+    const limiteDe = () => parseInt((celular() ? grade.dataset.limiteCelular : grade.dataset.limite) || '0', 10);
+    let aberto = false;
+    const aplicar = () => {
+      const ativo = (botoes.find((b) => b.classList.contains('active')) || {}).dataset?.filter || 'all';
+      const limite = limiteDe();
+      let mostrados = 0, total = 0;
+      itens.forEach((item) => {
+        let mostrar = ativo === 'all' || item.dataset.tag === ativo;
+        if (mostrar) total++;
+        if (mostrar && limite && !aberto && ++mostrados > limite) mostrar = false;
+        item.classList.toggle('hide', !mostrar);
+      });
+      if (mais) mais.classList.toggle('show', !!limite && total > limite);
+      if (botaoMais) botaoMais.textContent = aberto ? 'ver menos fotos' : 'ver mais fotos';
+    };
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      botoes.forEach((x) => x.classList.remove('active'));
+      b.classList.add('active');
+      aberto = false;
+      aplicar();
+    }));
+    if (botaoMais) botaoMais.addEventListener('click', () => {
+      aberto = !aberto; aplicar();
+      if (!aberto) grade.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    const totalMatching = Array.from(gItems).filter(item =>
-      activeFilter === 'all' || item.dataset.tag === activeFilter).length;
-    moreWrap.classList.toggle('show', isMobileGallery() && totalMatching > MOBILE_LIMIT);
-    if (moreBtn) moreBtn.textContent = galleryExpanded ? 'ver menos fotos' : 'ver mais fotos';
-  };
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      galleryExpanded = false;
-      applyGalleryVisibility();
-    });
+    window.addEventListener('resize', aplicar);
+    aplicar();
   });
 
-  if (moreBtn) {
-    moreBtn.addEventListener('click', () => {
-      galleryExpanded = !galleryExpanded;
-      applyGalleryVisibility();
-      if (!galleryExpanded) {
-        document.getElementById('gallery-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+  /* ---------- Janela de ampliar (todas as imagens com data-lb, navegando dentro do mesmo grupo) ---------- */
+  const lightbox = document.querySelector('.lightbox');
+  if (lightbox) {
+    const lbImg = lightbox.querySelector('img');
+    const lbCap = lightbox.querySelector('.lb-cap');
+    const navs = $$('.lb-nav', lightbox);
+    let grupo = [], pos = 0;
+    const fonte = (el) => (el.tagName === 'IMG' ? el : el.querySelector('img'));
+    const mostrar = () => {
+      const el = grupo[pos];
+      lbImg.src = fonte(el).currentSrc || fonte(el).src;
+      lbCap.textContent = el.dataset.caption || fonte(el).alt || '';
+    };
+    const abrir = (el) => {
+      grupo = $$(`[data-lb="${el.dataset.lb}"]`).filter((x) => !x.classList.contains('hide') && !x.closest('[hidden]'));
+      pos = Math.max(0, grupo.indexOf(el));
+      navs.forEach((n) => { n.style.display = grupo.length > 1 ? '' : 'none'; });
+      mostrar();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+    const fechar = () => { lightbox.classList.remove('open'); document.body.style.overflow = ''; };
+    const passo = (d) => { if (grupo.length < 2) return; pos = (pos + d + grupo.length) % grupo.length; mostrar(); };
+    $$('[data-lb]').forEach((el) => el.addEventListener('click', () => abrir(el)));
+    lightbox.querySelector('.lb-close').addEventListener('click', fechar);
+    lightbox.querySelector('.lb-prev').addEventListener('click', () => passo(-1));
+    lightbox.querySelector('.lb-next').addEventListener('click', () => passo(1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) fechar(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowRight') passo(1);
+      if (e.key === 'ArrowLeft') passo(-1);
+    });
+    // deslizar o dedo para trocar de imagem
+    let x0 = null;
+    lightbox.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) passo(dx < 0 ? 1 : -1);
+      x0 = null;
     });
   }
 
-  window.addEventListener('resize', applyGalleryVisibility);
-  applyGalleryVisibility();
-
-  /* ---------- Lightbox ---------- */
-  const lightbox = document.querySelector('.lightbox');
-  const lbImg = lightbox.querySelector('img');
-  const lbCap = lightbox.querySelector('.lb-cap');
-  const galleryData = Array.from(gItems).map(item => ({
-    src: item.querySelector('img').src,
-    cap: item.dataset.caption || ''
-  }));
-  let lbIndex = 0;
-
-  const openLightbox = (i) => {
-    lbIndex = i;
-    lbImg.src = galleryData[lbIndex].src;
-    lbCap.textContent = galleryData[lbIndex].cap;
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeLightbox = () => {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-  };
-  const stepLightbox = (dir) => {
-    let visible = Array.from(gItems).filter(i => !i.classList.contains('hide'));
-    let visIdx = galleryData.map((_, i) => i).filter(i => !gItems[i].classList.contains('hide'));
-    let pos = visIdx.indexOf(lbIndex);
-    pos = (pos + dir + visIdx.length) % visIdx.length;
-    openLightbox(visIdx[pos]);
-  };
-
-  gItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
-  lightbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
-  lightbox.querySelector('.lb-prev').addEventListener('click', () => stepLightbox(-1));
-  lightbox.querySelector('.lb-next').addEventListener('click', () => stepLightbox(1));
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') stepLightbox(1);
-    if (e.key === 'ArrowLeft') stepLightbox(-1);
-  });
-
-  /* ---------- Case study image click -> lightbox (standalone) ---------- */
-  document.querySelectorAll('.case-media img').forEach(img => {
-    img.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lbCap.textContent = img.dataset.caption || img.alt || '';
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      lightbox.querySelectorAll('.lb-nav').forEach(n => n.style.display = 'none');
-    });
-  });
-  lightbox.querySelector('.lb-close').addEventListener('click', () => {
-    lightbox.querySelectorAll('.lb-nav').forEach(n => n.style.display = '');
-  });
-
-  /* ---------- Audience switch (Para quem) ---------- */
-  const switchBtns = document.querySelectorAll('.switch-btn');
-  switchBtns.forEach(btn => {
+  /* ---------- Abas (projetos de cada seção) ---------- */
+  $$('.switch-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      switchBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      const conjunto = btn.dataset.switch;
+      const irmaos = conjunto ? $$(`.switch-btn[data-switch="${conjunto}"]`) : $$('.switch-btn');
+      irmaos.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
-      const targetId = btn.dataset.target;
-      document.querySelectorAll('[data-pane]').forEach(pane => {
-        pane.hidden = pane.id !== targetId;
+      const paineis = conjunto ? $$(`[data-pane-de="${conjunto}"]`) : $$('[data-pane]');
+      paineis.forEach((p) => {
+        p.hidden = p.id !== btn.dataset.target;
+        if (!p.hidden) $$('.reveal-stagger', p).forEach((r) => r.classList.add('in'));
       });
     });
   });
 
-  /* ---------- Current year ---------- */
-  const yearEl = document.querySelector('.js-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  /* ---------- Trilho de slides (setas) ---------- */
+  $$('[data-trilho-ir]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const trilho = btn.closest('.work-group').querySelector('[data-trilho]');
+      const slide = trilho.querySelector('.slide');
+      const passo = slide ? slide.getBoundingClientRect().width + 18 : trilho.clientWidth;
+      trilho.scrollBy({ left: passo * parseInt(btn.dataset.trilhoIr, 10), behavior: 'smooth' });
+    });
+  });
 
-  /* ---------- Compare slider (V-Ray x IA) ---------- */
-  document.querySelectorAll('[data-cmp]').forEach(cmp => {
+  /* ---------- Ano atual ---------- */
+  const ano = document.querySelector('.js-year');
+  if (ano) ano.textContent = new Date().getFullYear();
+
+  /* ---------- Arrastar para comparar (print × IA) ---------- */
+  $$('[data-cmp]').forEach((cmp) => {
     const over = cmp.querySelector('.over');
     const handle = cmp.querySelector('.handle');
-    let dragging = false;
-
+    let arrastando = false;
     const setPos = (clientX) => {
-      const rect = cmp.getBoundingClientRect();
-      let pct = ((clientX - rect.left) / rect.width) * 100;
-      pct = Math.max(0, Math.min(100, pct));
+      const r = cmp.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
       over.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
       handle.style.left = pct + '%';
       cmp.classList.add('touched');
     };
-
-    const onDown = (e) => {
-      dragging = true;
-      cmp.setPointerCapture(e.pointerId);
-      setPos(e.clientX);
-    };
-    const onMove = (e) => {
-      if (!dragging) return;
-      setPos(e.clientX);
-    };
-    const onUp = (e) => {
-      dragging = false;
-      try { cmp.releasePointerCapture(e.pointerId); } catch (_) {}
-    };
-
-    cmp.addEventListener('pointerdown', onDown);
-    cmp.addEventListener('pointermove', onMove);
-    cmp.addEventListener('pointerup', onUp);
-    cmp.addEventListener('pointercancel', onUp);
+    cmp.addEventListener('pointerdown', (e) => { arrastando = true; cmp.setPointerCapture(e.pointerId); setPos(e.clientX); });
+    cmp.addEventListener('pointermove', (e) => { if (arrastando) setPos(e.clientX); });
+    const soltar = (e) => { arrastando = false; try { cmp.releasePointerCapture(e.pointerId); } catch (_) {} };
+    cmp.addEventListener('pointerup', soltar);
+    cmp.addEventListener('pointercancel', soltar);
   });
-
 });

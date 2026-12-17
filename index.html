@@ -1,64 +1,12 @@
 ---
-# Esta página é montada a partir dos arquivos em _data/ (editáveis pelo painel em /admin).
+# Página inicial. Os textos e imagens ficam em _data/ (editáveis pelo painel em /admin).
+# As páginas de cada público ficam em arquitetos/index.html e estudantes/index.html.
 ---
 {%- assign g = site.data.geral -%}
 {%- assign inicio = site.data.inicio -%}
+{%- assign aq = site.data.arquitetos -%}
 {%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
-{%- capture insta -%}https://www.instagram.com/{{ g.instagram_usuario }}{%- endcapture -%}
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ g.titulo_pagina | escape }}</title>
-<meta name="description" content="{{ g.descricao_pagina | escape }}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234b5e6c'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' font-style='italic' fill='%23f5f2ee' text-anchor='middle'%3El%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=2026-10-31c">
-{%- assign c = site.data.cores %}
-<style>:root{
-{%- if c.fundo %}--cream:{{ c.fundo }};{% endif %}{% if c.fundo_2 %}--cream-2:{{ c.fundo_2 }};{% endif %}{% if c.cartao %}--card:{{ c.cartao }};{% endif %}
-{%- if c.principal %}--navy:{{ c.principal }};--navy-soft:color-mix(in srgb,{{ c.principal }} 8%,transparent);{% endif %}{% if c.principal_escuro %}--navy-dark:{{ c.principal_escuro }};{% endif %}
-{%- if c.destaque %}--terra:{{ c.destaque }};{% endif %}{% if c.destaque_escuro %}--terra-dark:{{ c.destaque_escuro }};{% endif %}{% if c.destaque_suave %}--terra-soft:{{ c.destaque_suave }};{% endif %}{% if c.destaque_clarinho %}--terra-tint:{{ c.destaque_clarinho }};{% endif %}
-{%- if c.texto %}--ink:{{ c.texto }};{% endif %}{% if c.texto_suave %}--muted:{{ c.texto_suave }};{% endif %}{% if c.texto_claro %}--claro:{{ c.texto_claro }};{% endif %}{% if c.linhas %}--line:{{ c.linhas }};{% endif %}
-}</style>
-</head>
-<body>
-
-<!-- ============ HEADER ============ -->
-<header class="site-header">
-  <div class="wrap">
-    <a href="#" class="brand"><b>{{ g.marca | escape }}</b><span class="dot">.</span></a>
-
-    <nav class="nav-desktop">
-      <a href="#sobre">sobre</a>
-      <a href="#servicos">serviços</a>
-      <a href="#compare">comparar</a>
-      <a href="#portfolio">portfólio</a>
-      <a href="#projetos">projetos</a>
-      <a href="#cursos">formação</a>
-      <a href="#contato">contato</a>
-    </nav>
-
-    <div class="header-actions">
-      <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-accent btn-sm">
-        {% include icone.html nome="whatsapp" %}
-        WhatsApp
-      </a>
-      <button class="nav-toggle" aria-label="Abrir menu"><span></span></button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-nav">
-  <a href="#sobre">sobre</a>
-  <a href="#servicos">serviços</a>
-  <a href="#compare">comparar</a>
-  <a href="#portfolio">portfólio</a>
-  <a href="#projetos">projetos</a>
-  <a href="#cursos">formação</a>
-  <a href="#contato">contato</a>
-  <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-accent">{{ inicio.botao_whatsapp | escape }}</a>
-</div>
+{% include topo.html pagina="inicio" %}
 
 <main>
 
@@ -89,18 +37,18 @@
           </div>
 
           <div class="hero-cta">
-            <a href="#portfolio" class="btn btn-primary">
-              {{ inicio.botao_portfolio | escape }}
+            <a href="{{ '/arquitetos/' | relative_url }}" class="btn btn-primary">
+              {{ inicio.botao_arquitetos | default: 'sou arquiteto' | escape }}
               {% include icone.html nome="seta" %}
             </a>
-            <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-ghost">{{ inicio.botao_whatsapp | escape }}</a>
+            <a href="{{ '/estudantes/' | relative_url }}" class="btn btn-ghost">{{ inicio.botao_estudantes | default: 'sou estudante' | escape }}</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ MARQUEE ============ -->
+  <!-- ============ FAIXA ROLANTE ============ -->
   <div class="marquee">
     <div class="marquee-track">
       {% for i in (1..2) %}{% for item in inicio.faixa_rolante %}<span>{{ item | escape }}</span>{% endfor %}
@@ -108,7 +56,57 @@
     </div>
   </div>
 
-  <!-- ============ STATS ============ -->
+  <!-- ============ DUAS PORTAS: ARQUITETOS × ESTUDANTES ============ -->
+  <section class="doors" id="para-quem">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{ inicio.portas_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=inicio.portas_titulo %}</h2>
+        <p>{{ inicio.portas_texto | escape }}</p>
+      </div>
+      <div class="doors-grid reveal-stagger">
+        {%- for p in inicio.portas %}
+        <a class="door door-{{ p.pagina }}" href="{{ '/' | append: p.pagina | append: '/' | relative_url }}">
+          <div class="door-media"><img src="{{ p.imagem | relative_url }}"{% include enquadramento.html e=p.enquadramento %} alt="{{ p.imagem_alt | escape }}" loading="lazy" decoding="async"></div>
+          <div class="door-body">
+            <span class="tag">{{ p.etiqueta | escape }}</span>
+            <h3>{% include destaque.html texto=p.titulo %}</h3>
+            <p>{{ p.texto | escape }}</p>
+            <ul class="door-list">
+              {%- for item in p.itens %}<li>{% include icone.html nome="check" %}{{ item | escape }}</li>{% endfor %}
+            </ul>
+            <span class="door-go">{{ p.botao | escape }} {% include icone.html nome="seta" %}</span>
+          </div>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESTAQUE IA ============ -->
+  <section class="ia-teaser">
+    <div class="wrap">
+      <div class="ia-teaser-box reveal">
+        <div class="ia-teaser-copy">
+          <span class="eyebrow">{{ aq.ia_chamada | escape }}</span>
+          <h2>{% include destaque.html texto=aq.ia_titulo %}</h2>
+          <p>{{ inicio.ia_texto | escape }}</p>
+          <a href="{{ '/arquitetos/#ia' | relative_url }}" class="btn btn-primary">{{ inicio.ia_botao | escape }} {% include icone.html nome="seta" %}</a>
+        </div>
+        {%- assign c = aq.comparacoes | first %}
+        <div class="cmp cmp-wide" data-cmp>
+          <div class="cmp-hint">arraste ↔</div>
+          <div class="base"><img src="{{ c.imagem_ia | relative_url }}" alt="{{ c.ambiente | escape }} — render com IA" loading="lazy" decoding="async"></div>
+          <div class="over"><img src="{{ c.imagem_print | relative_url }}" alt="{{ c.ambiente | escape }} — print do modelo 3D" loading="lazy" decoding="async"></div>
+          <div class="handle"></div>
+          <span class="lbl lb-base">IA</span>
+          <span class="lbl lb-over">PRINT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NÚMEROS ============ -->
   <section class="stats">
     <div class="wrap stats-grid">
       {%- for n in inicio.numeros %}
@@ -117,7 +115,25 @@
     </div>
   </section>
 
-  <!-- ============ THESIS: VOCÊ PROJETA, EU PRODUZO ============ -->
+  <!-- ============ TRABALHOS RECENTES ============ -->
+  <section class="recent" id="trabalhos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{ inicio.recentes_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=inicio.recentes_titulo %}</h2>
+      </div>
+      <div class="recent-grid reveal-stagger">
+        {%- for r in inicio.recentes %}
+        <figure class="recent-item{% if r.inteira == 'sim' %} inteira{% endif %}" data-lb="recentes" data-caption="{{ r.legenda | escape }}">
+          <img src="{{ r.imagem | relative_url }}"{% include enquadramento.html e=r.enquadramento %} alt="{{ r.legenda | escape }}" loading="lazy" decoding="async">
+          <figcaption>{{ r.legenda | escape }}</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAIXA ESCURA ============ -->
   <section class="thesis">
     <div class="wrap">
       <div class="thesis-box reveal">
@@ -128,213 +144,9 @@
     </div>
   </section>
 
-  <!-- ============ SOBRE / AUDIENCE ============ -->
-  {%- assign pq = site.data.para_quem %}
-  <section id="sobre" class="audience">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ pq.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=pq.titulo %}</h2>
-      </div>
-
-      <div class="switch reveal" role="tablist">
-        {%- for p in pq.publicos %}
-        <button class="switch-btn{% if forloop.first %} active{% endif %}" data-target="pane-{{ forloop.index }}" role="tab" aria-selected="{{ forloop.first }}">{{ p.botao | escape }}</button>
-        {%- endfor %}
-      </div>
-      {% for p in pq.publicos %}
-      <div class="audience-pane{% if forloop.first %} reveal{% endif %}" id="pane-{{ forloop.index }}" data-pane{% unless forloop.first %} hidden{% endunless %}>
-        <div class="ap-body">
-          <span class="tag">{{ p.etiqueta | escape }}</span>
-          <h3>{{ p.titulo | escape }}</h3>
-          <p>{{ p.texto | escape }}</p>
-        </div>
-        <ul class="ap-list">
-          {%- for item in p.itens %}
-          <li>{% include icone.html nome="check" %}{{ item | escape }}</li>
-          {%- endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
-  {%- assign sv = site.data.servicos %}
-  <section id="servicos" class="services">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ sv.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=sv.titulo %}</h2>
-        <p>{{ sv.texto | escape }}</p>
-      </div>
-
-      <div class="services-grid reveal-stagger">
-        {%- for s in sv.servicos %}
-        <div class="service-card">
-          <div class="ic">{% include icone.html nome=s.icone %}</div>
-          <h3>{{ s.titulo | escape }}</h3>
-          <p>{{ s.texto | escape }}</p>
-        </div>
-        {%- endfor %}
-      </div>
-
-      <div class="services-cta reveal">
-        <a href="{{ wa }}&text={{ sv.mensagem_whatsapp | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" class="btn btn-primary">
-          {{ sv.botao | escape }}
-          {% include icone.html nome="seta" %}
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FERRAMENTAS ============ -->
-  <section id="ferramentas" class="tools">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ sv.softwares_chamada | escape }}</span>
-        <h2>{% include destaque.html texto=sv.softwares_titulo %}</h2>
-        <p>{{ sv.softwares_texto | escape }}</p>
-      </div>
-      <div class="tools-grid reveal-stagger">
-        {%- for t in sv.softwares %}
-        <span class="tool-chip">{{ t | escape }}</span>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ COMPARE V-RAY x IA ============ -->
-  {%- assign cp = site.data.comparar %}
-  <section id="compare" class="compare">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ cp.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=cp.titulo %}</h2>
-        <p>{{ cp.texto | escape }}</p>
-      </div>
-
-      <div class="modality-grid reveal">
-        <div class="modality">
-          <span class="lbl-inline lb-over">V-Ray</span>
-          <p>{{ cp.vray_texto | escape }}</p>
-        </div>
-        <div class="modality">
-          <span class="lbl-inline lb-base">IA</span>
-          <p>{{ cp.ia_texto | escape }}</p>
-        </div>
-      </div>
-
-      <div class="cmp-grid reveal-stagger">
-        {%- for c in cp.comparacoes %}
-        <div class="cmp-col">
-          <div class="cmp" data-cmp>
-            <div class="cmp-hint">arraste ↔</div>
-            <div class="base"><img src="{{ c.imagem_ia | relative_url }}"{% include enquadramento.html e=c.enquadramento %} alt="{{ c.descricao_alt | escape }} — renderização com IA" loading="lazy" decoding="async"></div>
-            <div class="over"><img src="{{ c.imagem_print | relative_url }}"{% include enquadramento.html e=c.enquadramento %} alt="{{ c.descricao_alt | escape }} — imagem de referência (print)" loading="lazy" decoding="async"></div>
-            <div class="handle"></div>
-            <span class="lbl lb-base">IA</span>
-            <span class="lbl lb-over">PRINT</span>
-          </div>
-          <div class="cmp-cap"><span class="cmp-env">{{ c.ambiente | escape }}</span>{% if c.credito %} <span class="cmp-credit">· {{ c.credito | escape }}</span>{% endif %}</div>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PORTFOLIO GALLERY ============ -->
-  {%- assign pf = site.data.portfolio %}
-  <section id="portfolio" class="gallery">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ pf.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=pf.titulo %}</h2>
-        <p>{{ pf.texto | escape }}</p>
-      </div>
-
-      <div class="filters reveal">
-        <button class="filter-btn active" data-filter="all">todos</button>
-        <button class="filter-btn" data-filter="vray">V-Ray</button>
-        <button class="filter-btn" data-filter="ia">renderização com IA</button>
-      </div>
-
-      <div class="g-grid" id="gallery-grid">
-        {%- for item in pf.imagens %}
-        {%- if item.tipo == 'ia' %}{% assign tipo_nome = 'renderização com IA' %}{% assign tipo_tag = 'renderização com IA' %}{% else %}{% assign tipo_nome = 'V-Ray' %}{% assign tipo_tag = 'v-ray' %}{% endif %}
-        <div class="g-item" data-tag="{{ item.tipo | default: 'vray' }}" data-caption="projeto: {{ item.projeto | escape }} — {{ tipo_nome }}">
-          <img src="{{ item.imagem | relative_url }}"{% include enquadramento.html e=item.enquadramento %} alt="Render 3D — Projeto {{ item.projeto | escape }}" loading="lazy" decoding="async">
-          <div class="g-overlay"><span class="proj">{{ item.projeto | escape }}</span><span class="tag">{{ tipo_tag }}</span></div>
-        </div>
-        {%- endfor %}
-      </div>
-
-      <div class="g-more-wrap">
-        <button class="btn btn-ghost g-more" id="gallery-more" type="button">ver mais fotos</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CASE STUDIES ============ -->
-  {%- assign pj = site.data.projetos %}
-  <section id="projetos" class="cases">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ pj.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=pj.titulo %}</h2>
-        <p>{{ pj.texto | escape }}</p>
-      </div>
-      {% for c in pj.projetos %}
-      <div class="case reveal">
-        {%- assign formato = c.formato | default: 'inteira' %}
-        <div class="case-media{% if formato != 'inteira' %} recorte" style="aspect-ratio:{{ formato }}{% endif %}">
-          <img src="{{ c.imagem | relative_url }}"{% if formato != 'inteira' %}{% include enquadramento.html e=c.enquadramento %}{% endif %} alt="{{ c.descricao_alt | escape }}" loading="lazy" decoding="async" data-caption="{{ c.legenda | escape }}">
-        </div>
-        <div class="case-body">
-          <span class="eyebrow">{{ c.categoria | escape }}</span>
-          <h3>{% include destaque.html texto=c.titulo %}</h3>
-          <p class="desc">{{ c.texto | escape }}</p>
-          <div class="case-meta">
-            {%- for f in c.ficha %}
-            <div><div class="k">{{ f.rotulo | escape }}</div><div class="v">{{ f.valor | escape }}</div></div>
-            {%- endfor %}
-          </div>
-        </div>
-      </div>
-      {% endfor %}
-    </div>
-  </section>
-
-  <!-- ============ COMO FUNCIONA ============ -->
-  {%- assign cf = site.data.como_funciona %}
-  <section id="como-funciona" class="how">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ cf.chamada | escape }}</span>
-        <h2>{% include destaque.html texto=cf.titulo %}</h2>
-        <p>{{ cf.texto | escape }}</p>
-      </div>
-
-      <div class="how-grid reveal-stagger">
-        {%- for e in cf.etapas %}
-        {%- unless forloop.first %}
-        <div class="how-arrow" aria-hidden="true">
-          {% include icone.html nome="seta" %}
-        </div>
-        {%- endunless %}
-        <div class="how-card">
-          <span class="how-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <h3>{{ e.titulo | escape }}</h3>
-          <p>{{ e.texto | escape }}</p>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FORMAÇÃO ============ -->
+  <!-- ============ SOBRE MIM ============ -->
   {%- assign sm = site.data.sobre_mim %}
-  <section id="cursos" class="formation">
+  <section id="sobre" class="formation">
     <div class="wrap">
       <div class="formation-box reveal">
         <div class="formation-copy">
@@ -351,93 +163,14 @@
           {%- endfor %}
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  {%- assign ct = site.data.contato %}
-  <section class="cta">
-    <div class="wrap">
-      <div class="cta-box reveal">
-        <span class="script">{{ ct.frase | escape }}</span>
-        <h2>{{ ct.titulo | escape }}</h2>
-        <p>{{ ct.texto | escape }}</p>
-        <div class="cta-actions">
-          <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-accent">
-            {% include icone.html nome="whatsapp" %}
-            {{ ct.botao_orcamento | escape }}
-          </a>
-          <a href="mailto:{{ g.email }}" class="btn btn-ghost" style="border-color:rgba(255,255,255,.3);color:var(--claro,#fff)">
-            {% include icone.html nome="email" %}
-            {{ ct.botao_email | escape }}
-          </a>
+      {%- assign sv = site.data.servicos %}
+      <div class="tools-inline reveal">
+        <span class="eyebrow">{{ sv.softwares_chamada | escape }}</span>
+        <div class="tools-grid">
+          {%- for t in sv.softwares %}<span class="tool-chip">{{ t | escape }}</span>{% endfor %}
         </div>
       </div>
     </div>
   </section>
 
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="site-footer" id="contato">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="brand"><b>{{ g.marca | escape }}</b><span class="dot">.</span></a>
-        <p>{{ g.rodape_descricao | escape }}</p>
-        <div class="footer-social">
-          <a href="{{ insta }}" target="_blank" rel="noopener" aria-label="Instagram">
-            {% include icone.html nome="instagram" %}
-          </a>
-          <a href="{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">
-            {% include icone.html nome="whatsapp" %}
-          </a>
-          <a href="mailto:{{ g.email }}" aria-label="E-mail">
-            {% include icone.html nome="email" %}
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>navegação</h4>
-          <a href="#sobre">sobre</a>
-          <a href="#servicos">serviços</a>
-          <a href="#portfolio">portfólio</a>
-          <a href="#cursos">formação</a>
-        </div>
-        <div class="footer-col">
-          <h4>contato</h4>
-          <a href="mailto:{{ g.email }}">{{ g.email }}</a>
-          <a href="{{ wa }}" target="_blank" rel="noopener">{{ g.whatsapp_exibicao | escape }}</a>
-          <a href="{{ insta }}" target="_blank" rel="noopener">@{{ g.instagram_usuario | escape }}</a>
-          <a href="{{ '/assets/pdf/' | append: site.data.pdf.arquivo | relative_url }}" target="_blank" rel="noopener" download>baixar portfólio em PDF</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span class="js-year">{{ inicio.ano | escape }}</span> {{ g.nome | escape }}. todos os direitos reservados.</span>
-      <span>{{ g.rodape_servicos | escape }}</span>
-    </div>
-  </div>
-</footer>
-
-<a href="{{ wa }}" target="_blank" rel="noopener" class="float-wa" aria-label="Falar no WhatsApp">
-  {% include icone.html nome="whatsapp" %}
-</a>
-
-<!-- ============ LIGHTBOX ============ -->
-<div class="lightbox">
-  <button class="lb-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <button class="lb-nav lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <div>
-    <img src="" alt="">
-    <div class="lb-cap"></div>
-  </div>
-  <button class="lb-nav lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-</div>
-
-<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
-</body>
-</html>
+{% include rodape.html %}
