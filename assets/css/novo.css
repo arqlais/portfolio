@@ -641,3 +641,6 @@ h1,h2{font-weight:600}
 body.pg-entra main{animation:pgEntra .45s var(--ease) both}
 body.pg-sai main{transition:opacity .2s,transform .2s;opacity:0;transform:translateY(-8px)}
 @media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* chave sem sombra vazando nos cantos */
+.switch{overflow:hidden;box-shadow:none;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.switch::before{box-shadow:none;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 2);border-radius:999px}
