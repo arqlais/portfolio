@@ -19,8 +19,7 @@ permalink: /arquitetos/
         <h1>{% include destaque.html texto=aq.titulo %}</h1>
         <p class="lead">{{ aq.texto | escape }}</p>
         <div class="hero-actions">
-                    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose hero-btn cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
-          <a href="#detalhamento" class="pill hero-btn hero-ghost">ver trabalhos {% include icone.html nome="seta2" %}</a>
+                    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
         </div>
       </div>
     </section>
@@ -70,12 +69,14 @@ permalink: /arquitetos/
         <h2>{% include destaque.html texto=aq.book_titulo %}</h2>
         <p>{{ aq.book_texto | escape }}</p>
       </div>
-      <div class="facts">
-        <div class="fact wide"><small>projeto</small><b>{{ aq.book_nome | escape }}</b></div>
+      <ul class="ficha">
+        <li><span class="ficha-ic">{% include icone.html nome="predio" %}</span><small>projeto</small><b>{{ aq.book_nome | escape }}</b></li>
         {%- for f in aq.book_ficha %}
-        <div class="fact{% if forloop.last %} wide{% endif %}"><small>{{ f.rotulo | escape }}</small><b>{{ f.valor | escape }}</b></div>
+        <li><span class="ficha-ic">{% include icone.html nome=f.icone %}</span><small>{{ f.rotulo | escape }}</small><b>{{ f.valor | escape }}</b></li>
         {%- endfor %}
-      </div>
+      </ul>
+      <p class="sub-t">antes e depois: print × imagem final</p>
+      {% include comparar.html lista=aq.book_comparacoes %}
       <div class="rail">
         {%- for b in aq.book_imagens %}
         <figure class="card" data-lb="book" data-caption="{{ b.legenda | escape }} · {{ aq.book_nome | escape }}">
