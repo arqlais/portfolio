@@ -452,3 +452,7 @@ body{padding-bottom:84px}
 /* "muito prazer" em Poppins, maiúsculo e espaçado */
 .intro .hi{font-family:"Poppins",sans-serif;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-dark);line-height:1.4}
 @media (min-width:760px){.intro .hi{font-size:13px}}
+/* trilhos com margem dos dois lados ao parar (snap) */
+.cmp-rail,.steps{scroll-padding:0 20px}
+.cmp-rail::after,.rail::after,.steps::after{content:"";flex:0 0 10px}
+@media (min-width:760px){.cmp-rail,.steps,.rail{scroll-padding:0}}
