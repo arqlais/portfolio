@@ -574,3 +574,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .idx-wrap .row-go{background:var(--white)}
 .idx-wrap .switch{background:var(--bg-2)}
 @media (min-width:760px){.sec,.sec:nth-of-type(even){padding:64px 0 10px}.sec .rail,.sec .cmp-rail,.sec .steps{margin:0;padding-left:0;padding-right:0}}
+/* logo mais leve, com ponto no meio */
+.logo b{font-weight:500;letter-spacing:-.3px}
+.logo .logo-dot{font-style:normal;font-weight:400;color:var(--rose-dark);margin:0 1px}
+.logo{gap:4px;align-items:baseline}
