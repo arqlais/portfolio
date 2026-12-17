@@ -9,22 +9,29 @@
       <em>{{ ct.frase | escape }}</em>
       <h2>{{ ct.titulo | escape }}</h2>
       <p>{{ ct.texto | escape }}</p>
-      <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big">{% include icone.html nome="whatsapp" %}{{ ct.botao_orcamento | escape }}</a>
-      <a href="mailto:{{ g.email }}" class="pill pill-light pill-big">{% include icone.html nome="email" %}{{ ct.botao_email | escape }}</a>
+      <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big">{% include icone.html nome="wpp" %}{{ ct.botao_orcamento | escape }}</a>
+      <a href="mailto:{{ g.email }}" class="pill pill-light pill-big">{% include icone.html nome="email2" %}{{ ct.botao_email | escape }}</a>
     </section>
   </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <a href="{{ '/' | relative_url }}" class="logo"><b>laís</b><em>3d</em></a>
-    <div>{{ g.rodape_servicos | escape }}</div>
-    <div class="foot-links">
-      <a href="{{ insta }}" target="_blank" rel="noopener">@{{ g.instagram_usuario | escape }}</a>
-      <a href="mailto:{{ g.email }}">e-mail</a>
-      <a href="{{ wa }}" target="_blank" rel="noopener">whatsapp</a>
+    <div class="foot-card">
+      <a href="{{ '/' | relative_url }}" class="logo"><b>laís</b><em>3d</em></a>
+      <p class="foot-line">detalhamento, executivo e render com IA · mapas, pranchas e slides pra TCC</p>
+      <div class="foot-social">
+        <a href="{{ wa }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% include icone.html nome="wpp" %}</a>
+        <a href="{{ insta }}" target="_blank" rel="noopener" aria-label="Instagram">{% include icone.html nome="insta2" %}</a>
+        <a href="mailto:{{ g.email }}" aria-label="E-mail">{% include icone.html nome="email2" %}</a>
+      </div>
+      <nav class="foot-nav">
+        <a href="{{ '/' | relative_url }}">início</a>
+        <a href="{{ '/arquitetos/' | relative_url }}">arquitetos</a>
+        <a href="{{ '/estudantes/' | relative_url }}">estudantes</a>
+      </nav>
+      <small>© <span class="js-year">{{ site.data.inicio.ano | escape }}</span> {{ g.nome | escape }} · @{{ g.instagram_usuario | escape }}</small>
     </div>
-    <div>© <span class="js-year">{{ site.data.inicio.ano | escape }}</span> {{ g.nome | escape }}</div>
   </div>
 </footer>
 
@@ -38,7 +45,7 @@
   <div class="pj-thumbs"></div>
   <div class="pj-body">
     <div class="pj-meta"></div>
-    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-dark pill-big pj-cta">{% include icone.html nome="whatsapp" %}quero um projeto assim</a>
+    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-dark pill-big pj-cta">{% include icone.html nome="wpp" %}quero um projeto assim</a>
   </div>
 </div>
 
