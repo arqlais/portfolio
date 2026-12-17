@@ -70,6 +70,33 @@
     ['16/9', 'panorâmica'], ['1/1', 'quadrada'], ['4/5', 'retrato'],
   ];
 
+
+  // Lista de projetos (cartão + folha que abre): nome, crédito, arquiteto, capa, imagens, o que eu fiz e softwares.
+  const listaProjetos = (name, pasta, rotulo = 'projetos') => ({
+    type: 'list', name, label: rotulo, singular: 'projeto', resumo: (x) => [x.nome, x.arquiteto || x.credito].filter(Boolean).join(' · '),
+    fields: [
+      { type: 'duas', campos: [texto('nome', 'nome (em minúsculo)'), texto('credito', 'descrição curta')] },
+      { type: 'duas', campos: [texto('arquiteto', 'arquiteto (sobrenome abreviado, ex.: Natasha V.)'), { type: 'image', name: 'capa', label: 'capa (opcional)', pasta, proporcao: '4/3', curto: true }] },
+      textoLongo('fiz', 'o que eu fiz'),
+      { type: 'list', name: 'softwares', label: 'softwares', singular: 'software', layout: 'chips' },
+      { type: 'list', name: 'imagens', label: 'imagens (a primeira é a capa se não tiver capa)', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
+        fields: [{ type: 'image', name: 'imagem', label: '', pasta, proporcao: '4/3', curto: true }, texto('legenda', 'legenda')],
+        novo: () => ({ imagem: '', legenda: '' }) },
+    ],
+    novo: () => ({ nome: '', credito: '', arquiteto: '', imagens: [], fiz: '', softwares: [] }),
+  });
+  const listaComparacoes = (name, label) => ({
+    type: 'list', name, label, singular: 'comparação', resumo: (c) => [c.ambiente, c.credito].filter(Boolean).join(' · '),
+    fields: [
+      { type: 'duas', classe: 'comparacao-par', campos: [
+        { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '4/3', par: 'imagem_ia', curto: true },
+        { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '4/3', par: 'imagem_print', curto: true },
+      ] },
+      { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'arquiteto (ex.: Natasha V.)')] },
+    ],
+    novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }),
+  });
+
   const SECOES = [
     {
       arquivo: 'inicio', nome: 'início', ancora: '#hero',
@@ -86,6 +113,12 @@
           selos,
           { type: 'duas', campos: [texto('botao_portfolio', 'botão “ver portfólio”'), texto('botao_whatsapp', 'botão do WhatsApp')] },
           { type: 'duas', campos: [texto('chamada_topo', 'frase pequena no topo'), texto('ano', 'ano')] },
+        ] },
+        { titulo: 'ao lado da foto', campos: [
+          titulo(),
+          { type: 'list', name: 'papeis', label: 'linhas ao lado da foto', singular: 'linha', resumo: (r) => r.texto,
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('texto', 'texto')], novo: () => ({ icone: 'lapis', texto: '' }) },
+          { type: 'markdown', name: 'texto', label: 'frase embaixo da foto', hint: 'use **palavra** para negrito.' },
         ] },
         { titulo: 'faixa rolante', campos: [
           { type: 'list', name: 'faixa_rolante', label: 'palavras que passam na faixa', singular: 'palavra', layout: 'chips' },
@@ -224,25 +257,40 @@
       ],
     },
     {
-      id: 'arq-ia', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · print × IA', ancora: '#ia',
-      titulo: 'print × <span class="script">IA</span>',
-      descricao: 'as comparações de arrastar. use imagens no formato paisagem (16:9), o print e o render do mesmo ângulo.',
+      id: 'arq-detalh', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · detalhamento por nicho', ancora: '#detalhamento',
+      titulo: 'executivo e <span class="script">detalhamento</span>',
+      descricao: 'cada cartão é um nicho (marcenaria, marmoraria, elétrica…). dentro, as pranchas de vários clientes. a capa aparece inteira. nunca suba prancha com carimbo, logo ou dados de cliente.',
       grupos: [
-        { titulo: 'comparações', campos: [
-          { type: 'list', name: 'comparacoes', label: '', singular: 'comparação', resumo: (c) => c.ambiente,
-            fields: [
-              { type: 'duas', classe: 'comparacao-par', campos: [
-                { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '16/9', enquadramento: 'enquadramento', par: 'imagem_ia', curto: true },
-                { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '16/9', enquadramento: 'enquadramento', par: 'imagem_print', curto: true },
-              ] },
-              { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'crédito')] },
-            ],
-            novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }) },
-        ] },
-        { titulo: 'textos', campos: [texto('ia_chamada', 'chamada'), titulo('ia_titulo'), textoLongo('ia_texto', 'texto'),
-          { type: 'list', name: 'ia_vantagens', label: 'vantagens', singular: 'vantagem', resumo: (v) => v.titulo,
-            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), texto('texto', 'texto')],
-            novo: () => ({ icone: 'alvo', titulo: '', texto: '' }) }] },
+        { titulo: 'textos', campos: [texto('detalh_chamada', 'chamada'), titulo('detalh_titulo'), textoLongo('detalh_texto', 'texto'), texto('detalh_botao', 'botão')] },
+        { titulo: 'nichos', campos: [listaProjetos('detalhamentos', 'assets/img/nichos', 'nichos')] },
+      ],
+    },
+    {
+      id: 'arq-ia', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · render com IA', ancora: '#ia',
+      titulo: 'render com <span class="script">IA</span>',
+      descricao: 'as comparações de arrastar (print × IA) e os projetos com render. nunca escreva o nome da ferramenta de IA: só “IA (método próprio)”.',
+      grupos: [
+        { titulo: 'textos', campos: [texto('ia_chamada', 'chamada'), titulo('ia_titulo'), textoLongo('ia_texto', 'texto'), texto('ia_botao', 'botão')] },
+        { titulo: 'antes e depois', campos: [listaComparacoes('comparacoes', '')] },
+        { titulo: 'projetos com IA', campos: [texto('projetos_titulo', 'título da lista'), listaProjetos('projetos', 'assets/img/projetos')] },
+      ],
+    },
+    {
+      id: 'arq-modelagem', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · modelagem 3D', ancora: '#modelagem',
+      titulo: 'o projeto em <span class="script">3D</span>',
+      descricao: 'só os prints da modelagem, feita seguindo o projeto do arquiteto.',
+      grupos: [
+        { titulo: 'textos', campos: [texto('modelagem_chamada', 'chamada'), titulo('modelagem_titulo'), textoLongo('modelagem_texto', 'texto')] },
+        { titulo: 'projetos', campos: [listaProjetos('modelagem_projetos', 'assets/img/projetos')] },
+      ],
+    },
+    {
+      id: 'arq-vray', arquivo: 'arquitetos', modelo: 'arquitetos/index.html', nome: 'arquitetos · V-Ray', ancora: '#vray',
+      titulo: 'renders em <span class="script">V-Ray</span>',
+      descricao: 'os renders feitos em V-Ray, separados por projeto.',
+      grupos: [
+        { titulo: 'textos', campos: [texto('vray_chamada', 'chamada'), titulo('vray_titulo'), textoLongo('vray_texto', 'texto')] },
+        { titulo: 'projetos', campos: [listaProjetos('vray_projetos', 'assets/img/gallery')] },
       ],
     },
     {
@@ -265,8 +313,9 @@
         ] },
         { titulo: 'textos e ficha', campos: [texto('book_chamada', 'chamada'), titulo('book_titulo'), textoLongo('book_texto', 'texto'),
           texto('book_nome', 'nome do empreendimento'),
-          { type: 'list', name: 'book_ficha', label: 'ficha', singular: 'linha', layout: 'linhas',
-            fields: [texto('rotulo', 'item'), texto('valor', 'valor')], novo: () => ({ rotulo: '', valor: '' }) }] },
+          { type: 'list', name: 'book_ficha', label: 'ficha', singular: 'linha', resumo: (f) => f.rotulo,
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('rotulo', 'item'), texto('valor', 'valor')], novo: () => ({ icone: 'check', rotulo: '', valor: '' }) }] },
+        { titulo: 'antes e depois do book', campos: [listaComparacoes('book_comparacoes', '')] },
       ],
     },
     {
@@ -291,41 +340,27 @@
       ],
     },
     {
-      id: 'est-trabalhos', arquivo: 'estudantes', modelo: 'estudantes/index.html', nome: 'estudantes · trabalhos', ancora: '#trabalhos',
+      id: 'est-trabalhos', arquivo: 'estudantes', modelo: 'estudantes/index.html', nome: 'estudantes · trabalhos', ancora: '#mapas',
       titulo: 'mapas, pranchas e <span class="script">slides</span>',
-      descricao: 'cada bloco é uma parte da página (mapas, pranchas, slides ou galeria). dentro dele, cada projeto vira uma aba. nunca use imagem com carimbo, RGM ou dados de cliente.',
+      descricao: 'cada bloco é uma parte da página (mapas, pranchas, diagramas, slides…). nos mapas, cada item é um mapa só: lugar + tipo de mapa. nunca use imagem com carimbo, RGM, orientador ou legenda.',
       grupos: [
         { titulo: 'blocos', campos: [
           { type: 'list', name: 'secoes', label: '', singular: 'bloco', resumo: (x) => x.chamada,
             fields: [
-              { type: 'opcoes', name: 'tipo', label: 'tipo', opcoes: [['mapas', 'mapas'], ['pranchas', 'pranchas'], ['slides', 'slides (arrastar)'], ['galeria', 'galeria']] },
-              { type: 'duas', campos: [texto('chamada', 'chamada (aparece no menu)'), titulo()] },
+              { type: 'opcoes', name: 'tipo', label: 'tipo', opcoes: [['mapas', 'mapas (círculos)'], ['pranchas', 'pranchas'], ['diagramas', 'diagramas'], ['slides', 'slides'], ['galeria', 'galeria']] },
+              { type: 'duas', campos: [texto('chamada', 'chamada'), titulo()] },
               textoLongo('texto', 'texto'),
-              { type: 'list', name: 'grupos', label: 'projetos (abas)', singular: 'projeto', resumo: (g) => g.nome,
-                fields: [
-                  { type: 'duas', campos: [texto('nome', 'nome do projeto'), texto('credito', 'local · autor (sobrenome abreviado)')] },
-                  { type: 'opcoes', name: 'formato', label: 'mapas', opcoes: [['circular', 'mapas circulares'], ['folha', 'folha inteira (A4)']] },
-                  { type: 'opcoes', name: 'cartao_final', label: '', opcoes: [['', 'sem cartão'], ['sim', 'cartão “pedir orçamento” no fim']] },
-                  { type: 'list', name: 'comparacoes', label: 'print × IA (opcional)', singular: 'comparação', resumo: (c) => c.ambiente,
-                fields: [
-                  { type: 'duas', classe: 'comparacao-par', campos: [
-                    { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_ia', curto: true },
-                    { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_print', curto: true },
-                  ] },
-                  { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'crédito')] },
-                ],
-                novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }) },
-                  { type: 'list', name: 'imagens', label: 'imagens', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
-                fields: [
-                  { type: 'image', name: 'imagem', label: '', pasta: 'assets/img/estudantes', proporcao: '4/3', enquadramento: 'enquadramento', curto: true },
-                  texto('legenda', 'legenda'),
-                ],
-                novo: () => ({ imagem: '', legenda: '' }) },
-                ],
-                novo: () => ({ nome: '', credito: '', imagens: [] }) },
+              { type: 'duas', campos: [texto('curto', 'nome curto (início)'), texto('frase', 'frase curta (início)')] },
+              { type: 'duas', campos: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('botao', 'botão')] },
+              textoLongo('fiz', 'o que eu fiz (padrão do bloco)'),
+              { type: 'list', name: 'softwares', label: 'softwares (padrão do bloco)', singular: 'software', layout: 'chips' },
+              listaProjetos('projetos', 'assets/img/estudantes'),
             ],
-            novo: () => ({ id: 'bloco-' + Date.now().toString(36), tipo: 'galeria', chamada: '', titulo: '', texto: '', grupos: [] }) },
+            novo: () => ({ id: 'bloco-' + Date.now().toString(36), tipo: 'galeria', chamada: '', titulo: '', texto: '', projetos: [] }) },
         ] },
+        { titulo: 'passo a passo', campos: [texto('etapas_chamada', 'chamada'), titulo('etapas_titulo'),
+          { type: 'list', name: 'etapas', label: '', singular: 'etapa', resumo: (e) => e.titulo,
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), textoLongo('texto', 'texto')], novo: () => ({ icone: 'check', titulo: '', texto: '' }) }] },
       ],
     },
     {
@@ -335,7 +370,7 @@
       grupos: [
         { titulo: 'etapas', campos: [
           { type: 'list', name: 'etapas', label: '', singular: 'etapa', resumo: (e) => e.titulo,
-            fields: [texto('titulo', 'título'), textoLongo('texto', 'texto')], novo: () => ({ titulo: '', texto: '' }) },
+            fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), textoLongo('texto', 'texto')], novo: () => ({ icone: 'check', titulo: '', texto: '' }) },
         ] },
         { titulo: 'textos da seção', campos: cabecalho },
       ],
