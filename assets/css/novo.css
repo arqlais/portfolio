@@ -798,3 +798,4 @@ main,.top,.faixa{max-width:100vw}
 .foot-line .foot-social svg{width:17px;height:17px}
 .foot-line small{display:block;margin-top:14px;font-size:11px;color:rgba(62,77,89,.45);text-align:left}
 .foot-line{width:100%;max-width:none;margin:0;align-items:stretch}.foot-line .foot-top{width:100%}
+.wide .card-img img{padding:6px}
