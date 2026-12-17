@@ -383,7 +383,7 @@ secoes:
     imagem_ia: /assets/img/compare/poty-quadras-ia.webp
   projetos:
   - nome: Centro paralímpico
-    credito: Bernardo G.
+    credito: Bernardo G. · modelagem 3D
     imagens:
     - imagem: /assets/img/projetos/paralimpico-01.webp
       legenda: ''
@@ -393,13 +393,20 @@ secoes:
       legenda: ''
     - imagem: /assets/img/projetos/paralimpico-04.webp
       legenda: ''
+    fiz: modelagem 3D completa do projeto
+    softwares:
+    - SketchUp
   - nome: Arena Poty
-    credito: Cláudio C.
+    credito: Cláudio C. · imagens com IA
     imagens:
     - imagem: /assets/img/compare/poty-fachada-ia.webp
       legenda: ''
     - imagem: /assets/img/compare/poty-quadras-ia.webp
       legenda: ''
+    fiz: imagens com IA (método próprio) a partir do modelo do aluno, feito no ArchiCAD
+    softwares:
+    - ArchiCAD (aluno)
+    - IA (método próprio)
   fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
