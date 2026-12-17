@@ -306,6 +306,15 @@
                   { type: 'duas', campos: [texto('nome', 'nome do projeto'), texto('credito', 'local · autor (sobrenome abreviado)')] },
                   { type: 'opcoes', name: 'formato', label: 'mapas', opcoes: [['circular', 'mapas circulares'], ['folha', 'folha inteira (A4)']] },
                   { type: 'opcoes', name: 'cartao_final', label: '', opcoes: [['', 'sem cartão'], ['sim', 'cartão “pedir orçamento” no fim']] },
+                  { type: 'list', name: 'comparacoes', label: 'print × IA (opcional)', singular: 'comparação', resumo: (c) => c.ambiente,
+                fields: [
+                  { type: 'duas', classe: 'comparacao-par', campos: [
+                    { type: 'image', name: 'imagem_print', label: 'antes (print)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_ia', curto: true },
+                    { type: 'image', name: 'imagem_ia', label: 'depois (IA)', pasta: 'assets/img/compare', proporcao: '16/9', par: 'imagem_print', curto: true },
+                  ] },
+                  { type: 'duas', campos: [texto('ambiente', 'ambiente'), texto('credito', 'crédito')] },
+                ],
+                novo: () => ({ ambiente: '', credito: '', imagem_print: '', imagem_ia: '' }) },
                   { type: 'list', name: 'imagens', label: 'imagens', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
                 fields: [
                   { type: 'image', name: 'imagem', label: '', pasta: 'assets/img/estudantes', proporcao: '4/3', enquadramento: 'enquadramento', curto: true },

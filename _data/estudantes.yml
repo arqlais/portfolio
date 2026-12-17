@@ -133,8 +133,20 @@ secoes:
     tipo: "galeria"
     chamada: "renders pro TCC"
     titulo: "o projeto ganha *vida*"
-    texto: "perspectivas feitas a partir do modelo 3D, pra mostrar o projeto do jeito que ele vai ser vivido."
+    texto: "renders com IA a partir do print do seu modelo 3D, pra mostrar o projeto do jeito que ele vai ser vivido. arraste o marcador pra comparar."
     grupos:
+      - nome: "TCC II · Arena Poty"
+        credito: "Cláudio C."
+        comparacoes:
+          - ambiente: "fachada"
+            credito: "Arena Poty"
+            imagem_print: "/assets/img/compare/poty-fachada-print.webp"
+            imagem_ia: "/assets/img/compare/poty-fachada-ia.webp"
+          - ambiente: "quadras e pergolado"
+            credito: "Arena Poty"
+            imagem_print: "/assets/img/compare/poty-quadras-print.webp"
+            imagem_ia: "/assets/img/compare/poty-quadras-ia.webp"
+        imagens: []
       - nome: "TFG Aurora"
         credito: "Laís A. Vieira"
         imagens:

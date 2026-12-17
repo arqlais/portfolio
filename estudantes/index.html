@@ -80,7 +80,9 @@ permalink: /estudantes/
       <div class="work-group" id="{{ grupo_id }}" data-pane-de="{{ s.id }}"{% unless forloop.first %} hidden{% endunless %}>
         <div class="work-credit"><b>{{ gr.nome | escape }}</b>{% if gr.credito %}<span>{{ gr.credito | escape }}</span>{% endif %}</div>
 
-        {%- if s.tipo == 'slides' %}
+        {%- if gr.comparacoes.size > 0 %}<div class="work-cmp">{% include comparar.html lista=gr.comparacoes %}</div>{% endif %}
+        {%- if gr.imagens.size == 0 %}
+        {%- elsif s.tipo == 'slides' %}
         <div class="slides-track" data-trilho>
           {%- for im in gr.imagens %}
           <figure class="slide" data-lb="{{ grupo_id }}" data-caption="{{ im.legenda | escape }} · {{ gr.nome | escape }}">

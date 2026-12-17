@@ -806,3 +806,7 @@ h1,h2,h3,h4{font-family:var(--display);color:var(--navy-dark);font-weight:700;le
 .work-cta b{font-size:19px;line-height:1.2}
 .work-cta-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:10px;color:var(--terra-soft)}
 .work-cta-go svg{width:15px;height:15px}
+.work-cmp{margin-bottom:22px}
+.work-cmp .cmp{aspect-ratio:16/9}
+.work-cmp .cmp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:920px){.work-cmp .cmp-grid{grid-template-columns:1fr}}
