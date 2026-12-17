@@ -148,7 +148,7 @@ secoes:
   capa: /assets/img/estudantes/aurora-prancha-1.webp
   botao: quero minhas pranchas assim
   projetos:
-  - nome: Casa de transição materna
+  - nome: casa de transição materna
     credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/aurora-prancha-1.webp
@@ -157,14 +157,14 @@ secoes:
       legenda: estudos de caso
     - imagem: /assets/img/estudantes/aurora-prancha-3.webp
       legenda: projeto
-  - nome: Casa em madeira
+  - nome: casa em madeira
     credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/prancha-woodora-1.webp
       legenda: arquitetura e detalhes
     - imagem: /assets/img/estudantes/prancha-woodora-2.webp
       legenda: estrutura e elevações
-  - nome: Pavilhão em bambu
+  - nome: pavilhão em bambu
     credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/prancha-pavilhao.webp
@@ -174,7 +174,7 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/prancha-fundacao.webp
       legenda: prancha final
-  - nome: Habitação multifamiliar
+  - nome: habitação multifamiliar
     credito: Maria J.
     imagens:
     - imagem: /assets/img/estudantes/prancha-habitacao-completa.webp
@@ -182,7 +182,7 @@ secoes:
     fiz: diagramação da prancha (o projeto, a modelagem e as imagens são da aluna)
     softwares:
     - SketchUp
-  - nome: Mirante e nascente
+  - nome: mirante e nascente
     credito: Fabrício C.
     imagens:
     - imagem: /assets/img/projetos/mirante-01.webp
@@ -306,7 +306,7 @@ secoes:
   capa: /assets/img/estudantes/portfolio-giulia-01.webp
   botao: quero meu portfólio
   projetos:
-  - nome: Portfólio de interiores
+  - nome: portfólio de interiores
     credito: Giulia S.
     imagens:
     - imagem: /assets/img/estudantes/portfolio-giulia-02.webp
@@ -318,7 +318,7 @@ secoes:
     - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
       legenda: ''
     capa: /assets/img/estudantes/portfolio-giulia-02.webp
-  - nome: Portfólio de arquitetura
+  - nome: portfólio de arquitetura
     credito: Kevin R.
     imagens:
     - imagem: /assets/img/estudantes/portfolio-kevin-02.webp
@@ -344,7 +344,7 @@ secoes:
   capa: /assets/img/estudantes/modelagem-01.webp
   botao: quero meu projeto modelado
   projetos:
-  - nome: Conjunto com edifício histórico
+  - nome: conjunto com edifício histórico
     credito: modelagem no SketchUp
     imagens:
     - imagem: /assets/img/estudantes/modelagem-01.webp
@@ -382,7 +382,7 @@ secoes:
     imagem_print: /assets/img/compare/poty-quadras-print.webp
     imagem_ia: /assets/img/compare/poty-quadras-ia.webp
   projetos:
-  - nome: Centro paralímpico
+  - nome: centro paralímpico
     credito: Bernardo G. · modelagem 3D
     imagens:
     - imagem: /assets/img/projetos/paralimpico-01.webp

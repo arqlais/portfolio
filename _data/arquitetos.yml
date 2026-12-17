@@ -22,6 +22,8 @@ detalhamentos:
   credito: móveis cotados peça por peça · 14 pranchas
   capa: /assets/img/nichos/capa-marcenaria.webp
   imagens:
+  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
+    legenda: arq. Iasmim R.
   - imagem: /assets/img/detalhamento/detalh-comercial-02.webp
     legenda: arq. Iasmim R.
   - imagem: /assets/img/nichos/marc-da.webp
@@ -36,8 +38,6 @@ detalhamentos:
     legenda: arq. Daniele R.
   - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
     legenda: arq. Mariani C.
-  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
-    legenda: arq. Iasmim R.
   - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
     legenda: arq. Anaor G.
   - imagem: /assets/img/detalhamento/detalh-apto-03.webp
@@ -343,7 +343,7 @@ projetos_chamada: outros projetos
 projetos_titulo: mais projetos com *IA*
 projetos_texto: um projeto por cartão. toque pra ver as imagens.
 projetos:
-- nome: Apartamento de família
+- nome: apartamento de família
   credito: sala, cozinha, gourmet e suítes
   imagens:
   - imagem: /assets/img/projetos/natasha-vi-01.webp
@@ -387,7 +387,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Casa com pé-direito duplo
+- nome: casa com pé-direito duplo
   credito: sala, cozinha e gourmet
   imagens:
   - imagem: /assets/img/projetos/carol-ia-01.webp
@@ -415,7 +415,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Apartamento integrado
+- nome: apartamento integrado
   credito: sala, cozinha, gourmet e suíte
   imagens:
   - imagem: /assets/img/projetos/apto-integrado-01.webp
@@ -431,7 +431,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Apartamento com rooftop
+- nome: apartamento com rooftop
   credito: sala, home office, suíte e gourmet
   imagens:
   - imagem: /assets/img/projetos/rooftop-01.webp
@@ -453,7 +453,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Escritório
+- nome: escritório
   credito: sala de reunião e recepção
   imagens:
   - imagem: /assets/img/projetos/escritorio-01.webp
@@ -469,7 +469,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Cozinha e gourmet
+- nome: cozinha e gourmet
   credito: apartamento
   imagens:
   - imagem: /assets/img/projetos/cozinha-gourmet-01.webp
@@ -485,7 +485,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Lavabo e sala
+- nome: lavabo e sala
   credito: apartamento
   imagens:
   - imagem: /assets/img/projetos/lavabo-sala-01.webp
@@ -501,7 +501,7 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Salas comerciais
+- nome: salas comerciais
   credito: reunião e espera
   imagens:
   - imagem: /assets/img/projetos/salas-01.webp
@@ -521,7 +521,7 @@ vray_chamada: render com V-Ray
 vray_titulo: fotorrealismo em *V-Ray*
 vray_texto: antes da IA, tudo era modelado e renderizado em V-Ray, com luz, materiais e pós-produção feitos à mão.
 vray_projetos:
-- nome: Projeto autoral
+- nome: projeto autoral
   credito: residencial
   imagens:
   - imagem: /assets/img/gallery/g11.jpg
@@ -545,7 +545,7 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
-- nome: Interiores residenciais
+- nome: interiores residenciais
   credito: escritório Barlô Arquitetura
   imagens:
   - imagem: /assets/img/gallery/g01.jpg
@@ -567,7 +567,7 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
-- nome: Apartamento
+- nome: apartamento
   arquiteto: Marla R.
   imagens:
   - imagem: /assets/img/gallery/g27.jpg
@@ -581,7 +581,7 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
-- nome: Casa com área de lazer
+- nome: casa com área de lazer
   arquiteto: Lucas O.
   imagens:
   - imagem: /assets/img/projetos/externa-01.webp
@@ -600,9 +600,9 @@ vray_projetos:
   credito: fachada e área de lazer
 modelagem_chamada: modelagem 3D
 modelagem_titulo: o projeto em *3D*
-modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, pronto pra virar imagem.
+modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, seguindo o projeto do arquiteto.
 modelagem_projetos:
-- nome: Apartamento de família
+- nome: apartamento de família
   credito: sala, gourmet e suítes
   arquiteto: Natasha V.
   imagens:
@@ -618,10 +618,10 @@ modelagem_projetos:
     legenda: ''
   - imagem: /assets/img/projetos/modelagem-natasha-06.webp
     legenda: ''
-  fiz: modelagem 3D completa no SketchUp (mobiliário, materiais e iluminação)
+  fiz: modelagem 3D no SketchUp seguindo o projeto do arquiteto (mobiliário, materiais e iluminação)
   softwares:
   - SketchUp
-- nome: Living e jantar
+- nome: living e jantar
   credito: apartamento
   arquiteto: Cristina L.
   imagens:
@@ -631,6 +631,42 @@ modelagem_projetos:
     legenda: ''
   - imagem: /assets/img/projetos/modelagem-cristina-03.webp
     legenda: ''
-  fiz: modelagem 3D completa no SketchUp (mobiliário, materiais e iluminação)
+  fiz: modelagem 3D no SketchUp seguindo o projeto do arquiteto (mobiliário, materiais e iluminação)
+  softwares:
+  - SketchUp
+- nome: apartamento com home office
+  credito: sala, cozinha, lavanderia e quartos
+  arquiteto: Natasha V.
+  imagens:
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-05.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-rodrigo-06.webp
+    legenda: ''
+  fiz: modelagem 3D no SketchUp seguindo o projeto do arquiteto (mobiliário, materiais e iluminação)
+  softwares:
+  - SketchUp
+- nome: apartamento com varanda gourmet
+  credito: sala, varanda gourmet e escritório
+  arquiteto: Natasha V.
+  imagens:
+  - imagem: /assets/img/projetos/modelagem-nat-carol-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-carol-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-carol-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-carol-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/modelagem-nat-carol-05.webp
+    legenda: ''
+  fiz: modelagem 3D no SketchUp seguindo o projeto do arquiteto (mobiliário, materiais e iluminação)
   softwares:
   - SketchUp
