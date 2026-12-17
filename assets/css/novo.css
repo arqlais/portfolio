@@ -774,3 +774,5 @@ main,.top,.faixa{max-width:100vw}
 .cmp .lbl{background:none!important;padding:0;bottom:10px;font-size:9px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(30,38,44,.55)}
 .cmp .lb-base{right:12px}.cmp .lb-over{left:12px}
 .cmp-hint{background:none;font-size:9.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(30,38,44,.55)}
+/* descrições sem itálico */
+.row-t small,.card figcaption span,.cmp-credit,.sec-head p,.pj-amostra,.aval figcaption span{font-style:normal}
