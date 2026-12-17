@@ -39,148 +39,139 @@ secoes:
   tipo: mapas
   chamada: mapas urbanos
   titulo: leitura do *território*
-  texto: toque no mapa pra ver todos, com legenda.
-  capa: /assets/img/estudantes/aurora-1-redondo.webp
+  texto: 'cada mapa com uma linguagem: uso do solo, gabarito, mobilidade, verde e mais.'
+  capa: /assets/img/estudantes/canoas-01-c.webp
   botao: quero mapas pro meu TCC
   projetos:
-  - nome: TFG Aurora
-    capa: /assets/img/estudantes/aurora-1-redondo.webp
-    credito: Sapopemba, SP
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-1.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/aurora-2.webp
-      legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/aurora-3.webp
-      legenda: mobilidade urbana
-    - imagem: /assets/img/estudantes/aurora-4.webp
-      legenda: áreas verdes
-    - imagem: /assets/img/estudantes/aurora-5.webp
-      legenda: equipamentos
-    - imagem: /assets/img/estudantes/aurora-6.webp
-      legenda: hipsometria
-    - imagem: /assets/img/estudantes/aurora-7.webp
-      legenda: zoneamento
-    - imagem: /assets/img/estudantes/aurora-8.webp
-      legenda: análise da microárea
-    - imagem: /assets/img/estudantes/aurora-9.webp
-      legenda: localização
-  - nome: Santana de Parnaíba
-    capa: /assets/img/estudantes/santana-01-redondo.webp
-    credito: SP
-    imagens:
-    - imagem: /assets/img/estudantes/santana-01.webp
-      legenda: zoneamento
-    - imagem: /assets/img/estudantes/santana-02.webp
-      legenda: topografia
-    - imagem: /assets/img/estudantes/santana-03.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/santana-04.webp
-      legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/santana-05.webp
-      legenda: gabarito
-    - imagem: /assets/img/estudantes/santana-06.webp
-      legenda: equipamentos urbanos
-    - imagem: /assets/img/estudantes/santana-07.webp
-      legenda: sistema viário e modais
-    - imagem: /assets/img/estudantes/santana-08.webp
-      legenda: estudo solar e ventilação
   - nome: Canoas
-    capa: /assets/img/estudantes/canoas-01-redondo.webp
+    capa: /assets/img/estudantes/canoas-01-c.webp
     credito: RS · Bárbara F.
     imagens:
-    - imagem: /assets/img/estudantes/canoas-01.webp
+    - imagem: /assets/img/estudantes/canoas-01-c.webp
       legenda: equipamentos e bairros
-    - imagem: /assets/img/estudantes/canoas-02.webp
+    - imagem: /assets/img/estudantes/canoas-02-c.webp
       legenda: hierarquia viária
-    - imagem: /assets/img/estudantes/canoas-03.webp
+    - imagem: /assets/img/estudantes/canoas-03-c.webp
       legenda: mobilidade urbana
-    - imagem: /assets/img/estudantes/canoas-04.webp
+    - imagem: /assets/img/estudantes/canoas-04-c.webp
       legenda: uso do solo
-    - imagem: /assets/img/estudantes/canoas-05.webp
+    - imagem: /assets/img/estudantes/canoas-05-c.webp
       legenda: gabarito
-    - imagem: /assets/img/estudantes/canoas-06.webp
+    - imagem: /assets/img/estudantes/canoas-07-c.webp
+      legenda: topografia
+  - nome: Sapopemba
+    capa: /assets/img/estudantes/aurora-1-c.webp
+    credito: São Paulo, SP
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-1-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/aurora-2-c.webp
       legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/canoas-07.webp
-      legenda: topografia
-  - nome: Pituba, Salvador
-    capa: /assets/img/estudantes/salvador-01-redondo.webp
-    credito: BA · Cleice F.
+    - imagem: /assets/img/estudantes/aurora-3-c.webp
+      legenda: mobilidade urbana
+    - imagem: /assets/img/estudantes/aurora-4-c.webp
+      legenda: áreas verdes
+    - imagem: /assets/img/estudantes/aurora-5-c.webp
+      legenda: equipamentos
+    - imagem: /assets/img/estudantes/aurora-6-c.webp
+      legenda: hipsometria
+    - imagem: /assets/img/estudantes/aurora-7-c.webp
+      legenda: zoneamento
+  - nome: Tatuapé
+    credito: São Paulo, SP · trabalho em grupo
     imagens:
-    - imagem: /assets/img/estudantes/salvador-01.webp
+    - imagem: /assets/img/estudantes/tatuape-01-c.webp
       legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/salvador-02.webp
-      legenda: gabarito
-    - imagem: /assets/img/estudantes/salvador-03.webp
-      legenda: sistema viário
-    - imagem: /assets/img/estudantes/salvador-04.webp
-      legenda: vegetação
-    - imagem: /assets/img/estudantes/salvador-05.webp
-      legenda: topografia
-  - nome: Parambu
-    capa: /assets/img/projetos/mapa-ceara-01-redondo.webp
-    credito: CE · Cleice F.
+    - imagem: /assets/img/estudantes/tatuape-02-c.webp
+      legenda: gabarito de altura
+    - imagem: /assets/img/estudantes/tatuape-03-c.webp
+      legenda: sistema de áreas livres
+    - imagem: /assets/img/estudantes/tatuape-04-c.webp
+      legenda: hierarquia viária
+    capa: /assets/img/estudantes/tatuape-01-c.webp
+  - nome: Santana de Parnaíba
+    capa: /assets/img/estudantes/santana-01-c.webp
+    credito: SP
     imagens:
-    - imagem: /assets/img/projetos/mapa-ceara-01.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/projetos/mapa-ceara-02.webp
+    - imagem: /assets/img/estudantes/santana-01-c.webp
+      legenda: zoneamento
+    - imagem: /assets/img/estudantes/santana-04-c.webp
+      legenda: cheios e vazios
+    - imagem: /assets/img/estudantes/santana-05-c.webp
       legenda: gabarito
-    - imagem: /assets/img/projetos/mapa-ceara-03.webp
+    - imagem: /assets/img/estudantes/santana-06-c.webp
+      legenda: equipamentos urbanos
+    - imagem: /assets/img/estudantes/santana-07-c.webp
+      legenda: sistema viário e modais
+    - imagem: /assets/img/estudantes/santana-08-c.webp
+      legenda: estudo solar e ventilação
+  - nome: Pituba
+    capa: /assets/img/estudantes/salvador-01-c.webp
+    credito: Salvador, BA · Cleice F.
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/estudantes/salvador-02-c.webp
+      legenda: gabarito
+    - imagem: /assets/img/estudantes/salvador-03-c.webp
       legenda: sistema viário
-    - imagem: /assets/img/projetos/mapa-ceara-04.webp
+    - imagem: /assets/img/estudantes/salvador-04-c.webp
       legenda: vegetação
-    - imagem: /assets/img/projetos/mapa-ceara-05.webp
+    - imagem: /assets/img/estudantes/salvador-05-c.webp
       legenda: topografia
   - nome: Mogi das Cruzes
-    capa: /assets/img/estudantes/mogi-01-redondo.webp
+    capa: /assets/img/estudantes/mogi-01-c.webp
     credito: SP · Fabrine C.
     imagens:
-    - imagem: /assets/img/estudantes/mogi-01.webp
+    - imagem: /assets/img/estudantes/mogi-01-c.webp
       legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/mogi-02.webp
+    - imagem: /assets/img/estudantes/mogi-02-c.webp
       legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/mogi-03.webp
+    - imagem: /assets/img/estudantes/mogi-03-c.webp
       legenda: sistema viário
-    - imagem: /assets/img/estudantes/mogi-04.webp
+    - imagem: /assets/img/estudantes/mogi-04-c.webp
       legenda: estudo solar e ventilação
-  - nome: Campinas
-    capa: /assets/img/projetos/mapa-campinas-01-redondo.webp
-    credito: SP · Giovanna N.
-    imagens:
-    - imagem: /assets/img/projetos/mapa-campinas-01.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/projetos/mapa-campinas-02.webp
-      legenda: estudo solar e ventilação
-  - nome: Guarulhos
-    capa: /assets/img/projetos/mapa-guarulhos-01-redondo.webp
+  - nome: São Paulo e Guarulhos
+    capa: /assets/img/projetos/mapa-guarulhos-01-c.webp
     credito: SP · Mylena B.
     imagens:
-    - imagem: /assets/img/projetos/mapa-guarulhos-01.webp
+    - imagem: /assets/img/projetos/mapa-guarulhos-01-c.webp
       legenda: mapa 1
-    - imagem: /assets/img/projetos/mapa-guarulhos-02.webp
+    - imagem: /assets/img/projetos/mapa-guarulhos-02-c.webp
       legenda: mapa 2
-    - imagem: /assets/img/projetos/mapa-guarulhos-03.webp
+    - imagem: /assets/img/projetos/mapa-guarulhos-03-c.webp
       legenda: mapa 3
-    - imagem: /assets/img/projetos/mapa-guarulhos-04.webp
+    - imagem: /assets/img/projetos/mapa-guarulhos-04-c.webp
       legenda: mapa 4
-  - nome: Tatuapé
-    credito: SP · trabalho em grupo
+  - nome: Parambu
+    capa: /assets/img/projetos/mapa-ceara-01-c.webp
+    credito: CE · Cleice F.
     imagens:
-    - imagem: /assets/img/estudantes/tatuape-01.webp
+    - imagem: /assets/img/projetos/mapa-ceara-01-c.webp
       legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/tatuape-02.webp
-      legenda: gabarito de altura
-    - imagem: /assets/img/estudantes/tatuape-03.webp
-      legenda: sistema de áreas livres
-    - imagem: /assets/img/estudantes/tatuape-04.webp
-      legenda: hierarquia viária
-    capa: /assets/img/estudantes/tatuape-01-redondo.webp
+    - imagem: /assets/img/projetos/mapa-ceara-02-c.webp
+      legenda: gabarito
+    - imagem: /assets/img/projetos/mapa-ceara-03-c.webp
+      legenda: sistema viário
+    - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
+      legenda: vegetação
+    - imagem: /assets/img/projetos/mapa-ceara-05-c.webp
+      legenda: topografia
+  - nome: Campinas
+    capa: /assets/img/projetos/mapa-campinas-01-c.webp
+    credito: SP · Giovanna N.
+    imagens:
+    - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
+      legenda: uso e ocupação do solo
+    - imagem: /assets/img/projetos/mapa-campinas-02-c.webp
+      legenda: estudo solar e ventilação
   fiz: 'mapas urbanos: base, leitura e pós-produção'
   softwares:
   - QGIS
   - Illustrator
   curto: mapas urbanos
   frase: leitura do território pronta pra banca
+  icone: mapa
 - id: pranchas
   tipo: pranchas
   chamada: diagramação de prancha
@@ -235,6 +226,7 @@ secoes:
   - Photoshop
   curto: pranchas
   frase: a banca entende de primeira
+  icone: prancha
 - id: slides
   tipo: slides
   chamada: slides de apresentação
@@ -350,6 +342,7 @@ secoes:
   - Canva
   curto: slides
   frase: apresentação com começo, meio e fim
+  icone: tela
 - id: portfolios
   tipo: slides
   chamada: portfólio
@@ -401,6 +394,7 @@ secoes:
   - Canva
   curto: portfólio
   frase: pronto pra vaga de estágio
+  icone: livro
 - id: modelagem
   tipo: galeria
   chamada: modelagem 3D
@@ -429,6 +423,7 @@ secoes:
   - SketchUp
   curto: modelagem 3D
   frase: seu projeto em 3D, do terreno ao detalhe
+  icone: cubo
 - id: renders-tcc
   tipo: galeria
   chamada: renders pro TCC
@@ -479,6 +474,7 @@ secoes:
   - Magnific (IA)
   curto: renders pro TCC
   frase: do print ao render, o projeto ganha vida
+  icone: imagem
 etapas_chamada: simples assim
 etapas_titulo: como *funciona*
 etapas:

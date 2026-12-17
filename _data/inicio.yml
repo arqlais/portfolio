@@ -1,9 +1,9 @@
 titulo: "eu sou a *Laís*"
-texto: "cuido da parte técnica e visual do seu projeto: detalhamento, executivo e render com IA pra escritórios e arquitetos, e mapas, pranchas e slides pra quem está no TCC."
+texto: "cuido da parte *técnica e visual* do seu projeto: **detalhamento, executivo e render com IA** pra escritórios e arquitetos, e **mapas, pranchas e slides** pra quem está no TCC."
 papeis:
-  - {icone: "capelo", texto: "arquitetura e urbanismo · 10º período"}
-  - {icone: "predio", texto: "2 anos de estágio em escritório"}
-  - {icone: "lapis", texto: "designer e freelancer"}
+  - {icone: "capelo", texto: "**arquitetura e urbanismo** · 10º período"}
+  - {icone: "predio", texto: "**2 anos** de estágio em escritório"}
+  - {icone: "lapis", texto: "**designer** e freelancer"}
 escolha: "por onde você quer começar?"
 atalhos_titulo: "o que eu *faço*"
 atalhos:
