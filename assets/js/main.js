@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const atual = listas.find((l) => !l.hidden);
     const prox = listas.find((l) => l.dataset.idxList === b.dataset.idx);
     const dir = b.dataset.idx === 'est' ? 1 : -1;
-    palcoIdx.style.height = palcoIdx.offsetHeight + 'px';
+    palcoIdx.classList.add('anima'); palcoIdx.style.height = palcoIdx.offsetHeight + 'px';
     atual.style.setProperty('--dir', dir);
     atual.classList.add('idx-sai');
     setTimeout(() => {
@@ -207,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
       prox.hidden = false; prox.classList.remove('idx-entra'); void prox.offsetWidth; prox.classList.add('idx-entra');
       const alvo = palcoIdx.scrollHeight;
       requestAnimationFrame(() => { palcoIdx.style.height = alvo + 'px'; });
-      setTimeout(() => { palcoIdx.style.height = ''; trocando = false; }, 480);
+      setTimeout(() => { palcoIdx.style.height = ''; palcoIdx.classList.remove('anima'); trocando = false; }, 480);
     }, 220);
   }));
 

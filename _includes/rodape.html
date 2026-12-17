@@ -10,7 +10,7 @@
       <h2>{{ ct.titulo | escape }}</h2>
       <p>{{ ct.texto | escape }}</p>
       <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ ct.botao_orcamento | escape }}</a>
-      <a href="mailto:{{ g.email }}" class="pill pill-light pill-big">{% include icone.html nome="email2" %}{{ ct.botao_email | escape }}</a>
+      <a href="mailto:{{ g.email }}" class="cta-mail">ou mande um e-mail</a>
     </section>
   </div>
 </main>

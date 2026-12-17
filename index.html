@@ -9,6 +9,11 @@
 {% include topo.html pagina="inicio" %}
 
 <main>
+
+  <!-- ============ FAIXA QUE ROLA ============ -->
+  <div class="faixa" aria-hidden="true"><div class="faixa-trilho">
+    {%- for k in (1..2) %}{% for item in inicio.faixa_rolante %}<span>{{ item | escape }}</span><i>✦</i>{% endfor %}{% endfor %}
+  </div></div>
   <div class="wrap">
 
     <!-- ============ APRESENTAÇÃO ============ -->
@@ -18,10 +23,10 @@
         <p class="hi">{{ inicio.saudacao | escape }}</p>
         <h1>{% include destaque.html texto=inicio.titulo %}</h1>
         <ul class="intro-roles">
-          {%- for r in inicio.papeis %}<li>{% include icone.html nome=r.icone %}<span>{{ r.texto | escape }}</span></li>{% endfor %}
+          {%- for r in inicio.papeis %}<li>{% include icone.html nome=r.icone %}<span>{{ r.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>{% endfor %}
         </ul>
       </div>
-      <p class="intro-txt">{{ inicio.texto | escape }}</p>
+      <p class="intro-txt">{{ inicio.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
     </section>
 
     <!-- ============ NÚMEROS (contador) ============ -->
@@ -31,10 +36,6 @@
       {%- endfor %}
     </section>
 
-    <!-- ============ FAIXA QUE ROLA ============ -->
-    <div class="faixa" aria-hidden="true"><div class="faixa-trilho">
-      {%- for k in (1..2) %}{% for item in inicio.faixa_rolante %}<span>{{ item | escape }}</span><i>✦</i>{% endfor %}{% endfor %}
-    </div></div>
 
     <!-- ============ ÍNDICE: escolhe o público e vê os tipos de trabalho ============ -->
     {%- assign aq = site.data.arquitetos -%}

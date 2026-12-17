@@ -19,8 +19,7 @@ permalink: /arquitetos/
         <h1>{% include destaque.html texto=aq.titulo %}</h1>
         <p class="lead">{{ aq.texto | escape }}</p>
         <div class="hero-actions">
-          <a href="#detalhamento" class="pill pill-dark pill-big">ver trabalhos</a>
-          <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
+                    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
         </div>
       </div>
     </section>
@@ -29,11 +28,11 @@ permalink: /arquitetos/
   <!-- guia: atalhos fixos para cada parte da página -->
   <nav class="guide" aria-label="nesta página">
     <div class="guide-row">
-      <a href="#detalhamento"><i>1</i>detalhamento</a>
-      <a href="#ia"><i>2</i>render com IA</a>
-      <a href="#book"><i>3</i>book de vendas</a>
-      <a href="#servicos"><i>4</i>serviços</a>
-      <a href="#como"><i>5</i>como funciona</a>
+      <a href="#detalhamento">{% include icone.html nome="lapis" %}detalhamento</a>
+      <a href="#ia">{% include icone.html nome="imagem" %}render com IA</a>
+      <a href="#book">{% include icone.html nome="maleta" %}book de vendas</a>
+      <a href="#servicos">{% include icone.html nome="cubo" %}serviços</a>
+      <a href="#como">{% include icone.html nome="check" %}como funciona</a>
     </div>
   </nav>
 
