@@ -348,7 +348,7 @@ h2 em,h2 .script{font-size:1.2em;line-height:.8}
 
 /* apresentação no início */
 .intro{padding:14px 0 6px;text-align:center}
-.intro-photo{width:min(78%,320px);aspect-ratio:4/5;margin:0 auto 18px;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--bg-2)}
+.intro-photo{width:min(50%,200px);aspect-ratio:4/5;margin:0 auto 18px;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--bg-2)}
 .intro-photo img{width:100%;height:100%;object-fit:cover}
 .intro .hi{font-family:"The Seasons",serif;font-style:italic;font-size:26px;color:var(--rose-dark);line-height:1}
 .intro h1{margin:4px 0 10px}
@@ -357,7 +357,7 @@ h2 em,h2 .script{font-size:1.2em;line-height:.8}
 .intro .tags span{background:var(--white)}
 .doors-t{font-size:13px;font-weight:600;color:var(--navy-dark);margin:26px 0 10px}
 @media (min-width:760px){
-  .intro{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:center;text-align:left;padding:40px 0 10px}
+  .intro{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:center;text-align:left;padding:40px 0 10px}
   .intro-photo{width:100%;margin:0}
   .intro .lead{margin:0 0 20px}
   .intro .tags{justify-content:flex-start}
