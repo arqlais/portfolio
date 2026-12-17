@@ -588,3 +588,19 @@ h1,h2{font-weight:600}
 .sec-head .step,.eyebrow,.pj-meta dt,.fact small{font-weight:500}
 .nums-row b{font-weight:400}
 .nums-row b{font-weight:700}
+
+/* apresentação com mais respiro */
+.intro{grid-template-columns:44% 1fr;grid-template-areas:"foto nome" "txt txt";gap:18px 18px;align-items:center;padding:18px 0 6px}
+.intro-photo{aspect-ratio:3/4}
+.intro-name h1{font-size:26px;margin:6px 0 12px}
+.intro-roles{list-style:none;display:flex;flex-direction:column;gap:8px}
+.intro-roles li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.3;color:var(--navy)}
+.intro-roles svg{width:16px;height:16px;flex:0 0 16px;color:var(--rose-dark);margin-top:1px}
+.intro-txt{grid-area:txt;font-size:15px;line-height:1.6;color:var(--ink);margin-top:4px}
+@media (min-width:760px){
+  .intro{grid-template-columns:320px 1fr;grid-template-areas:"foto nome" "foto txt";gap:14px 52px}
+  .intro-name{align-self:end}.intro-txt{align-self:start;font-size:17px;max-width:46ch}
+  .intro-name h1{font-size:52px}
+  .intro-roles{flex-direction:row;flex-wrap:wrap;gap:8px 18px}
+  .intro-roles li{font-size:14px}
+}
