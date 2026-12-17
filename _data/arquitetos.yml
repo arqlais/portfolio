@@ -201,6 +201,26 @@ ia_vantagens:
   texto: pronta pra vender
 comparacoes:
 - ambiente: sala
+  credito: Natasha V.
+  imagem_print: /assets/img/compare/natasha-01-print.webp
+  imagem_ia: /assets/img/compare/natasha-01-ia.webp
+- ambiente: cozinha
+  credito: Natasha V.
+  imagem_print: /assets/img/compare/natasha-02-print.webp
+  imagem_ia: /assets/img/compare/natasha-02-ia.webp
+- ambiente: gourmet
+  credito: Natasha V.
+  imagem_print: /assets/img/compare/natasha-03-print.webp
+  imagem_ia: /assets/img/compare/natasha-03-ia.webp
+- ambiente: suíte do casal
+  credito: Natasha V.
+  imagem_print: /assets/img/compare/natasha-04-print.webp
+  imagem_ia: /assets/img/compare/natasha-04-ia.webp
+- ambiente: suíte
+  credito: Natasha V.
+  imagem_print: /assets/img/compare/natasha-05-print.webp
+  imagem_ia: /assets/img/compare/natasha-05-ia.webp
+- ambiente: sala
   credito: Carol F.
   imagem_print: /assets/img/compare/carol-01-print.webp
   imagem_ia: /assets/img/compare/carol-01-ia.webp
@@ -497,18 +517,6 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: Casa com área de lazer
-  credito: fachada e área de lazer
-  imagens:
-  - imagem: /assets/img/projetos/externa-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/externa-02.webp
-    legenda: ''
-  arquiteto: Lucas O.
-  fiz: render com IA, com método próprio, a partir do modelo 3D
-  softwares:
-  - SketchUp
-  - IA (método próprio)
 vray_chamada: render com V-Ray
 vray_titulo: fotorrealismo em *V-Ray*
 vray_texto: antes da IA, tudo era modelado e renderizado em V-Ray, com luz, materiais e pós-produção feitos à mão.
@@ -573,9 +581,13 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
-- nome: Casa
+- nome: Casa com área de lazer
   arquiteto: Lucas O.
   imagens:
+  - imagem: /assets/img/projetos/externa-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/externa-02.webp
+    legenda: ''
   - imagem: /assets/img/gallery/g09.jpg
     legenda: ''
   - imagem: /assets/img/gallery/g10.jpg
@@ -585,6 +597,7 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
+  credito: fachada e área de lazer
 modelagem_chamada: modelagem 3D
 modelagem_titulo: o projeto em *3D*
 modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, pronto pra virar imagem.
