@@ -400,10 +400,10 @@ secoes:
       legenda: ''
     - imagem: /assets/img/compare/poty-quadras-ia.webp
       legenda: ''
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
   curto: renders pro TCC
   frase: do print ao render, o projeto ganha vida
   icone: imagem
