@@ -804,3 +804,6 @@ main,.top,.faixa{max-width:100vw}
 .pj-slide{aspect-ratio:auto!important;background:none!important;max-height:none;min-height:0;height:auto}
 .pj-slide img{width:auto;max-width:100%;max-height:62vh;border-radius:18px;background:#fff;object-fit:contain;padding:0;margin:0 auto;display:block}
 @media (min-width:760px){.pj-slide img{max-height:68vh}}
+/* botão do WhatsApp no topo em azul-petróleo */
+.top-cta{background:var(--navy-dark,#3e4d59)!important;color:#fff!important;box-shadow:0 6px 16px rgba(62,77,89,.25)!important}
+.top-cta svg{color:#fff;fill:currentColor}
