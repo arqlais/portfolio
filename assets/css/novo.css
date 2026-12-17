@@ -840,3 +840,21 @@ main,.top,.faixa{max-width:100vw}
 .wm-box{position:relative;display:inline-block;max-width:100%;line-height:0}
 .wm{position:absolute;right:12px;bottom:10px;font:500 10px/1 "Poppins",sans-serif;font-style:normal;letter-spacing:.06em;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(30,38,44,.5);pointer-events:none}
 .pj-slide .wm-box{border-radius:18px;overflow:hidden}
+/* marca d'água: bem discreta no meio + bem pequena no canto */
+.card-img::after,.cmp::after,.wm{font-size:7px!important;letter-spacing:.08em;color:rgba(255,255,255,.55)!important;text-shadow:0 1px 3px rgba(30,38,44,.3)!important;right:8px;bottom:6px;top:auto}
+.fit .card-img::after,#detalhamento .card-img::after,.wide .card-img::after{color:rgba(62,77,89,.3)!important;text-shadow:none!important}
+.card-img::before,.wm-box::before{content:"laís 3d";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font:italic 400 22px/1 "The Seasons",serif;letter-spacing:.04em;color:rgba(255,255,255,.16);pointer-events:none;white-space:nowrap}
+.wm-box::before{font-size:34px;color:rgba(255,255,255,.14)}
+.fit .card-img::before,#detalhamento .card-img::before,.wide .card-img::before{color:rgba(62,77,89,.08)}
+.round .card-img::before{content:none}
+.lightbox .wm{font-size:9px!important}
+
+/* marca d'água mais discreta: uma bem clarinha no meio + site pequeno no canto */
+.card-img::after,.cmp::after{content:"lais3d.com.br";font-size:7px;letter-spacing:.08em;right:9px;bottom:7px;top:auto;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(30,38,44,.3)}
+.fit .card-img::after,#detalhamento .card-img::after,.wide .card-img::after{color:rgba(62,77,89,.25)}
+.card-img::before,.cmp::before{content:"laís 3d";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font:italic 400 26px/1 "The Seasons",serif;color:rgba(255,255,255,.16);pointer-events:none;white-space:nowrap}
+.fit .card-img::before,#detalhamento .card-img::before,.wide .card-img::before{color:rgba(62,77,89,.07)}
+.round .card-img::before{content:none}
+.wm{font-size:8px;right:11px;bottom:9px;color:rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(30,38,44,.3)}
+.wm-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:italic 400 clamp(28px,7vw,54px)/1 "The Seasons",serif;color:rgba(255,255,255,.16);pointer-events:none;white-space:nowrap}
+.cmp::after{top:9px;bottom:auto}
