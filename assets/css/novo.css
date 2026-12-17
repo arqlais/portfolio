@@ -888,3 +888,9 @@ main,.top,.faixa{max-width:100vw}
 .intro{align-items:center}
 .intro-name{align-self:center}
 .intro-roles li span{white-space:normal}
+/* menu flutuante: sombra inteira, sem corte */
+.tabbar{overflow:visible!important;box-shadow:0 6px 22px rgba(62,77,89,.13)!important}
+@keyframes anel2{0%{box-shadow:0 0 0 0 rgba(209,173,164,.6)}70%{box-shadow:0 0 0 5px rgba(209,173,164,0)}100%{box-shadow:0 0 0 0 rgba(209,173,164,0)}}
+.tabbar a.wa::after{animation-name:anel2}
+.top-cta::before{inset:-4px!important}
+::view-transition-group(menu){overflow:visible}
