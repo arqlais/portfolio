@@ -31,6 +31,11 @@
       {%- endfor %}
     </section>
 
+    <!-- ============ FAIXA QUE ROLA ============ -->
+    <div class="faixa" aria-hidden="true"><div class="faixa-trilho">
+      {%- for k in (1..2) %}{% for item in inicio.faixa_rolante %}<span>{{ item | escape }}</span><i>✦</i>{% endfor %}{% endfor %}
+    </div></div>
+
     <!-- ============ ÍNDICE: escolhe o público e vê os tipos de trabalho ============ -->
     {%- assign aq = site.data.arquitetos -%}
     {%- assign est = site.data.estudantes -%}
