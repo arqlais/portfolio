@@ -247,47 +247,51 @@ secoes:
   - nome: Arena Poty
     credito: Teresina, PI · Cláudio C.
     imagens:
+    - imagem: /assets/img/estudantes/slides-poty-03.webp
+      legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-02.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-03.webp
-      legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-04.webp
       legenda: ''
+    capa: /assets/img/estudantes/slides-poty-03.webp
   - nome: Centro de Reabilitação do Idoso
     credito: Mooca, SP · Rafaela M.
     imagens:
-    - imagem: /assets/img/estudantes/slides-idoso-01.webp
-      legenda: ''
     - imagem: /assets/img/estudantes/slides-idoso-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-idoso-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-idoso-04.webp
       legenda: ''
+    capa: /assets/img/estudantes/slides-idoso-02.webp
   - nome: Vértice Canoas
     credito: RS · Bárbara F.
     imagens:
+    - imagem: /assets/img/estudantes/slides-vertice-04.webp
+      legenda: ''
     - imagem: /assets/img/estudantes/slides-vertice-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-vertice-02.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-vertice-03.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-04.webp
-      legenda: ''
+    capa: /assets/img/estudantes/slides-vertice-04.webp
   - nome: Estação Bom Retiro
     credito: SP · Kevin R.
     imagens:
+    - imagem: /assets/img/estudantes/slides-bomretiro-03.webp
+      legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-02.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-03.webp
-      legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-04.webp
       legenda: ''
+    capa: /assets/img/estudantes/slides-bomretiro-03.webp
   fiz: estudo da identidade visual do projeto (cores, fontes, ícones e grid) e diagramação completa dos slides de acordo com ela
   softwares:
   - Canva
@@ -305,25 +309,27 @@ secoes:
   - nome: Portfólio de interiores
     credito: Giulia S.
     imagens:
-    - imagem: /assets/img/estudantes/portfolio-giulia-01.webp
-      legenda: ''
     - imagem: /assets/img/estudantes/portfolio-giulia-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-giulia-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
       legenda: ''
+    capa: /assets/img/estudantes/portfolio-giulia-02.webp
   - nome: Portfólio de arquitetura
     credito: Kevin R.
     imagens:
-    - imagem: /assets/img/estudantes/portfolio-kevin-01.webp
-      legenda: ''
     - imagem: /assets/img/estudantes/portfolio-kevin-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-kevin-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-kevin-04.webp
       legenda: ''
+    capa: /assets/img/estudantes/portfolio-kevin-02.webp
   fiz: diagramação do portfólio
   softwares:
   - Canva
