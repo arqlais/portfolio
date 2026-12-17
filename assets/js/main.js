@@ -1,4 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- Troca de página suave (quando o navegador não faz sozinho) ---------- */
+  const nativo = 'onpagereveal' in window;
+  if (!nativo) {
+    document.body.classList.add('pg-entra');
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+      if (/^(mailto|tel):/.test(a.getAttribute('href'))) return;
+      e.preventDefault();
+      document.body.classList.add('pg-sai');
+      setTimeout(() => { location.href = a.href; }, 200);
+    });
+    window.addEventListener('pageshow', (ev) => { if (ev.persisted) document.body.classList.remove('pg-sai'); });
+  }
+
   /* ---------- Proteção: sem zoom, sem menu de salvar imagem, sem copiar ---------- */
   const bloquear = (e) => e.preventDefault();
   ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => document.addEventListener(ev, bloquear, { passive: false }));
