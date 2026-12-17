@@ -31,6 +31,11 @@ detalhamentos:
     legenda: banheiro
   - imagem: /assets/img/detalhamento/detalh-casa-05.webp
     legenda: suíte
+  arquiteto: Letícia G.
+  fiz: 'projeto executivo completo: plantas, elétrica, iluminação e vistas'
+  softwares:
+  - SketchUp
+  - LayOut
 - nome: Sobrado
   credito: marcenaria e pedras · térreo
   imagens:
@@ -42,6 +47,11 @@ detalhamentos:
     legenda: marcenaria
   - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
     legenda: marcenaria
+  arquiteto: Anaor G.
+  fiz: detalhamento de marcenaria e pedras do térreo
+  softwares:
+  - SketchUp
+  - LayOut
 - nome: Apartamento
   credito: executivo · pisos, revestimentos e portas
   imagens:
@@ -53,6 +63,11 @@ detalhamentos:
     legenda: paginação de revestimentos
   - imagem: /assets/img/detalhamento/detalh-executivo-04.webp
     legenda: detalhe de porta
+  arquiteto: Stephany A.
+  fiz: 'executivo: paginação de pisos e revestimentos, portas'
+  softwares:
+  - SketchUp
+  - LayOut
 - nome: Suíte com closet
   credito: marcenaria cotada
   imagens:
@@ -64,6 +79,11 @@ detalhamentos:
     legenda: cabeceira e cômoda
   - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
     legenda: painel ripado
+  arquiteto: Mariani C.
+  fiz: detalhamento de marcenaria com cotas e isométricas
+  softwares:
+  - SketchUp
+  - LayOut
 - nome: Apartamento compacto
   credito: marcenaria e pedras
   imagens:
@@ -75,6 +95,11 @@ detalhamentos:
     legenda: marcenaria
   - imagem: /assets/img/detalhamento/detalh-apto-04.webp
     legenda: marcenaria
+  arquiteto: Daniele R.
+  fiz: detalhamento de marcenaria e pedras
+  softwares:
+  - SketchUp
+  - LayOut
 - nome: Escritório comercial
   credito: marcenaria · recepção e salas
   imagens:
@@ -84,6 +109,11 @@ detalhamentos:
     legenda: marcenaria
   - imagem: /assets/img/detalhamento/detalh-comercial-03.webp
     legenda: marcenaria
+  arquiteto: Iasmim R.
+  fiz: detalhamento de marcenaria das salas
+  softwares:
+  - SketchUp
+  - LayOut
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: você manda o print, eu devolvo o render. arraste pra ver a diferença.
@@ -180,6 +210,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/apto-integrado-04.webp
     legenda: ''
+  arquiteto: Natasha V.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Apartamento com rooftop
   credito: sala, home office, suíte e gourmet
   imagens:
@@ -197,6 +232,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/rooftop-07.webp
     legenda: ''
+  arquiteto: Natasha V.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Escritório
   credito: sala de reunião e recepção
   imagens:
@@ -208,6 +248,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/escritorio-04.webp
     legenda: ''
+  arquiteto: Pâmella E.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Cozinha e gourmet
   credito: apartamento
   imagens:
@@ -219,6 +264,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
     legenda: ''
+  arquiteto: Marla R.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Lavabo e sala
   credito: apartamento
   imagens:
@@ -230,6 +280,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/lavabo-sala-04.webp
     legenda: ''
+  arquiteto: Ana Beatriz M.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Living e jantar
   credito: apartamento
   imagens:
@@ -241,6 +296,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/living-04.webp
     legenda: ''
+  arquiteto: Cristina L.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Salas comerciais
   credito: reunião e espera
   imagens:
@@ -252,6 +312,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/salas-04.webp
     legenda: ''
+  arquiteto: Kétrin W.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Sala e quarto
   credito: apartamento
   imagens:
@@ -259,6 +324,11 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/apto-claro-02.webp
     legenda: ''
+  arquiteto: Morada D.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Casa com área de lazer
   credito: fachada e área de lazer
   imagens:
@@ -266,3 +336,8 @@ projetos:
     legenda: ''
   - imagem: /assets/img/projetos/externa-02.webp
     legenda: ''
+  arquiteto: Lucas O.
+  fiz: render com IA a partir do modelo 3D
+  softwares:
+  - SketchUp
+  - Magnific (IA)

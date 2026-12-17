@@ -1,165 +1,162 @@
 document.addEventListener('DOMContentLoaded', () => {
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+  const travar = (sim) => { document.documentElement.style.overflow = sim ? 'hidden' : ''; };
 
-  /* ---------- Cabeçalho ao rolar ---------- */
-  const header = document.querySelector('.site-header');
-  const onScroll = () => header && header.classList.toggle('scrolled', window.scrollY > 30);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---------- Menu do celular ---------- */
-  const navToggle = document.querySelector('.nav-toggle');
-  const mobileNav = document.querySelector('.mobile-nav');
-  const fecharMenu = () => {
-    navToggle.classList.remove('open'); mobileNav.classList.remove('open'); document.body.style.overflow = '';
+  /* ---------- Topo ao rolar ---------- */
+  const topo = document.querySelector('.top');
+  const guia = document.querySelector('.guide');
+  const aoRolar = () => {
+    if (topo) topo.classList.toggle('scrolled', window.scrollY > 10);
+    if (guia) guia.classList.toggle('stuck', guia.getBoundingClientRect().top <= (topo ? topo.offsetHeight : 0) + 1);
   };
-  if (navToggle && mobileNav) {
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
-    });
-    $$('a', mobileNav).forEach((a) => a.addEventListener('click', fecharMenu));
-  }
+  aoRolar();
+  window.addEventListener('scroll', aoRolar, { passive: true });
 
   /* ---------- Aparecer ao rolar ---------- */
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); revealObs.unobserve(entry.target); }
-    });
-  }, { threshold: 0.12 });
-  $$('.reveal, .reveal-stagger').forEach((el) => revealObs.observe(el));
+  const revela = new IntersectionObserver((itens) => {
+    itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('in'); revela.unobserve(i.target); } });
+  }, { threshold: 0.08 });
+  $$('.reveal').forEach((el) => revela.observe(el));
 
-  /* ---------- Números animados ---------- */
-  const countObs = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const alvo = parseInt(el.dataset.count, 10);
-      const sufixo = document.createElement('span');
-      sufixo.textContent = el.dataset.suffix || '';
-      el.textContent = '0';
-      el.appendChild(sufixo);
-      const inicio = performance.now();
-      const tick = (agora) => {
-        const p = Math.min(1, (agora - inicio) / 1400);
-        el.firstChild.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      countObs.unobserve(el);
-    });
-  }, { threshold: 0.2 });
-  $$('.stat .num').forEach((el) => countObs.observe(el));
-
-  /* ---------- Filtros das grades (galeria e book) + "ver mais" no celular ---------- */
-  const celular = () => window.matchMedia('(max-width:600px)').matches;
-  $$('[data-grade]').forEach((grade) => {
-    const nome = grade.dataset.grade;
-    const botoes = $$(`[data-filtros="${nome}"] .filter-btn`);
-    const itens = Array.from(grade.children);
-    const mais = document.querySelector(`[data-mais="${nome}"]`);
-    const botaoMais = mais && mais.querySelector('button');
-    const limiteDe = () => parseInt((celular() ? grade.dataset.limiteCelular : grade.dataset.limite) || '0', 10);
-    let aberto = false;
-    const aplicar = () => {
-      const ativo = (botoes.find((b) => b.classList.contains('active')) || {}).dataset?.filter || 'all';
-      const limite = limiteDe();
-      let mostrados = 0, total = 0;
-      itens.forEach((item) => {
-        let mostrar = ativo === 'all' || item.dataset.tag === ativo;
-        if (mostrar) total++;
-        if (mostrar && limite && !aberto && ++mostrados > limite) mostrar = false;
-        item.classList.toggle('hide', !mostrar);
+  /* ---------- Guia: marca a seção em que a pessoa está ---------- */
+  if (guia) {
+    const links = $$('a[href^="#"]', guia);
+    const linha = guia.querySelector('.guide-row');
+    const secoes = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const marcar = (id) => {
+      links.forEach((a) => {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('on', on);
+        if (on && linha) linha.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
       });
-      if (mais) mais.classList.toggle('show', !!limite && total > limite);
-      if (botaoMais) botaoMais.textContent = aberto ? 'ver menos fotos' : 'ver mais fotos';
     };
-    botoes.forEach((b) => b.addEventListener('click', () => {
-      botoes.forEach((x) => x.classList.remove('active'));
-      b.classList.add('active');
-      aberto = false;
-      aplicar();
-    }));
-    if (botaoMais) botaoMais.addEventListener('click', () => {
-      aberto = !aberto; aplicar();
-      if (!aberto) grade.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const obs = new IntersectionObserver((itens) => {
+      itens.forEach((i) => { if (i.isIntersecting) marcar(i.target.id); });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    secoes.forEach((s) => obs.observe(s));
+  }
+
+  /* ---------- Setas dos trilhos (computador) ---------- */
+  $$('[data-trilho-ir]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const trilho = btn.closest('.rail-foot').previousElementSibling;
+      const card = trilho.querySelector('.card');
+      const passo = card ? card.getBoundingClientRect().width + 10 : trilho.clientWidth;
+      trilho.scrollBy({ left: passo * parseInt(btn.dataset.trilhoIr, 10), behavior: 'smooth' });
     });
-    window.addEventListener('resize', aplicar);
-    aplicar();
   });
 
-  /* ---------- Janela de ampliar (todas as imagens com data-lb, navegando dentro do mesmo grupo) ---------- */
-  const lightbox = document.querySelector('.lightbox');
-  if (lightbox) {
-    const lbImg = lightbox.querySelector('img');
-    const lbCap = lightbox.querySelector('.lb-cap');
-    const navs = $$('.lb-nav', lightbox);
-    let grupo = [], pos = 0;
-    const fonte = (el) => (el.tagName === 'IMG' ? el : el.querySelector('img'));
-    const endereco = (el) => el.dataset.src || fonte(el).currentSrc || fonte(el).src;
-    const mostrar = () => {
-      const el = grupo[pos];
-      lbImg.src = endereco(el);
-      lbCap.textContent = el.dataset.caption || (fonte(el) ? fonte(el).alt : '') || '';
+  /* ---------- Ficha do projeto ---------- */
+  const pj = document.querySelector('.pj');
+  if (pj) {
+    const palco = pj.querySelector('.pj-stage');
+    const miniaturas = pj.querySelector('.pj-thumbs');
+    const titulo = pj.querySelector('.pj-title');
+    const contador = pj.querySelector('.pj-n');
+    const legenda = pj.querySelector('.pj-cap');
+    const meta = pj.querySelector('.pj-meta');
+    let imagens = [], atual = 0;
+
+    const marcar = (n) => {
+      atual = n;
+      contador.textContent = `${n + 1} de ${imagens.length}`;
+      legenda.textContent = imagens[n] ? imagens[n].alt : '';
+      $$('button', miniaturas).forEach((b, i) => b.classList.toggle('on', i === n));
+      const mini = miniaturas.children[n];
+      if (mini) miniaturas.scrollTo({ left: mini.offsetLeft - miniaturas.clientWidth / 2 + 28, behavior: 'smooth' });
     };
-    const abrir = (el) => {
-      grupo = $$(`[data-lb="${el.dataset.lb}"]`).filter((x) => !x.classList.contains('hide') && !x.closest('[hidden]'));
-      pos = Math.max(0, grupo.indexOf(el));
-      navs.forEach((n) => { n.style.display = grupo.length > 1 ? '' : 'none'; });
-      mostrar();
-      lightbox.classList.add('open');
-      document.body.style.overflow = 'hidden';
+    const ir = (n) => {
+      const slide = palco.children[n];
+      if (slide) palco.scrollTo({ left: slide.offsetLeft - palco.offsetLeft - 16 + (window.innerWidth >= 760 ? -16 : 0), behavior: 'smooth' });
+      marcar(n);
     };
-    const fechar = () => { lightbox.classList.remove('open'); document.body.style.overflow = ''; };
-    const passo = (d) => { if (grupo.length < 2) return; pos = (pos + d + grupo.length) % grupo.length; mostrar(); };
-    $$('[data-lb]').forEach((el) => { if (!el.classList.contains('lb-extra')) el.addEventListener('click', () => abrir(el)); });
-    lightbox.querySelector('.lb-close').addEventListener('click', fechar);
-    lightbox.querySelector('.lb-prev').addEventListener('click', () => passo(-1));
-    lightbox.querySelector('.lb-next').addEventListener('click', () => passo(1));
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) fechar(); });
+    palco.addEventListener('scroll', () => {
+      const n = Math.round(palco.scrollLeft / (palco.children[0] ? palco.children[0].offsetWidth + 10 : 1));
+      if (n !== atual && n >= 0 && n < imagens.length) marcar(n);
+    }, { passive: true });
+
+    const abrir = (card) => {
+      const tpl = card.querySelector('template').content;
+      const info = tpl.querySelector('.pj-info');
+      imagens = $$('img', tpl).map((i) => ({ src: i.dataset.src, alt: i.alt }));
+      titulo.textContent = info.dataset.nome;
+      meta.innerHTML = info.innerHTML;
+      palco.innerHTML = imagens.map((im, i) => `<div class="pj-slide"><img src="${im.src}" alt="${im.alt}" ${i > 1 ? 'loading="lazy"' : ''}></div>`).join('');
+      miniaturas.innerHTML = imagens.length > 1 ? imagens.map((im, i) => `<button aria-label="imagem ${i + 1}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('') : '';
+      miniaturas.hidden = imagens.length < 2;
+      $$('button', miniaturas).forEach((b, i) => b.addEventListener('click', () => ir(i)));
+      $$('.pj-slide', palco).forEach((s, i) => s.addEventListener('click', () => abrirZoom(imagens.map((x) => x.src), imagens.map((x) => x.alt), i)));
+      pj.hidden = false;
+      pj.scrollTop = 0;
+      palco.scrollLeft = 0;
+      travar(true);
+      marcar(0);
+      history.pushState({ pj: 1 }, '');
+    };
+    const fechar = (voltar = true) => {
+      if (pj.hidden) return;
+      pj.hidden = true;
+      travar(false);
+      if (voltar && history.state && history.state.pj) history.back();
+    };
+    pj.querySelector('.pj-close').addEventListener('click', () => fechar());
+    window.addEventListener('popstate', () => fechar(false));
+    $$('[data-projeto]').forEach((card) => {
+      card.addEventListener('click', () => abrir(card));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(card); });
+    });
     document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('open')) return;
+      if (pj.hidden || document.querySelector('.lightbox.open')) return;
+      if (e.key === 'Escape') fechar();
+      if (e.key === 'ArrowRight') ir(Math.min(imagens.length - 1, atual + 1));
+      if (e.key === 'ArrowLeft') ir(Math.max(0, atual - 1));
+    });
+  }
+
+  /* ---------- Ampliar imagem (book, comparações, recentes e zoom da ficha) ---------- */
+  const lb = document.querySelector('.lightbox');
+  let abrirZoom = () => {};
+  if (lb) {
+    const lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('.lb-cap');
+    const navs = $$('.lb-nav', lb);
+    let fontes = [], textos = [], pos = 0;
+    const mostrar = () => { lbImg.src = fontes[pos]; lbCap.textContent = textos[pos] || ''; };
+    abrirZoom = (srcs, caps, i) => {
+      fontes = srcs; textos = caps; pos = i || 0;
+      navs.forEach((n) => { n.style.display = fontes.length > 1 ? '' : 'none'; });
+      mostrar();
+      lb.classList.add('open');
+      travar(true);
+    };
+    const fechar = () => { lb.classList.remove('open'); if (!pj || pj.hidden) travar(false); };
+    const passo = (d) => { if (fontes.length < 2) return; pos = (pos + d + fontes.length) % fontes.length; mostrar(); };
+    $$('[data-lb]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const grupo = $$(`[data-lb="${el.dataset.lb}"]`);
+        const src = (x) => x.dataset.src || (x.querySelector('img') || x).currentSrc || (x.querySelector('img') || x).src;
+        abrirZoom(grupo.map(src), grupo.map((x) => x.dataset.caption || ''), grupo.indexOf(el));
+      });
+    });
+    lb.querySelector('.lb-close').addEventListener('click', fechar);
+    lb.querySelector('.lb-prev').addEventListener('click', () => passo(-1));
+    lb.querySelector('.lb-next').addEventListener('click', () => passo(1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) fechar(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') fechar();
       if (e.key === 'ArrowRight') passo(1);
       if (e.key === 'ArrowLeft') passo(-1);
     });
-    // deslizar o dedo para trocar de imagem
     let x0 = null;
-    lightbox.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    lightbox.addEventListener('touchend', (e) => {
+    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
       if (x0 === null) return;
       const dx = e.changedTouches[0].clientX - x0;
       if (Math.abs(dx) > 50) passo(dx < 0 ? 1 : -1);
       x0 = null;
     });
   }
-
-  /* ---------- Abas (projetos de cada seção) ---------- */
-  $$('.switch-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const conjunto = btn.dataset.switch;
-      const irmaos = conjunto ? $$(`.switch-btn[data-switch="${conjunto}"]`) : $$('.switch-btn');
-      irmaos.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const paineis = conjunto ? $$(`[data-pane-de="${conjunto}"]`) : $$('[data-pane]');
-      paineis.forEach((p) => {
-        p.hidden = p.id !== btn.dataset.target;
-        if (!p.hidden) $$('.reveal-stagger', p).forEach((r) => r.classList.add('in'));
-      });
-    });
-  });
-
-  /* ---------- Trilho de slides (setas) ---------- */
-  $$('[data-trilho-ir]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const trilho = btn.closest('.proj-wrap, .work-group').querySelector('[data-trilho]');
-      const slide = trilho.querySelector('.slide, .proj-card');
-      const passo = slide ? slide.getBoundingClientRect().width + 18 : trilho.clientWidth;
-      trilho.scrollBy({ left: passo * parseInt(btn.dataset.trilhoIr, 10), behavior: 'smooth' });
-    });
-  });
 
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');
@@ -170,9 +167,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const over = cmp.querySelector('.over');
     const handle = cmp.querySelector('.handle');
     let arrastando = false;
-    const setPos = (clientX) => {
+    const setPos = (x) => {
       const r = cmp.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+      const pct = Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100));
       over.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
       handle.style.left = pct + '%';
       cmp.classList.add('touched');

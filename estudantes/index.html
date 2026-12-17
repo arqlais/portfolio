@@ -1,104 +1,68 @@
 ---
-# Página para estudantes de arquitetura. Textos e imagens em _data/estudantes.yml (editável pelo painel em /admin).
+# Página para estudantes de arquitetura. Textos e imagens em _data/estudantes.yml. Editável pelo painel em /admin.
 permalink: /estudantes/
 ---
 {%- assign g = site.data.geral -%}
-{%- assign es = site.data.estudantes -%}
+{%- assign est = site.data.estudantes -%}
 {%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
-{%- capture wa_msg -%}{{ wa }}&text={{ es.mensagem_whatsapp | url_encode | replace: '+', '%20' }}{%- endcapture -%}
-{% include topo.html pagina="estudantes" titulo="Laís Vieira — mapas, pranchas, slides e renders para TCC de arquitetura" descricao=es.texto %}
+{%- capture wa_msg -%}{{ wa }}&text={{ est.mensagem_whatsapp | url_encode | replace: '+', '%20' }}{%- endcapture -%}
+{% include topo.html pagina="estudantes" titulo="Laís Vieira — mapas, pranchas, slides e renders para TCC" descricao=est.texto %}
 
 <main>
-
-  <!-- ============ TOPO DA PÁGINA ============ -->
-  <section class="page-hero" id="topo">
-    <div class="wrap page-hero-grid">
-      <div class="page-hero-copy reveal">
-        <span class="eyebrow">{{ es.chamada | escape }}</span>
-        <h1>{% include destaque.html texto=es.titulo %}</h1>
-        <p>{{ es.texto | escape }}</p>
-        <div class="hero-cta">
-          <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{{ es.botao | escape }} {% include icone.html nome="seta" %}</a>
-          <a href="#trabalhos" class="btn btn-ghost">ver trabalhos</a>
+  <div class="wrap">
+    <section class="hero hero-grid">
+      <div>
+        <span class="eyebrow">{{ est.chamada | escape }}</span>
+        <h1>{% include destaque.html texto=est.titulo %}</h1>
+        <p class="lead">{{ est.texto | escape }}</p>
+        <div class="hero-actions">
+          <a href="#{{ est.secoes.first.id }}" class="pill pill-dark pill-big">ver trabalhos</a>
+          <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-line pill-big">orçamento</a>
         </div>
       </div>
-      <div class="page-hero-media page-hero-mapa reveal">
-        <img src="{{ es.imagem | relative_url }}"{% include enquadramento.html e=es.imagem_enquadramento %} alt="{{ es.imagem_alt | escape }}" fetchpriority="high" decoding="async">
-      </div>
-    </div>
-  </section>
+      <div class="hero-img"><img src="{{ '/assets/img/estudantes/poty-fachada.webp' | relative_url }}" alt="Render com IA da Arena Poty, TCC do Cláudio C." fetchpriority="high" decoding="async"><span class="tag glass">render pro TCC · Cláudio C.</span></div>
+    </section>
+  </div>
 
-  <!-- ============ DO QUE VOCÊ PRECISA? (atalhos com imagem) ============ -->
-  <section id="trabalhos" class="pick">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ es.escolha_chamada | escape }}</span>
-        <h2>{% include destaque.html texto=es.escolha_titulo %}</h2>
-      </div>
-      <div class="pick-grid reveal-stagger">
-        {%- for s in es.secoes %}
-        <a class="pick-card" href="#{{ s.id }}">
-          <div class="pick-img pick-{{ s.tipo }}"><img src="{{ s.capa | relative_url }}" alt="" loading="lazy" decoding="async"></div>
-          <div class="pick-body"><b>{{ s.chamada | escape }}</b><span>ver exemplos {% include icone.html nome="seta" %}</span></div>
-        </a>
-        {%- endfor %}
-      </div>
-      {%- if es.etiquetas.size > 0 %}
-      <div class="also reveal">
-        <span>{{ es.tambem_titulo | default: 'também faço' | escape }}</span>
-        {%- for e in es.etiquetas %}<span class="chip">{{ e | escape }}</span>{% endfor %}
-      </div>
-      {%- endif %}
-    </div>
-  </section>
-
-  <nav class="jump" aria-label="trabalhos">
-    <div class="wrap jump-row">
-      {%- for s in es.secoes %}<a href="#{{ s.id }}">{{ s.chamada | escape }}</a>{% endfor %}
+  <nav class="guide" aria-label="nesta página">
+    <div class="guide-row">
+      {%- for s in est.secoes %}
+      <a href="#{{ s.id }}"><i>{{ forloop.index }}</i>{{ s.curto | default: s.chamada | escape }}</a>
+      {%- endfor %}
+      <a href="#como"><i>{{ est.secoes.size | plus: 1 }}</i>como funciona</a>
     </div>
   </nav>
 
-  <!-- ============ SEÇÕES DE TRABALHOS (mapas, pranchas, slides, galeria) ============ -->
-  {%- for s in es.secoes %}
-  <section id="{{ s.id }}" class="work work-{{ s.tipo }}{% cycle '', ' work-alt' %}">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ s.chamada | escape }}</span>
+  <div class="wrap">
+    {%- for s in est.secoes %}
+    {%- assign prox = est.secoes[forloop.index] %}
+    <section class="sec" id="{{ s.id }}">
+      <div class="sec-head">
+        <span class="step"><b>{{ forloop.index }}</b>{{ s.chamada | escape }}</span>
         <h2>{% include destaque.html texto=s.titulo %}</h2>
         <p>{{ s.texto | escape }}</p>
       </div>
-
-      {%- if s.comparacoes.size > 0 %}<div class="work-cmp">{% include comparar.html lista=s.comparacoes %}</div>{% endif %}
-      {% include projetos.html lista=s.projetos id=s.id %}
-      {%- if s.botao %}
-      {%- capture msg %}Olá, Laís! Sou estudante de arquitetura e vi seus trabalhos de {{ s.chamada }}. Quero um orçamento!{% endcapture %}
-      <div class="work-next reveal">
-        <a href="{{ wa }}&text={{ msg | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ s.botao | escape }}</a>
-        {%- unless forloop.last %}<a class="work-skip" href="#{{ es.secoes[forloop.index].id }}">próximo: {{ es.secoes[forloop.index].chamada | escape }} ↓</a>{% endunless %}
-      </div>
+      {%- if s.comparacoes.size > 0 %}{% include comparar.html lista=s.comparacoes %}<p class="sub">projetos <span>{{ s.projetos.size }}</span></p>{% endif %}
+      {%- if s.tipo == 'mapas' or s.tipo == 'pranchas' or s.tipo == 'slides' %}{% assign aj = 'inteira' %}{% else %}{% assign aj = '' %}{% endif %}
+      {% include projetos.html lista=s.projetos id=s.id ajuste=aj fiz=s.fiz softwares=s.softwares %}
+      {%- if prox %}
+      <a class="next" href="#{{ prox.id }}">próximo: <span>{{ prox.chamada | escape }}</span>{% include icone.html nome="seta" %}</a>
+      {%- else %}
+      <a class="next" href="#como">próximo: <span>como funciona</span>{% include icone.html nome="seta" %}</a>
       {%- endif %}
-    </div>
-  </section>
-  {%- endfor %}
+    </section>
+    {%- endfor %}
 
-  <!-- ============ COMO FUNCIONA ============ -->
-  <section id="como-funciona" class="how how-mini">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">{{ es.etapas_chamada | escape }}</span>
-        <h2>{% include destaque.html texto=es.etapas_titulo %}</h2>
+    <section class="sec" id="como">
+      <div class="sec-head">
+        <span class="step"><b>{{ est.secoes.size | plus: 1 }}</b>{{ est.etapas_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=est.etapas_titulo %}</h2>
       </div>
-      <div class="how-grid reveal-stagger">
-        {%- for e in es.etapas %}
-        {%- unless forloop.first %}<div class="how-arrow" aria-hidden="true">{% include icone.html nome="seta" %}</div>{% endunless %}
-        <div class="how-card">
-          <span class="how-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-          <h3>{{ e.titulo | escape }}</h3>
-          <p>{{ e.texto | escape }}</p>
-        </div>
+      <div class="steps">
+        {%- for e in est.etapas %}
+        <div class="stp"><i>0{{ forloop.index }}</i><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div>
         {%- endfor %}
       </div>
-    </div>
-  </section>
-
-{% include rodape.html mensagem=es.mensagem_whatsapp %}
+    </section>
+  </div>
+{% include rodape.html mensagem=est.mensagem_whatsapp %}

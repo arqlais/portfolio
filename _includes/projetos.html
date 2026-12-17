@@ -1,30 +1,37 @@
 {%- comment -%}
-  Cartões de projeto que deslizam pro lado: cada cartão mostra a capa (sem cortar a imagem) e abre
-  todas as imagens do projeto na janela de ampliar. Parâmetros: lista (projetos), id (prefixo único).
+  Trilho de projetos: cada cartão mostra a capa; ao tocar, abre a ficha do projeto (todas as imagens, o que eu fiz,
+  softwares e créditos). Parâmetros: lista (projetos), id (prefixo único), ajuste ("inteira" = capa sem corte),
+  fiz e softwares (padrão da seção, quando o projeto não tem os seus), papel ("arquiteto" ou "aluno").
 {%- endcomment -%}
-<div class="proj-wrap">
-  <div class="proj-row" data-trilho>
-    {%- for p in include.lista %}
-    {%- assign grupo = include.id | append: '-' | append: forloop.index %}
-    {%- assign capa = p.imagens | first %}
-    <figure class="proj-card" data-lb="{{ grupo }}"{% if p.capa %} data-src="{{ capa.imagem | relative_url }}"{% endif %} data-caption="{{ p.nome | escape }}{% if capa.legenda != '' and capa.legenda %} · {{ capa.legenda | escape }}{% endif %}">
-      <div class="proj-img"><img src="{{ p.capa | default: capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async"></div>
-      <figcaption>
-        <b>{{ p.nome | escape }}</b>
-        {%- if p.credito %}<span>{{ p.credito | escape }}</span>{% endif %}
-        {%- if p.imagens.size > 1 %}<em>{% include icone.html nome="imagem" %} ver {{ p.imagens.size }} imagens</em>{% endif %}
-      </figcaption>
-      {%- for im in p.imagens offset:1 %}
-      <span class="lb-extra" data-lb="{{ grupo }}" data-src="{{ im.imagem | relative_url }}" data-caption="{{ p.nome | escape }}{% if im.legenda != '' and im.legenda %} · {{ im.legenda | escape }}{% endif %}"></span>
+<div class="rail{% if include.ajuste == 'inteira' %} fit{% endif %}" data-trilho>
+  {%- for p in include.lista %}
+  {%- assign capa = p.imagens | first %}
+  {%- assign fiz = p.fiz | default: include.fiz %}
+  {%- assign softs = p.softwares | default: include.softwares %}
+  <figure class="card" data-projeto tabindex="0">
+    <div class="card-img">
+      <img src="{{ p.capa | default: capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async">
+      {%- if p.imagens.size > 1 %}<span class="count glass">{% include icone.html nome="fotos" %}{{ p.imagens.size }}</span>{% endif %}
+    </div>
+    <figcaption><b>{{ p.nome | escape }}</b>{% if p.arquiteto and p.arquiteto != '' %}<span>arq. {{ p.arquiteto | escape }}</span>{% elsif p.credito %}<span>{{ p.credito | escape }}</span>{% endif %}</figcaption>
+    <template>
+      <div class="pj-info" data-nome="{{ p.nome | escape }}">
+        {%- if p.credito %}<p class="pj-sub">{{ p.credito | escape }}</p>{% endif %}
+        <dl>
+          {%- if fiz %}<div><dt>o que eu fiz</dt><dd>{{ fiz | escape }}</dd></div>{% endif %}
+          {%- if softs and softs.size > 0 %}<div><dt>softwares</dt><dd class="pj-chips">{% for s in softs %}<span>{{ s | escape }}</span>{% endfor %}</dd></div>{% endif %}
+          {%- if p.arquiteto and p.arquiteto != '' %}<div><dt>projeto</dt><dd>arq. {{ p.arquiteto | escape }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      {%- for im in p.imagens %}
+      <img data-src="{{ im.imagem | relative_url }}" alt="{{ im.legenda | default: p.nome | escape }}">
       {%- endfor %}
-    </figure>
-    {%- endfor %}
-  </div>
-  {%- if include.lista.size > 1 %}
-  <div class="slides-nav">
-    <button class="slides-btn" data-trilho-ir="-1" aria-label="anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button class="slides-btn" data-trilho-ir="1" aria-label="próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
-    <span class="proj-count">{{ include.lista.size }} projetos · arraste pro lado</span>
-  </div>
-  {%- endif %}
+    </template>
+  </figure>
+  {%- endfor %}
+</div>
+<div class="rail-foot">
+  <button class="rail-btn" data-trilho-ir="-1" aria-label="anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="rail-btn" data-trilho-ir="1" aria-label="próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  <small>{{ include.lista.size }} {% if include.lista.size == 1 %}projeto · toque pra abrir{% else %}projetos · arraste e toque pra abrir{% endif %}</small>
 </div>

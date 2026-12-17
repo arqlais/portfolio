@@ -1,4 +1,15 @@
-chamada_topo: "detalhamento executivo · render com IA · modelagem"
+titulo: "do layout ao *render*"
+texto: "detalhamento executivo e renders com IA pra arquitetos. mapas, pranchas e slides pra estudantes."
+escolha: "por onde você quer começar?"
+atalhos_titulo: "o que eu *faço*"
+atalhos:
+  - {icone: "lapis", titulo: "detalhamento", texto: "marcenaria e pedras", link: "/arquitetos/#detalhamento"}
+  - {icone: "prancheta", titulo: "projeto executivo", texto: "plantas, elétrica e vistas", link: "/arquitetos/#detalhamento"}
+  - {icone: "imagem", titulo: "render com IA", texto: "do print ao foto-real", link: "/arquitetos/#ia"}
+  - {icone: "maleta", titulo: "book de vendas", texto: "empreendimentos", link: "/arquitetos/#book"}
+  - {icone: "mapa", titulo: "mapas urbanos", texto: "diagnóstico do entorno", link: "/estudantes/#mapas"}
+  - {icone: "tela", titulo: "slides e pranchas", texto: "pro TCC e banca", link: "/estudantes/#slides"}
+chamada_topo: "detalhamento · render IA · TCC"
 ano: "2026"
 foto: "/assets/img/profile.jpg"
 foto_alt: "Retrato de Laís Vieira"
@@ -51,9 +62,9 @@ portas:
     imagem: "/assets/img/ia/terra-28.webp"
     imagem_alt: "Portaria de condomínio renderizada com IA ao entardecer"
     itens:
-      - "detalhamento e projeto executivo"
-      - "render com IA e book de vendas"
-      - "modelagem 3D"
+      - "detalhamento"
+      - "executivo"
+      - "render IA"
     botao: "ver trabalhos pra arquitetos"
   - pagina: "estudantes"
     etiqueta: "estudantes de arquitetura"
@@ -62,9 +73,9 @@ portas:
     imagem: "/assets/img/estudantes/poty-fachada.webp"
     imagem_alt: "Render com IA da fachada da Arena Poty, TCC do Cláudio C."
     itens:
-      - "mapas urbanos"
-      - "pranchas e slides"
-      - "renders e diagramas"
+      - "mapas"
+      - "pranchas"
+      - "slides"
     botao: "ver trabalhos pra estudantes"
 ia_texto: "hoje todos os meus renders são feitos com IA, a partir do print do seu modelo. arraste o marcador e veja a diferença."
 ia_botao: "ver mais comparações"
@@ -78,8 +89,8 @@ recentes:
     inteira: "sim"
   - imagem: "/assets/img/ia/terra-01.webp"
     legenda: "cozinha · render com IA"
-  - imagem: "/assets/img/estudantes/aurora-perspectiva-2.webp"
-    legenda: "perspectiva · TFG"
+  - imagem: "/assets/img/detalhamento/detalh-sobrado-01.webp"
+    legenda: "planta humanizada · detalhamento"
   - imagem: "/assets/img/ia/terra-30.webp"
     legenda: "vista aérea · book de vendas"
   - imagem: "/assets/img/estudantes/canoas-04.webp"
