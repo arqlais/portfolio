@@ -20,12 +20,28 @@ permalink: /arquitetos/
         <p>{{ aq.texto | escape }}</p>
         <div class="hero-cta">
           <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{{ aq.botao | escape }} {% include icone.html nome="seta" %}</a>
-          <a href="#ia" class="btn btn-ghost">ver trabalhos</a>
+          <a href="#detalhamento" class="btn btn-ghost">ver detalhamentos</a>
         </div>
       </div>
       <div class="page-hero-media reveal">
         <img src="{{ aq.imagem | relative_url }}"{% include enquadramento.html e=aq.imagem_enquadramento %} alt="{{ aq.imagem_alt | escape }}" fetchpriority="high" decoding="async">
         <span class="media-tag">render com IA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DETALHAMENTO E EXECUTIVO ============ -->
+  <section id="detalhamento" class="work work-detalh">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{ aq.detalh_chamada | escape }}</span>
+        <h2>{% include destaque.html texto=aq.detalh_titulo %}</h2>
+        <p>{{ aq.detalh_texto | escape }}</p>
+      </div>
+      {% include projetos.html lista=aq.detalhamentos id="detalh" %}
+      <div class="work-next reveal">
+        <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ aq.detalh_botao | escape }}</a>
+        <a class="work-skip" href="#ia">próximo: render com IA ↓</a>
       </div>
     </div>
   </section>

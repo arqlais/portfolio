@@ -1,18 +1,89 @@
 chamada: para arquitetos, escritórios e construtoras
 titulo: você projeta, eu *produzo*
-texto: renders com IA, book de vendas, detalhamento e executivo. você entrega mais, sem aumentar a equipe.
+texto: detalhamento executivo, marcenaria, renders com IA e book de vendas. você entrega mais, sem aumentar a equipe.
 imagem: /assets/img/ia/terra-24.webp
 imagem_alt: Render com IA da fachada de casas em condomínio ao entardecer
 botao: pedir orçamento
 mensagem_whatsapp: Olá, Laís! Sou arquiteto(a) e quero um orçamento.
 etiquetas:
-- render com IA
-- book de vendas
-- implantação
-- planta humanizada
-- modelagem 3D
 - detalhamento
 - executivo
+- marcenaria e pedras
+- render com IA
+- book de vendas
+- planta humanizada
+- modelagem 3D
+detalh_chamada: detalhamento e projeto executivo
+detalh_titulo: do layout à *marcenaria*
+detalh_texto: plantas, elétrica, iluminação, paginação, vistas e marcenaria cotada peça por peça. toque pra ver as pranchas.
+detalh_botao: quero orçamento de detalhamento
+detalhamentos:
+- nome: Casa térrea
+  credito: executivo completo · plantas, iluminação e vistas
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-casa-01.webp
+    legenda: planta humanizada
+  - imagem: /assets/img/detalhamento/detalh-casa-02.webp
+    legenda: iluminação
+  - imagem: /assets/img/detalhamento/detalh-casa-03.webp
+    legenda: vista da cozinha
+  - imagem: /assets/img/detalhamento/detalh-casa-04.webp
+    legenda: banheiro
+  - imagem: /assets/img/detalhamento/detalh-casa-05.webp
+    legenda: suíte
+- nome: Sobrado
+  credito: marcenaria e pedras · térreo
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-sobrado-01.webp
+    legenda: planta humanizada
+  - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
+    legenda: iluminação
+  - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
+    legenda: marcenaria
+  - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
+    legenda: marcenaria
+- nome: Apartamento
+  credito: executivo · pisos, revestimentos e portas
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-executivo-01.webp
+    legenda: planta humanizada
+  - imagem: /assets/img/detalhamento/detalh-executivo-02.webp
+    legenda: paginação de pisos
+  - imagem: /assets/img/detalhamento/detalh-executivo-03.webp
+    legenda: paginação de revestimentos
+  - imagem: /assets/img/detalhamento/detalh-executivo-04.webp
+    legenda: detalhe de porta
+- nome: Suíte com closet
+  credito: marcenaria cotada
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-01.webp
+    legenda: planta de marcenaria
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
+    legenda: closet
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-03.webp
+    legenda: cabeceira e cômoda
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
+    legenda: painel ripado
+- nome: Apartamento compacto
+  credito: marcenaria e pedras
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-apto-01.webp
+    legenda: planta de marcenaria
+  - imagem: /assets/img/detalhamento/detalh-apto-02.webp
+    legenda: marcenaria
+  - imagem: /assets/img/detalhamento/detalh-apto-03.webp
+    legenda: marcenaria
+  - imagem: /assets/img/detalhamento/detalh-apto-04.webp
+    legenda: marcenaria
+- nome: Escritório comercial
+  credito: marcenaria · recepção e salas
+  imagens:
+  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
+    legenda: marcenaria
+  - imagem: /assets/img/detalhamento/detalh-comercial-02.webp
+    legenda: marcenaria
+  - imagem: /assets/img/detalhamento/detalh-comercial-03.webp
+    legenda: marcenaria
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: você manda o print, eu devolvo o render. arraste pra ver a diferença.
@@ -92,7 +163,7 @@ book_imagens:
 - imagem: /assets/img/ia/terra-11.webp
   legenda: suíte
   grupo: interiores
-book_planta: /assets/img/ia/terra-planta.webp
+book_planta: /assets/img/ia/terra-planta-h.webp
 book_planta_legenda: planta humanizada
 projetos_chamada: outros projetos
 projetos_titulo: mais projetos com *IA*
@@ -108,6 +179,23 @@ projetos:
   - imagem: /assets/img/projetos/apto-integrado-03.webp
     legenda: ''
   - imagem: /assets/img/projetos/apto-integrado-04.webp
+    legenda: ''
+- nome: Apartamento com rooftop
+  credito: sala, home office, suíte e gourmet
+  imagens:
+  - imagem: /assets/img/projetos/rooftop-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-05.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-06.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/rooftop-07.webp
     legenda: ''
 - nome: Escritório
   credito: sala de reunião e recepção
@@ -130,28 +218,6 @@ projetos:
   - imagem: /assets/img/projetos/cozinha-gourmet-03.webp
     legenda: ''
   - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
-    legenda: ''
-- nome: Apartamento de família
-  credito: sala, cozinha, suíte e varanda
-  imagens:
-  - imagem: /assets/img/projetos/apto-familia-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/apto-familia-02.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/apto-familia-03.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/apto-familia-04.webp
-    legenda: ''
-- nome: Casa
-  credito: fachada, área externa e cozinha
-  imagens:
-  - imagem: /assets/img/projetos/casa-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/casa-02.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/casa-03.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/casa-04.webp
     legenda: ''
 - nome: Lavabo e sala
   credito: apartamento

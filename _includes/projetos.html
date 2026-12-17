@@ -7,8 +7,8 @@
     {%- for p in include.lista %}
     {%- assign grupo = include.id | append: '-' | append: forloop.index %}
     {%- assign capa = p.imagens | first %}
-    <figure class="proj-card" data-lb="{{ grupo }}" data-caption="{{ p.nome | escape }}{% if capa.legenda != '' and capa.legenda %} · {{ capa.legenda | escape }}{% endif %}">
-      <div class="proj-img"><img src="{{ capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async"></div>
+    <figure class="proj-card" data-lb="{{ grupo }}"{% if p.capa %} data-src="{{ capa.imagem | relative_url }}"{% endif %} data-caption="{{ p.nome | escape }}{% if capa.legenda != '' and capa.legenda %} · {{ capa.legenda | escape }}{% endif %}">
+      <div class="proj-img"><img src="{{ p.capa | default: capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async"></div>
       <figcaption>
         <b>{{ p.nome | escape }}</b>
         {%- if p.credito %}<span>{{ p.credito | escape }}</span>{% endif %}
