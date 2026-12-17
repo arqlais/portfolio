@@ -289,4 +289,58 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('mousemove', (e) => { if (arrastando) setPos(e.clientX); });
     window.addEventListener('mouseup', () => { arrastando = false; });
   });
+
+  /* ---------- Comparação em tela cheia, com zoom ---------- */
+  const lupa = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  $$('[data-cmp]').forEach((cmp) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cmp-open'; b.setAttribute('aria-label', 'abrir maior'); b.innerHTML = lupa;
+    ['touchstart', 'mousedown'].forEach((ev) => b.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
+    b.addEventListener('click', (e) => { e.stopPropagation(); abrirCmp(cmp); });
+    cmp.appendChild(b);
+  });
+  function abrirCmp(cmp) {
+    const ia = cmp.querySelector('.base img'), pr = cmp.querySelector('.over img');
+    const cap = cmp.parentElement.querySelector('.cmp-cap');
+    const box = document.createElement('div');
+    box.className = 'cmpx';
+    box.innerHTML = `<button type="button" class="cmpx-x" aria-label="fechar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="cmpx-stage"><div class="cmpx-wrap"><span class="wm-box"><img class="cmpx-ia" src="${ia.currentSrc || ia.src}" alt=""><i class="wm">lais3d.com.br · @lais_3d</i></span><div class="cmpx-over"><img src="${pr.currentSrc || pr.src}" alt=""></div><div class="cmpx-handle"></div><span class="lbl lb-base">IA</span><span class="lbl lb-over">PRINT</span></div></div>
+      <div class="cmpx-foot"><p class="cmpx-cap">${cap ? cap.innerHTML : ''}</p><div class="cmpx-modo" role="group"><button type="button" data-m="cmp" class="on">comparar</button><button type="button" data-m="zoom">zoom</button></div></div>`;
+    document.body.appendChild(box);
+    document.documentElement.classList.add('cmpx-aberto');
+    const stage = box.querySelector('.cmpx-stage'), wrap = box.querySelector('.cmpx-wrap'), over = box.querySelector('.cmpx-over'), handle = box.querySelector('.cmpx-handle');
+    let modo = 'cmp', s = 1, tx = 0, ty = 0;
+    const aplicar = () => { wrap.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; };
+    const limitar = () => { const w = wrap.offsetWidth, h = wrap.offsetHeight; const mx = (w * s - w) / 2, my = (h * s - h) / 2; tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+    const setPos = (x) => { const r = wrap.getBoundingClientRect(); const pct = Math.max(1, Math.min(99, ((x - r.left) / r.width) * 100)); over.style.clipPath = `inset(0 ${100 - pct}% 0 0)`; handle.style.left = pct + '%'; };
+    const setModo = (m) => { modo = m; box.classList.toggle('is-zoom', m === 'zoom'); box.querySelectorAll('.cmpx-modo button').forEach((x) => x.classList.toggle('on', x.dataset.m === m)); if (m === 'zoom') { s = 2.2; } else { s = 1; tx = ty = 0; } limitar(); aplicar(); };
+    box.querySelectorAll('.cmpx-modo button').forEach((x) => x.addEventListener('click', () => setModo(x.dataset.m)));
+    /* um dedo: no comparar arrasta a linha; no zoom move a imagem. dois dedos: aproxima/afasta */
+    let p0 = null, d0 = 0, s0 = 1, t0 = 0;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) { d0 = dist(e.touches); s0 = s; if (modo !== 'zoom') { modo = 'zoom'; box.classList.add('is-zoom'); box.querySelectorAll('.cmpx-modo button').forEach((x) => x.classList.toggle('on', x.dataset.m === 'zoom')); } }
+      else { const t = e.touches[0]; p0 = { x: t.clientX, y: t.clientY, tx, ty }; if (modo === 'cmp') setPos(t.clientX);
+        const agora = Date.now(); if (agora - t0 < 300) { setModo(modo === 'zoom' ? 'cmp' : 'zoom'); } t0 = agora; }
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (e.touches.length === 2 && d0) { s = Math.max(1, Math.min(4, s0 * dist(e.touches) / d0)); limitar(); aplicar(); return; }
+      const t = e.touches[0]; if (!p0) return;
+      if (modo === 'cmp') setPos(t.clientX); else { tx = p0.tx + t.clientX - p0.x; ty = p0.ty + t.clientY - p0.y; limitar(); aplicar(); }
+    }, { passive: false });
+    stage.addEventListener('touchend', (e) => { if (e.touches.length < 2) d0 = 0; if (!e.touches.length) { p0 = null; if (modo === 'zoom' && s <= 1.02) setModo('cmp'); } });
+    let arr = false;
+    stage.addEventListener('mousedown', (e) => { arr = true; p0 = { x: e.clientX, y: e.clientY, tx, ty }; if (modo === 'cmp') setPos(e.clientX); e.preventDefault(); });
+    const mm = (e) => { if (!arr) return; if (modo === 'cmp') setPos(e.clientX); else { tx = p0.tx + e.clientX - p0.x; ty = p0.ty + e.clientY - p0.y; limitar(); aplicar(); } };
+    const mu = () => { arr = false; };
+    window.addEventListener('mousemove', mm); window.addEventListener('mouseup', mu);
+    stage.addEventListener('wheel', (e) => { e.preventDefault(); s = Math.max(1, Math.min(4, s * (e.deltaY < 0 ? 1.12 : 0.89))); if (s > 1 && modo !== 'zoom') { modo = 'zoom'; box.classList.add('is-zoom'); box.querySelectorAll('.cmpx-modo button').forEach((x) => x.classList.toggle('on', x.dataset.m === 'zoom')); } if (s === 1) setModo('cmp'); limitar(); aplicar(); }, { passive: false });
+    const fechar = () => { box.remove(); document.documentElement.classList.remove('cmpx-aberto'); window.removeEventListener('mousemove', mm); window.removeEventListener('mouseup', mu); document.removeEventListener('keydown', tecla); };
+    const tecla = (e) => { if (e.key === 'Escape') fechar(); };
+    document.addEventListener('keydown', tecla);
+    box.querySelector('.cmpx-x').addEventListener('click', fechar);
+    box.addEventListener('click', (e) => { if (e.target === box) fechar(); });
+  }
 });
