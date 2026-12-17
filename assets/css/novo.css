@@ -677,3 +677,29 @@ body.pg-sai main{transition:opacity .2s,transform .2s;opacity:0;transform:transl
 .top-cta svg{width:17px;height:17px}
 .tabbar a.wa::after{top:8px;right:8px;width:6px;height:6px}
 .foot-social svg{width:16px;height:16px}
+
+.intro .hi{font-weight:400;letter-spacing:.26em}
+/* mapas redondos todos do mesmo tamanho */
+.round .card{flex:0 0 150px;width:150px;max-width:none}
+.round .card-img{width:150px;height:150px}
+/* legendas em itálico (The Seasons) */
+.row-t small,.card figcaption span,.cmp-credit,.sec-head p{font-family:"The Seasons",serif;font-style:italic;font-weight:400;letter-spacing:.1px}
+.row-t small{font-size:15px;line-height:1.25}
+.card figcaption span{font-size:14px}
+.sec-head p{font-size:16px;line-height:1.4}
+.cmp-credit{font-size:14px}
+/* legendas em itálico mas em Poppins (a The Seasons fica difícil de ler em frases) */
+.row-t small,.card figcaption span,.cmp-credit,.sec-head p{font-family:"Poppins",sans-serif;font-style:italic;font-weight:300}
+.row-t small{font-size:12.5px;line-height:1.35}
+.card figcaption span,.cmp-credit{font-size:12px}
+.sec-head p{font-size:13.5px;line-height:1.5}
+
+/* chamada final enxuta e proporcional */
+.cta{padding:26px 22px 22px;border-radius:28px}
+.cta em{font-size:18px}
+.cta h2{font-size:20px;margin:2px 0 6px}
+.cta p{font-size:13px;line-height:1.5;margin-bottom:16px;color:rgba(255,255,255,.7)}
+.cta .pill-big{height:46px;font-size:14px;max-width:260px}
+.cta-mail{display:inline-block;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:760px){.cta h2{font-size:28px}.cta em{font-size:22px}}
+.foot-card{background:none;padding:14px 0 6px}.foot-social a{background:var(--white)}
