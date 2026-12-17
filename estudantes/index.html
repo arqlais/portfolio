@@ -6,7 +6,7 @@ permalink: /estudantes/
 {%- assign est = site.data.estudantes -%}
 {%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
 {%- capture wa_msg -%}{{ wa }}&text={{ est.mensagem_whatsapp | url_encode | replace: '+', '%20' }}{%- endcapture -%}
-{% include topo.html pagina="estudantes" titulo="Laís Vieira — mapas, pranchas, slides e renders para TCC" descricao=est.texto %}
+{% include topo.html pagina="estudantes" titulo="Mapas urbanos, pranchas, slides e renders para TCC de arquitetura | Laís Vieira" descricao="Ajuda para o TCC/TFG de arquitetura e urbanismo: mapas de diagnóstico (uso do solo, gabarito, estudo solar), diagramação de pranchas e slides, diagramas, modelagem 3D e renders para a banca." %}
 
 <main>
   <div class="wrap">
