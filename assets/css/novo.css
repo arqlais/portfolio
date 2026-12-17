@@ -822,3 +822,9 @@ main,.top,.faixa{max-width:100vw}
 #detalhamento .card-img{aspect-ratio:4/3;height:auto;background:#fff}
 #detalhamento .card-img img{width:100%;height:100%;object-fit:contain;padding:0}
 #detalhamento .card figcaption span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* todos os cartões do mesmo tamanho: nada de encolher ao tocar ou arrastar */
+.card,.card:active,.card:hover{transform:none!important}
+.rail:not(.round):not(.wide) .card{flex:0 0 72%;max-width:320px}
+.rail:not(.round) .card-img{height:auto}
+.rail:not(.round):not(.wide) .card-img{aspect-ratio:4/3}
+@media (min-width:760px){.rail:not(.round):not(.wide) .card{flex:0 0 calc((100% - 30px)/4);max-width:none}}
