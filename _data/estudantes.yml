@@ -44,6 +44,21 @@ secoes:
   botao: quero mapas pro meu TCC
   projetos:
   - nome: Canoas
+    credito: topografia
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-07-c.webp
+      legenda: topografia
+  - nome: Sapopemba
+    credito: hipsometria
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-6-c.webp
+      legenda: hipsometria
+  - nome: Santana de Parnaíba
+    credito: cheios e vazios
+    imagens:
+    - imagem: /assets/img/estudantes/santana-04-c.webp
+      legenda: cheios e vazios
+  - nome: Canoas
     credito: uso do solo
     imagens:
     - imagem: /assets/img/estudantes/canoas-04-c.webp
@@ -118,21 +133,6 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/aurora-4-c.webp
       legenda: áreas verdes
-  - nome: Canoas
-    credito: topografia
-    imagens:
-    - imagem: /assets/img/estudantes/canoas-07-c.webp
-      legenda: topografia
-  - nome: Sapopemba
-    credito: hipsometria
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-6-c.webp
-      legenda: hipsometria
-  - nome: Santana de Parnaíba
-    credito: cheios e vazios
-    imagens:
-    - imagem: /assets/img/estudantes/santana-04-c.webp
-      legenda: cheios e vazios
   fiz: 'mapas urbanos: base, leitura e pós-produção'
   softwares:
   - QGIS
@@ -148,8 +148,8 @@ secoes:
   capa: /assets/img/estudantes/aurora-prancha-1.webp
   botao: quero minhas pranchas assim
   projetos:
-  - nome: TFG Aurora
-    credito: 3 pranchas A1
+  - nome: Casa de transição materna
+    credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/aurora-prancha-1.webp
       legenda: diagnóstico
@@ -157,25 +157,25 @@ secoes:
       legenda: estudos de caso
     - imagem: /assets/img/estudantes/aurora-prancha-3.webp
       legenda: projeto
-  - nome: Casa Woodora
-    credito: estrutura em madeira · 2 pranchas
+  - nome: Casa em madeira
+    credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/prancha-woodora-1.webp
       legenda: arquitetura e detalhes
     - imagem: /assets/img/estudantes/prancha-woodora-2.webp
       legenda: estrutura e elevações
   - nome: Pavilhão em bambu
-    credito: estrutura e corte detalhado
+    credito: Laís V. · autoral
     imagens:
     - imagem: /assets/img/estudantes/prancha-pavilhao.webp
       legenda: estrutura e corte detalhado
   - nome: Fundação Casa
-    credito: prancha 90×120 · Fabrine C.
+    credito: Fabrine C.
     imagens:
     - imagem: /assets/img/estudantes/prancha-fundacao.webp
       legenda: prancha final
   - nome: Habitação multifamiliar
-    credito: diagramação · Maria J.
+    credito: Maria J.
     imagens:
     - imagem: /assets/img/estudantes/prancha-habitacao-completa.webp
       legenda: prancha completa
@@ -183,7 +183,7 @@ secoes:
     softwares:
     - SketchUp
   - nome: Mirante e nascente
-    credito: concurso · Fabrício C.
+    credito: Fabrício C.
     imagens:
     - imagem: /assets/img/projetos/mirante-01.webp
       legenda: implantação
@@ -221,8 +221,6 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/diag-evolucao.webp
       legenda: ideia inicial do partido
-    - imagem: /assets/img/estudantes/diag-evolucao-prancha.webp
-      legenda: evolução da forma na prancha
   - nome: diagrama estrutural
     credito: como o prédio se monta
     imagens:
@@ -238,16 +236,6 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/diag-numeros.webp
       legenda: o projeto em números
-  - nome: partido
-    credito: os conceitos em ícones
-    imagens:
-    - imagem: /assets/img/estudantes/diag-partido.webp
-      legenda: partido
-  - nome: paleta de materiais
-    credito: do ripado ao jardim
-    imagens:
-    - imagem: /assets/img/estudantes/diag-materiais.webp
-      legenda: paleta de materiais
 - id: slides
   tipo: slides
   chamada: slides de apresentação

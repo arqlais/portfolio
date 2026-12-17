@@ -15,110 +15,185 @@ etiquetas:
 - modelagem 3D
 detalh_chamada: detalhamento e projeto executivo
 detalh_titulo: executivo e *detalhamento*
-detalh_texto: plantas, elétrica, iluminação, paginação, vistas e marcenaria cotada peça por peça. toque pra ver as pranchas.
+detalh_texto: separado por especialidade. toque num tema pra ver as pranchas.
 detalh_botao: quero orçamento de detalhamento
 detalhamentos:
-- nome: Casa térrea
-  credito: executivo completo · plantas, iluminação e vistas
+- nome: marcenaria
+  credito: móveis cotados peça por peça · 18 pranchas
+  capa: /assets/img/nichos/marc-da.webp
   imagens:
-  - imagem: /assets/img/detalhamento/detalh-casa-01.webp
-    legenda: planta humanizada
-  - imagem: /assets/img/detalhamento/detalh-casa-02.webp
-    legenda: iluminação
-  - imagem: /assets/img/detalhamento/detalh-casa-03.webp
-    legenda: vista da cozinha
-  - imagem: /assets/img/detalhamento/detalh-casa-04.webp
-    legenda: banheiro
-  - imagem: /assets/img/detalhamento/detalh-casa-05.webp
-    legenda: suíte
-  arquiteto: Letícia G.
-  fiz: 'projeto executivo completo: plantas, elétrica, iluminação e vistas'
+  - imagem: /assets/img/nichos/marc-da.webp
+    legenda: 'arq. Mariani C.'
+  - imagem: /assets/img/nichos/marc-godoy.webp
+    legenda: 'arq. Ana Flavia R.'
+  - imagem: /assets/img/nichos/marc-eds.webp
+    legenda: 'arq. Lettycia C.'
+  - imagem: /assets/img/nichos/marc-mtg.webp
+    legenda: 'arq. Anna M.'
+  - imagem: /assets/img/nichos/marc-gm.webp
+    legenda: 'arq. Stephany A.'
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
+    legenda: 'arq. Mariani C.'
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-03.webp
+    legenda: 'arq. Mariani C.'
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
+    legenda: 'arq. Mariani C.'
+  - imagem: /assets/img/detalhamento/detalh-sobrado-01.webp
+    legenda: 'arq. Anaor G.'
+  - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
+    legenda: 'arq. Anaor G.'
+  - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
+    legenda: 'arq. Anaor G.'
+  - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
+    legenda: 'arq. Anaor G.'
+  - imagem: /assets/img/detalhamento/detalh-apto-02.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/detalhamento/detalh-apto-03.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/detalhamento/detalh-apto-04.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
+    legenda: 'arq. Iasmim R.'
+  - imagem: /assets/img/detalhamento/detalh-comercial-02.webp
+    legenda: 'arq. Iasmim R.'
+  - imagem: /assets/img/detalhamento/detalh-comercial-03.webp
+    legenda: 'arq. Iasmim R.'
+  fiz: 'detalhamento de marcenaria: vistas, cortes, isométricas e cotas de cada peça'
+  softwares:
+  - SketchUp
+  - LayOut
+- nome: marmoraria
+  credito: bancadas, cubas e pedras · 6 pranchas
+  capa: /assets/img/nichos/marm-rd.webp
+  imagens:
+  - imagem: /assets/img/nichos/marm-rd.webp
+    legenda: ''
+  - imagem: /assets/img/nichos/marm-mtg.webp
+    legenda: 'arq. Anna M.'
+  - imagem: /assets/img/nichos/marm-wm.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/nichos/marm-da.webp
+    legenda: 'arq. Mariani C.'
+  - imagem: /assets/img/nichos/marm-godoy.webp
+    legenda: 'arq. Ana Flavia R.'
+  - imagem: /assets/img/nichos/marm-gm.webp
+    legenda: 'arq. Stephany A.'
+  fiz: 'detalhamento de pedras: bancadas, recortes, frontões e acabamentos'
+  softwares:
+  - SketchUp
+  - LayOut
+  - Vectorworks
+- nome: elétrica
+  credito: pontos, tomadas e circuitos · 4 pranchas
+  capa: /assets/img/nichos/elet-victor.webp
+  imagens:
+  - imagem: /assets/img/nichos/elet-victor.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/elet-steph.webp
+    legenda: 'arq. Stephany A.'
+  - imagem: /assets/img/nichos/elet-rr.webp
+    legenda: ''
+  - imagem: /assets/img/nichos/elet-ls.webp
+    legenda: 'arq. Daniele R.'
+  fiz: 'planta de pontos elétricos com legenda e alturas'
   softwares:
   - Vectorworks
-  capa: /assets/img/detalhamento/detalh-casa-01-capa.webp
-- nome: Sobrado
-  credito: marcenaria e pedras · térreo
+  - AutoCAD
+  - LayOut
+- nome: hidráulica
+  credito: pontos de água e esgoto · 4 pranchas
+  capa: /assets/img/nichos/hidr-victor.webp
   imagens:
-  - imagem: /assets/img/detalhamento/detalh-sobrado-01.webp
-    legenda: planta humanizada
-  - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
-    legenda: iluminação
-  - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
-    legenda: marcenaria
-  - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
-    legenda: marcenaria
-  arquiteto: Anaor G.
-  fiz: detalhamento de marcenaria e pedras do térreo
+  - imagem: /assets/img/nichos/hidr-victor.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/hidr-steph.webp
+    legenda: 'arq. Stephany A.'
+  - imagem: /assets/img/nichos/hidr-rr.webp
+    legenda: ''
+  - imagem: /assets/img/nichos/hidr-mtg.webp
+    legenda: 'arq. Anna M.'
+  fiz: 'planta de pontos hidráulicos e esgoto com alturas'
+  softwares:
+  - Vectorworks
+  - AutoCAD
+  - LayOut
+- nome: iluminação e forro
+  credito: luminárias, circuitos e rebaixos · 8 pranchas
+  capa: /assets/img/nichos/ilum-wm.webp
+  imagens:
+  - imagem: /assets/img/nichos/ilum-wm.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/nichos/ilum-victor.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/ilum-ls.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/nichos/ilum-rr.webp
+    legenda: ''
+  - imagem: /assets/img/nichos/ilum-mtg.webp
+    legenda: 'arq. Anna M.'
+  - imagem: /assets/img/nichos/forro-eds.webp
+    legenda: 'arq. Lettycia C.'
+  - imagem: /assets/img/nichos/forro-ls.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/nichos/forro-wm.webp
+    legenda: 'arq. Letícia G.'
+  fiz: 'planta de iluminação, circuitos e forro compatibilizados'
+  softwares:
+  - Vectorworks
+  - SketchUp
+  - LayOut
+- nome: executivo
+  credito: plantas, cortes e elevações · 10 pranchas
+  capa: /assets/img/nichos/exec-victor-corte.webp
+  imagens:
+  - imagem: /assets/img/nichos/exec-victor-corte.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/exec-victor-elev.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/exec-victor-layout.webp
+    legenda: 'arq. Victor A.'
+  - imagem: /assets/img/nichos/exec-wm-layout.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/nichos/exec-ls-layout.webp
+    legenda: 'arq. Daniele R.'
+  - imagem: /assets/img/detalhamento/detalh-casa-01.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/detalhamento/detalh-casa-02.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/detalhamento/detalh-casa-03.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/detalhamento/detalh-casa-04.webp
+    legenda: 'arq. Letícia G.'
+  - imagem: /assets/img/detalhamento/detalh-casa-05.webp
+    legenda: 'arq. Letícia G.'
+  fiz: 'projeto executivo: layout, plantas cotadas, cortes e elevações (também entregue em DWG)'
+  softwares:
+  - Vectorworks
+  - AutoCAD
+  - SketchUp
+  - LayOut
+- nome: paginação
+  credito: pisos e revestimentos · 2 pranchas
+  capa: /assets/img/nichos/pag-eds.webp
+  imagens:
+  - imagem: /assets/img/nichos/pag-eds.webp
+    legenda: 'arq. Lettycia C.'
+  - imagem: /assets/img/nichos/pag-wm.webp
+    legenda: 'arq. Letícia G.'
+  fiz: 'paginação de pisos e revestimentos'
+  softwares:
+  - Vectorworks
+  - LayOut
+- nome: serralheria
+  credito: estruturas e esquadrias metálicas · 1 pranchas
+  capa: /assets/img/nichos/serr-fl.webp
+  imagens:
+  - imagem: /assets/img/nichos/serr-fl.webp
+    legenda: ''
+  fiz: 'detalhamento de serralheria com medidas e vistas'
   softwares:
   - SketchUp
   - LayOut
-  capa: /assets/img/detalhamento/detalh-sobrado-01-capa.webp
-- nome: Apartamento
-  credito: executivo · pisos, revestimentos e portas
-  imagens:
-  - imagem: /assets/img/detalhamento/detalh-executivo-01.webp
-    legenda: planta humanizada
-  - imagem: /assets/img/detalhamento/detalh-executivo-02.webp
-    legenda: paginação de pisos
-  - imagem: /assets/img/detalhamento/detalh-executivo-03.webp
-    legenda: paginação de revestimentos
-  - imagem: /assets/img/detalhamento/detalh-executivo-04.webp
-    legenda: detalhe de porta
-  arquiteto: Stephany A.
-  fiz: 'executivo: paginação de pisos e revestimentos, portas'
-  softwares:
-  - SketchUp
-  - LayOut
-  capa: /assets/img/detalhamento/detalh-executivo-01-capa.webp
-- nome: Suíte com closet
-  credito: marcenaria cotada
-  imagens:
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-01.webp
-    legenda: planta de marcenaria
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
-    legenda: closet
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-03.webp
-    legenda: cabeceira e cômoda
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
-    legenda: painel ripado
-  arquiteto: Mariani C.
-  fiz: detalhamento de marcenaria com cotas e isométricas
-  softwares:
-  - SketchUp
-  - LayOut
-  capa: /assets/img/detalhamento/detalh-marcenaria-01-capa.webp
-- nome: Apartamento compacto
-  credito: marcenaria e pedras
-  imagens:
-  - imagem: /assets/img/detalhamento/detalh-apto-01.webp
-    legenda: planta de marcenaria
-  - imagem: /assets/img/detalhamento/detalh-apto-02.webp
-    legenda: marcenaria
-  - imagem: /assets/img/detalhamento/detalh-apto-03.webp
-    legenda: marcenaria
-  - imagem: /assets/img/detalhamento/detalh-apto-04.webp
-    legenda: marcenaria
-  arquiteto: Daniele R.
-  fiz: detalhamento de marcenaria e pedras
-  softwares:
-  - SketchUp
-  - LayOut
-  capa: /assets/img/detalhamento/detalh-apto-01-capa.webp
-- nome: Escritório comercial
-  credito: marcenaria · recepção e salas
-  imagens:
-  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
-    legenda: marcenaria
-  - imagem: /assets/img/detalhamento/detalh-comercial-02.webp
-    legenda: marcenaria
-  - imagem: /assets/img/detalhamento/detalh-comercial-03.webp
-    legenda: marcenaria
-  arquiteto: Iasmim R.
-  fiz: detalhamento de marcenaria das salas
-  softwares:
-  - SketchUp
-  - LayOut
-  capa: /assets/img/detalhamento/detalh-comercial-01-capa.webp
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: a modelagem e a composição são minhas; a IA entra só no acabamento da imagem. arraste pra ver a diferença.
@@ -133,6 +208,18 @@ ia_vantagens:
   titulo: qualidade de book
   texto: pronta pra vender
 comparacoes:
+- ambiente: sala
+  credito: Carol F.
+  imagem_print: /assets/img/compare/carol-01-print.webp
+  imagem_ia: /assets/img/compare/carol-01-ia.webp
+- ambiente: cozinha
+  credito: Carol F.
+  imagem_print: /assets/img/compare/carol-04-print.webp
+  imagem_ia: /assets/img/compare/carol-04-ia.webp
+- ambiente: gourmet
+  credito: Carol F.
+  imagem_print: /assets/img/compare/carol-09-print.webp
+  imagem_ia: /assets/img/compare/carol-09-ia.webp
 - ambiente: fachada
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-fachada-print.webp
@@ -146,10 +233,6 @@ comparacoes:
   imagem_print: /assets/img/compare/tv-estar-print.webp
   imagem_ia: /assets/img/compare/tv-estar-ia.webp
 book_comparacoes:
-- ambiente: planta humanizada
-  credito: Residencial Terra Vitta
-  imagem_print: /assets/img/compare/tv-planta-print.webp
-  imagem_ia: /assets/img/compare/tv-planta-ia.webp
 - ambiente: portaria
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-portaria-print.webp
@@ -248,6 +331,78 @@ projetos_chamada: outros projetos
 projetos_titulo: mais projetos com *IA*
 projetos_texto: um projeto por cartão. toque pra ver as imagens.
 projetos:
+- nome: Apartamento de família
+  credito: sala, cozinha, gourmet e suítes
+  imagens:
+  - imagem: /assets/img/projetos/natasha-vi-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-05.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-06.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-07.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-08.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-09.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-10.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-11.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-12.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-13.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-14.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-15.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-16.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-17.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/natasha-vi-18.webp
+    legenda: ''
+  arquiteto: Natasha V.
+  fiz: modelagem 3D completa e render com IA
+  softwares:
+  - SketchUp
+  - Magnific (IA)
+- nome: Casa com pé-direito duplo
+  credito: sala, cozinha e gourmet
+  imagens:
+  - imagem: /assets/img/projetos/carol-ia-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-04.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-05.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-06.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-07.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-08.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-09.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/carol-ia-10.webp
+    legenda: ''
+  arquiteto: Carol F.
+  fiz: modelagem 3D completa e render com IA
+  softwares:
+  - SketchUp
+  - Magnific (IA)
 - nome: Apartamento integrado
   credito: sala, cozinha, gourmet e suíte
   imagens:
@@ -260,7 +415,7 @@ projetos:
   - imagem: /assets/img/projetos/apto-integrado-04.webp
     legenda: ''
   arquiteto: Natasha V.
-  fiz: render com IA a partir do modelo 3D
+  fiz: modelagem 3D completa e render com IA
   softwares:
   - SketchUp
   - Magnific (IA)
@@ -282,7 +437,7 @@ projetos:
   - imagem: /assets/img/projetos/rooftop-07.webp
     legenda: ''
   arquiteto: Natasha V.
-  fiz: render com IA a partir do modelo 3D
+  fiz: modelagem 3D completa e render com IA
   softwares:
   - SketchUp
   - Magnific (IA)
@@ -444,25 +599,21 @@ modelagem_chamada: modelagem 3D
 modelagem_titulo: o projeto em *3D*
 modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, pronto pra virar imagem.
 modelagem_projetos:
-- nome: Casa com pé-direito duplo
-  credito: living, cozinha e gourmet
-  arquiteto: Carol F.
+- nome: Apartamento de família
+  credito: sala, gourmet e suítes
+  arquiteto: Natasha V.
   imagens:
-  - imagem: /assets/img/projetos/modelagem-carol-01.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-01.webp
     legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-02.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-02.webp
     legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-03.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-03.webp
     legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-04.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-04.webp
     legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-05.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-05.webp
     legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-06.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-07.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/modelagem-carol-08.webp
+  - imagem: /assets/img/projetos/modelagem-natasha-06.webp
     legenda: ''
   fiz: modelagem 3D completa no SketchUp (mobiliário, materiais e iluminação)
   softwares:
