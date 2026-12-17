@@ -146,6 +146,10 @@ comparacoes:
   imagem_print: /assets/img/compare/tv-estar-print.webp
   imagem_ia: /assets/img/compare/tv-estar-ia.webp
 book_comparacoes:
+- ambiente: planta humanizada
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-planta-print.webp
+  imagem_ia: /assets/img/compare/tv-planta-ia.webp
 - ambiente: portaria
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-portaria-print.webp
@@ -169,7 +173,7 @@ book_ficha:
   valor: modelagem, mobiliário, imagens e book
   icone: lapis
 - rotulo: imagens
-  valor: 36, aqui uma amostra
+  valor: 36, aqui 21 delas
   icone: fotos
 - rotulo: conteúdo
   valor: implantação, áreas comuns, fachadas, interiores e planta
@@ -184,23 +188,59 @@ book_imagens:
 - imagem: /assets/img/ia/terra-28.webp
   legenda: portaria
   grupo: condominio
+- imagem: /assets/img/ia/terra-26.webp
+  legenda: rua interna
+  grupo: condominio
 - imagem: /assets/img/ia/terra-29.webp
   legenda: área de lazer
+  grupo: condominio
+- imagem: /assets/img/ia/terra-27.webp
+  legenda: fachada da portaria
   grupo: condominio
 - imagem: /assets/img/ia/terra-24.webp
   legenda: fachada
   grupo: casa
+- imagem: /assets/img/ia/terra-25.webp
+  legenda: garagem
+  grupo: casa
 - imagem: /assets/img/ia/terra-08.webp
   legenda: piscina
+  grupo: casa
+- imagem: /assets/img/ia/terra-07.webp
+  legenda: área gourmet
   grupo: casa
 - imagem: /assets/img/ia/terra-01.webp
   legenda: cozinha
   grupo: interiores
-- imagem: /assets/img/ia/terra-03.webp
+- imagem: /assets/img/ia/terra-02.webp
+  legenda: jantar
+  grupo: interiores
+- imagem: /assets/img/ia/terra-04.webp
   legenda: sala de estar
   grupo: interiores
+- imagem: /assets/img/ia/terra-10.webp
+  legenda: lavabo
+  grupo: interiores
 - imagem: /assets/img/ia/terra-11.webp
-  legenda: suíte
+  legenda: suíte do casal
+  grupo: interiores
+- imagem: /assets/img/ia/terra-14.webp
+  legenda: quarto 2
+  grupo: interiores
+- imagem: /assets/img/ia/terra-16.webp
+  legenda: quarto 3
+  grupo: interiores
+- imagem: /assets/img/ia/terra-17.webp
+  legenda: quarto 4
+  grupo: interiores
+- imagem: /assets/img/ia/terra-22.webp
+  legenda: closet
+  grupo: interiores
+- imagem: /assets/img/ia/terra-19.webp
+  legenda: banheiro da suíte
+  grupo: interiores
+- imagem: /assets/img/ia/terra-23.webp
+  legenda: lavanderia
   grupo: interiores
 book_planta: /assets/img/ia/terra-planta-h.webp
 book_planta_legenda: planta humanizada
