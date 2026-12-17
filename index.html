@@ -11,35 +11,29 @@
 <main>
   <div class="wrap">
 
-    <!-- ============ TOPO: apresentação + os dois caminhos ============ -->
-    <section class="hero">
-      <span class="eyebrow">{{ inicio.chamada_topo | escape }}</span>
-      <h1>{% include destaque.html texto=inicio.titulo %}</h1>
-      <p class="lead">{{ inicio.texto | escape }}</p>
-      <p class="sub">{{ inicio.escolha | escape }}</p>
+    <!-- ============ APRESENTAÇÃO ============ -->
+    <section class="intro">
+      <div class="intro-photo"><img src="{{ inicio.foto | relative_url }}"{% include enquadramento.html e=inicio.foto_enquadramento %} alt="{{ inicio.foto_alt | escape }}" fetchpriority="high" decoding="async"></div>
+      <div>
+        <p class="hi">{{ inicio.saudacao | escape }}</p>
+        <h1>{% include destaque.html texto=inicio.titulo %}</h1>
+        <p class="lead">{{ inicio.texto | escape }}</p>
+        <div class="tags">{% for item in inicio.faixa_rolante limit:4 %}<span>{{ item | escape }}</span>{% endfor %}</div>
+      </div>
+    </section>
+
+    <!-- ============ OS DOIS CAMINHOS ============ -->
+    <section>
+      <p class="doors-t">{{ inicio.escolha | escape }}</p>
       <div class="doors">
         {%- for porta in inicio.portas %}
         {%- if porta.pagina == 'arquitetos' %}{% assign rotulo = inicio.botao_arquitetos %}{% else %}{% assign rotulo = inicio.botao_estudantes %}{% endif %}
         <a href="{{ '/' | append: porta.pagina | append: '/' | relative_url }}" class="door">
-          <div class="door-img"><img src="{{ porta.imagem | relative_url }}"{% include enquadramento.html e=porta.imagem_enquadramento %} alt="{{ porta.imagem_alt | escape }}" fetchpriority="high" decoding="async"></div>
+          <div class="door-img"><img src="{{ porta.imagem | relative_url }}"{% include enquadramento.html e=porta.imagem_enquadramento %} alt="{{ porta.imagem_alt | escape }}" loading="lazy" decoding="async"></div>
           <div class="door-txt">
             <b>{{ rotulo | escape }} {% include icone.html nome="seta" %}</b>
             <span>{{ porta.itens | join: ' · ' | escape }}</span>
           </div>
-        </a>
-        {%- endfor %}
-      </div>
-    </section>
-
-    <!-- ============ O QUE EU FAÇO (atalhos) ============ -->
-    <section class="sec reveal">
-      <div class="sec-head"><h2>{% include destaque.html texto=inicio.atalhos_titulo %}</h2></div>
-      <div class="tiles">
-        {%- for a in inicio.atalhos %}
-        <a href="{{ a.link | relative_url }}" class="tile">
-          <span class="ic">{% include icone.html nome=a.icone %}</span>
-          <b>{{ a.titulo | escape }}</b>
-          <span>{{ a.texto | escape }}</span>
         </a>
         {%- endfor %}
       </div>
@@ -50,31 +44,12 @@
       <div class="sec-head"><h2>{% include destaque.html texto=inicio.recentes_titulo %}</h2><p>toque pra ampliar.</p></div>
       <div class="rail">
         {%- for r in inicio.recentes %}
-        <figure class="card{% if r.inteira %} fit{% endif %}" data-lb="recentes" data-caption="{{ r.legenda | escape }}">
+        <figure class="card{% if r.redondo %} round-one{% endif %}" data-lb="recentes" data-caption="{{ r.legenda | escape }}">
           <div class="card-img"><img src="{{ r.imagem | relative_url }}" alt="{{ r.legenda | escape }}" loading="lazy" decoding="async"></div>
           <figcaption><b>{{ r.legenda | split: ' · ' | first | escape }}</b><span>{{ r.legenda | split: ' · ' | last | escape }}</span></figcaption>
         </figure>
         {%- endfor %}
       </div>
-    </section>
-
-    <!-- ============ SOBRE MIM ============ -->
-    <section class="sec reveal" id="sobre">
-      <div class="sec-head"><span class="step">{{ sm.chamada | escape }}</span></div>
-      <div class="about">
-        <img src="{{ inicio.foto | relative_url }}"{% include enquadramento.html e=inicio.foto_enquadramento %} alt="{{ inicio.foto_alt | escape }}" loading="lazy">
-        <div>
-          <b>{{ inicio.saudacao | escape }}</b>
-          <p>{{ sm.texto | escape }}</p>
-        </div>
-      </div>
-      <div class="badges">
-        {%- for selo in inicio.selos %}
-        <div class="badge"><span class="ic">{% include icone.html nome=selo.icone %}</span><span><b>{{ selo.titulo | escape }}</b> · {{ selo.texto | escape }}</span></div>
-        {%- endfor %}
-      </div>
-      <p class="sub-t">{% include destaque.html texto=sv.softwares_titulo %}</p>
-      <div class="soft">{% for s in sv.softwares %}<span>{{ s | escape }}</span>{% endfor %}</div>
     </section>
 
   </div>

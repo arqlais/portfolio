@@ -43,7 +43,7 @@ permalink: /estudantes/
         <p>{{ s.texto | escape }}</p>
       </div>
       {%- if s.comparacoes.size > 0 %}{% include comparar.html lista=s.comparacoes %}<p class="sub">projetos <span>{{ s.projetos.size }}</span></p>{% endif %}
-      {%- if s.tipo == 'mapas' or s.tipo == 'pranchas' or s.tipo == 'slides' %}{% assign aj = 'inteira' %}{% else %}{% assign aj = '' %}{% endif %}
+      {%- if s.tipo == 'mapas' %}{% assign aj = 'redondo' %}{% else %}{% assign aj = '' %}{% endif %}
       {% include projetos.html lista=s.projetos id=s.id ajuste=aj fiz=s.fiz softwares=s.softwares %}
       {%- if prox %}
       <a class="next" href="#{{ prox.id }}">próximo: <span>{{ prox.chamada | escape }}</span>{% include icone.html nome="seta" %}</a>
