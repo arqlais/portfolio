@@ -19,65 +19,59 @@ detalh_texto: separado por especialidade. toque num tema pra ver as pranchas.
 detalh_botao: quero orçamento de detalhamento
 detalhamentos:
 - nome: marcenaria
-  credito: móveis cotados peça por peça · 18 pranchas
-  capa: /assets/img/nichos/marc-da.webp
+  credito: móveis cotados peça por peça · 14 pranchas
+  capa: /assets/img/nichos/capa-marcenaria.webp
   imagens:
-  - imagem: /assets/img/nichos/marc-da.webp
-    legenda: 'arq. Mariani C.'
-  - imagem: /assets/img/nichos/marc-godoy.webp
-    legenda: 'arq. Ana Flavia R.'
-  - imagem: /assets/img/nichos/marc-eds.webp
-    legenda: 'arq. Lettycia C.'
-  - imagem: /assets/img/nichos/marc-mtg.webp
-    legenda: 'arq. Anna M.'
-  - imagem: /assets/img/nichos/marc-gm.webp
-    legenda: 'arq. Stephany A.'
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
-    legenda: 'arq. Mariani C.'
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-03.webp
-    legenda: 'arq. Mariani C.'
-  - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
-    legenda: 'arq. Mariani C.'
-  - imagem: /assets/img/detalhamento/detalh-sobrado-01.webp
-    legenda: 'arq. Anaor G.'
-  - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
-    legenda: 'arq. Anaor G.'
-  - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
-    legenda: 'arq. Anaor G.'
-  - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
-    legenda: 'arq. Anaor G.'
-  - imagem: /assets/img/detalhamento/detalh-apto-02.webp
-    legenda: 'arq. Daniele R.'
-  - imagem: /assets/img/detalhamento/detalh-apto-03.webp
-    legenda: 'arq. Daniele R.'
-  - imagem: /assets/img/detalhamento/detalh-apto-04.webp
-    legenda: 'arq. Daniele R.'
-  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
-    legenda: 'arq. Iasmim R.'
   - imagem: /assets/img/detalhamento/detalh-comercial-02.webp
-    legenda: 'arq. Iasmim R.'
+    legenda: arq. Iasmim R.
+  - imagem: /assets/img/nichos/marc-da.webp
+    legenda: arq. Mariani C.
+  - imagem: /assets/img/nichos/marc-godoy.webp
+    legenda: arq. Ana Flavia R.
+  - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
+    legenda: arq. Anaor G.
+  - imagem: /assets/img/nichos/marc-mtg.webp
+    legenda: arq. Anna M.
+  - imagem: /assets/img/detalhamento/detalh-apto-02.webp
+    legenda: arq. Daniele R.
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-02.webp
+    legenda: arq. Mariani C.
+  - imagem: /assets/img/detalhamento/detalh-comercial-01.webp
+    legenda: arq. Iasmim R.
+  - imagem: /assets/img/detalhamento/detalh-sobrado-04.webp
+    legenda: arq. Anaor G.
+  - imagem: /assets/img/detalhamento/detalh-apto-03.webp
+    legenda: arq. Daniele R.
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-03.webp
+    legenda: arq. Mariani C.
   - imagem: /assets/img/detalhamento/detalh-comercial-03.webp
-    legenda: 'arq. Iasmim R.'
+    legenda: arq. Iasmim R.
+  - imagem: /assets/img/detalhamento/detalh-apto-04.webp
+    legenda: arq. Daniele R.
+  - imagem: /assets/img/detalhamento/detalh-marcenaria-04.webp
+    legenda: arq. Mariani C.
   fiz: 'detalhamento de marcenaria: vistas, cortes, isométricas e cotas de cada peça'
   softwares:
   - SketchUp
   - LayOut
 - nome: marmoraria
-  credito: bancadas, cubas e pedras · 6 pranchas
-  capa: /assets/img/nichos/marm-rd.webp
+  credito: bancadas, cubas e pedras · 7 pranchas
+  capa: /assets/img/nichos/capa-marmoraria.webp
   imagens:
+  - imagem: /assets/img/nichos/marm-mtg.webp
+    legenda: arq. Anna M.
   - imagem: /assets/img/nichos/marm-rd.webp
     legenda: ''
-  - imagem: /assets/img/nichos/marm-mtg.webp
-    legenda: 'arq. Anna M.'
+  - imagem: /assets/img/nichos/marm-gm2.webp
+    legenda: arq. Stephany A.
+  - imagem: /assets/img/nichos/marm-gm3.webp
+    legenda: arq. Stephany A.
   - imagem: /assets/img/nichos/marm-wm.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/nichos/marm-da.webp
-    legenda: 'arq. Mariani C.'
+    legenda: arq. Mariani C.
   - imagem: /assets/img/nichos/marm-godoy.webp
-    legenda: 'arq. Ana Flavia R.'
-  - imagem: /assets/img/nichos/marm-gm.webp
-    legenda: 'arq. Stephany A.'
+    legenda: arq. Ana Flavia R.
   fiz: 'detalhamento de pedras: bancadas, recortes, frontões e acabamentos'
   softwares:
   - SketchUp
@@ -85,87 +79,95 @@ detalhamentos:
   - Vectorworks
 - nome: elétrica
   credito: pontos, tomadas e circuitos · 4 pranchas
-  capa: /assets/img/nichos/elet-victor.webp
+  capa: /assets/img/nichos/capa-eltrica.webp
   imagens:
   - imagem: /assets/img/nichos/elet-victor.webp
-    legenda: 'arq. Victor A.'
+    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/elet-steph.webp
-    legenda: 'arq. Stephany A.'
+    legenda: arq. Stephany A.
   - imagem: /assets/img/nichos/elet-rr.webp
-    legenda: ''
+    legenda: arq. Renato R.
   - imagem: /assets/img/nichos/elet-ls.webp
-    legenda: 'arq. Daniele R.'
-  fiz: 'planta de pontos elétricos com legenda e alturas'
+    legenda: arq. Daniele R.
+  fiz: planta de pontos elétricos com legenda e alturas
   softwares:
   - Vectorworks
   - AutoCAD
   - LayOut
 - nome: hidráulica
-  credito: pontos de água e esgoto · 4 pranchas
-  capa: /assets/img/nichos/hidr-victor.webp
+  credito: pontos de água e esgoto · 5 pranchas
+  capa: /assets/img/nichos/capa-hidrulica.webp
   imagens:
   - imagem: /assets/img/nichos/hidr-victor.webp
-    legenda: 'arq. Victor A.'
+    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/hidr-steph.webp
-    legenda: 'arq. Stephany A.'
+    legenda: arq. Stephany A.
   - imagem: /assets/img/nichos/hidr-rr.webp
-    legenda: ''
+    legenda: arq. Renato R.
+  - imagem: /assets/img/nichos/hidr-eds.webp
+    legenda: arq. Lettycia C.
   - imagem: /assets/img/nichos/hidr-mtg.webp
-    legenda: 'arq. Anna M.'
-  fiz: 'planta de pontos hidráulicos e esgoto com alturas'
+    legenda: arq. Anna M.
+  fiz: planta de pontos hidráulicos e esgoto com alturas
   softwares:
   - Vectorworks
   - AutoCAD
   - LayOut
 - nome: iluminação e forro
-  credito: luminárias, circuitos e rebaixos · 8 pranchas
-  capa: /assets/img/nichos/ilum-wm.webp
+  credito: luminárias, circuitos e rebaixos · 10 pranchas
+  capa: /assets/img/nichos/capa-iluminaoeforro.webp
   imagens:
-  - imagem: /assets/img/nichos/ilum-wm.webp
-    legenda: 'arq. Letícia G.'
   - imagem: /assets/img/nichos/ilum-victor.webp
-    legenda: 'arq. Victor A.'
+    legenda: arq. Victor A.
+  - imagem: /assets/img/nichos/ilum-wm.webp
+    legenda: arq. Letícia G.
+  - imagem: /assets/img/nichos/ilum-eds.webp
+    legenda: arq. Lettycia C.
+  - imagem: /assets/img/detalhamento/detalh-sobrado-02.webp
+    legenda: arq. Anaor G.
   - imagem: /assets/img/nichos/ilum-ls.webp
-    legenda: 'arq. Daniele R.'
+    legenda: arq. Daniele R.
   - imagem: /assets/img/nichos/ilum-rr.webp
-    legenda: ''
+    legenda: arq. Renato R.
   - imagem: /assets/img/nichos/ilum-mtg.webp
-    legenda: 'arq. Anna M.'
+    legenda: arq. Anna M.
   - imagem: /assets/img/nichos/forro-eds.webp
-    legenda: 'arq. Lettycia C.'
+    legenda: arq. Lettycia C.
   - imagem: /assets/img/nichos/forro-ls.webp
-    legenda: 'arq. Daniele R.'
+    legenda: arq. Daniele R.
   - imagem: /assets/img/nichos/forro-wm.webp
-    legenda: 'arq. Letícia G.'
-  fiz: 'planta de iluminação, circuitos e forro compatibilizados'
+    legenda: arq. Letícia G.
+  fiz: planta de iluminação, circuitos e forro compatibilizados
   softwares:
   - Vectorworks
   - SketchUp
   - LayOut
 - nome: executivo
-  credito: plantas, cortes e elevações · 10 pranchas
-  capa: /assets/img/nichos/exec-victor-corte.webp
+  credito: plantas, cortes e elevações · 11 pranchas
+  capa: /assets/img/nichos/capa-executivo.webp
   imagens:
-  - imagem: /assets/img/nichos/exec-victor-corte.webp
-    legenda: 'arq. Victor A.'
   - imagem: /assets/img/nichos/exec-victor-elev.webp
-    legenda: 'arq. Victor A.'
+    legenda: arq. Victor A.
+  - imagem: /assets/img/nichos/exec-victor-corte.webp
+    legenda: arq. Victor A.
   - imagem: /assets/img/nichos/exec-victor-layout.webp
-    legenda: 'arq. Victor A.'
+    legenda: arq. Victor A.
+  - imagem: /assets/img/detalhamento/detalh-sobrado-01.webp
+    legenda: arq. Anaor G.
   - imagem: /assets/img/nichos/exec-wm-layout.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/nichos/exec-ls-layout.webp
-    legenda: 'arq. Daniele R.'
+    legenda: arq. Daniele R.
   - imagem: /assets/img/detalhamento/detalh-casa-01.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/detalhamento/detalh-casa-02.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/detalhamento/detalh-casa-03.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/detalhamento/detalh-casa-04.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   - imagem: /assets/img/detalhamento/detalh-casa-05.webp
-    legenda: 'arq. Letícia G.'
+    legenda: arq. Letícia G.
   fiz: 'projeto executivo: layout, plantas cotadas, cortes e elevações (também entregue em DWG)'
   softwares:
   - Vectorworks
@@ -174,25 +176,15 @@ detalhamentos:
   - LayOut
 - nome: paginação
   credito: pisos e revestimentos · 2 pranchas
-  capa: /assets/img/nichos/pag-eds.webp
+  capa: /assets/img/nichos/capa-paginao.webp
   imagens:
   - imagem: /assets/img/nichos/pag-eds.webp
-    legenda: 'arq. Lettycia C.'
+    legenda: arq. Lettycia C.
   - imagem: /assets/img/nichos/pag-wm.webp
-    legenda: 'arq. Letícia G.'
-  fiz: 'paginação de pisos e revestimentos'
+    legenda: arq. Letícia G.
+  fiz: paginação de pisos e revestimentos
   softwares:
   - Vectorworks
-  - LayOut
-- nome: serralheria
-  credito: estruturas e esquadrias metálicas · 1 pranchas
-  capa: /assets/img/nichos/serr-fl.webp
-  imagens:
-  - imagem: /assets/img/nichos/serr-fl.webp
-    legenda: ''
-  fiz: 'detalhamento de serralheria com medidas e vistas'
-  softwares:
-  - SketchUp
   - LayOut
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
@@ -517,7 +509,6 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-
 vray_chamada: render com V-Ray
 vray_titulo: fotorrealismo em *V-Ray*
 vray_texto: antes da IA, tudo era modelado e renderizado em V-Ray, com luz, materiais e pós-produção feitos à mão.
@@ -594,7 +585,6 @@ vray_projetos:
   - SketchUp
   - V-Ray
   - Photoshop
-
 modelagem_chamada: modelagem 3D
 modelagem_titulo: o projeto em *3D*
 modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, pronto pra virar imagem.
