@@ -37,7 +37,7 @@
         <button role="tab" data-idx="est" aria-selected="false">{{ inicio.botao_estudantes | escape }}</button>
       </div>
 
-      <div class="idx" data-idx-list="arq">
+      <div class="idx idx-entra" data-idx-list="arq">
         {%- capture t1 %}{% for p in aq.detalhamentos limit:3 %}{{ p.capa | default: p.imagens.first.imagem }}|{% endfor %}{% endcapture %}
         {%- capture t2 %}{% for p in aq.projetos limit:3 %}{{ p.imagens.first.imagem }}|{% endfor %}{% endcapture %}
         {%- capture t3 %}{% for p in aq.book_imagens offset:1 limit:3 %}{{ p.imagem }}|{% endfor %}{% endcapture %}

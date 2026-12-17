@@ -169,11 +169,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- Índice do início: arquiteto ou estudante ---------- */
+  /* ---------- Índice do início: arquiteto ou estudante (troca suave) ---------- */
+  const listas = $$('[data-idx-list]');
+  const palcoIdx = listas[0] && listas[0].parentElement;
+  let trocando = false;
   $$('[data-idx]').forEach((b) => b.addEventListener('click', () => {
+    if (trocando || b.classList.contains('on')) return;
+    trocando = true;
     $$('[data-idx]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
     const sw = b.closest('.switch'); if (sw) sw.classList.toggle('is-est', b.dataset.idx === 'est');
-    $$('[data-idx-list]').forEach((l) => { l.hidden = l.dataset.idxList !== b.dataset.idx; });
+    const atual = listas.find((l) => !l.hidden);
+    const prox = listas.find((l) => l.dataset.idxList === b.dataset.idx);
+    const dir = b.dataset.idx === 'est' ? 1 : -1;
+    palcoIdx.style.height = palcoIdx.offsetHeight + 'px';
+    atual.style.setProperty('--dir', dir);
+    atual.classList.add('idx-sai');
+    setTimeout(() => {
+      atual.hidden = true; atual.classList.remove('idx-sai');
+      prox.style.setProperty('--dir', dir);
+      prox.hidden = false; prox.classList.remove('idx-entra'); void prox.offsetWidth; prox.classList.add('idx-entra');
+      const alvo = palcoIdx.scrollHeight;
+      requestAnimationFrame(() => { palcoIdx.style.height = alvo + 'px'; });
+      setTimeout(() => { palcoIdx.style.height = ''; trocando = false; }, 480);
+    }, 220);
   }));
 
   /* ---------- Contador dos números ---------- */
