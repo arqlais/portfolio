@@ -578,3 +578,4 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .logo b{font-weight:500;letter-spacing:-.3px}
 .logo .logo-dot{font-style:normal;font-weight:400;color:var(--rose-dark);margin:0 1px}
 .logo{gap:4px;align-items:baseline}
+.nums-row b{font-size:28px}.nums-row div > span{font-size:12px}.nums-row{margin-top:20px}@media (min-width:760px){.nums-row b{font-size:36px}}
