@@ -371,10 +371,10 @@ projetos:
   - imagem: /assets/img/projetos/natasha-vi-18.webp
     legenda: ''
   arquiteto: Natasha V.
-  fiz: modelagem 3D completa e render com IA
+  fiz: modelagem 3D completa e render com IA (método próprio)
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Casa com pé-direito duplo
   credito: sala, cozinha e gourmet
   imagens:
@@ -399,10 +399,10 @@ projetos:
   - imagem: /assets/img/projetos/carol-ia-10.webp
     legenda: ''
   arquiteto: Carol F.
-  fiz: modelagem 3D completa e render com IA
+  fiz: modelagem 3D completa e render com IA (método próprio)
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Apartamento integrado
   credito: sala, cozinha, gourmet e suíte
   imagens:
@@ -415,10 +415,10 @@ projetos:
   - imagem: /assets/img/projetos/apto-integrado-04.webp
     legenda: ''
   arquiteto: Natasha V.
-  fiz: modelagem 3D completa e render com IA
+  fiz: modelagem 3D completa e render com IA (método próprio)
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Apartamento com rooftop
   credito: sala, home office, suíte e gourmet
   imagens:
@@ -437,10 +437,10 @@ projetos:
   - imagem: /assets/img/projetos/rooftop-07.webp
     legenda: ''
   arquiteto: Natasha V.
-  fiz: modelagem 3D completa e render com IA
+  fiz: modelagem 3D completa e render com IA (método próprio)
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Escritório
   credito: sala de reunião e recepção
   imagens:
@@ -453,10 +453,10 @@ projetos:
   - imagem: /assets/img/projetos/escritorio-04.webp
     legenda: ''
   arquiteto: Pâmella E.
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Cozinha e gourmet
   credito: apartamento
   imagens:
@@ -469,10 +469,10 @@ projetos:
   - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
     legenda: ''
   arquiteto: Marla R.
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Lavabo e sala
   credito: apartamento
   imagens:
@@ -485,10 +485,10 @@ projetos:
   - imagem: /assets/img/projetos/lavabo-sala-04.webp
     legenda: ''
   arquiteto: Ana Beatriz M.
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Salas comerciais
   credito: reunião e espera
   imagens:
@@ -501,10 +501,10 @@ projetos:
   - imagem: /assets/img/projetos/salas-04.webp
     legenda: ''
   arquiteto: Kétrin W.
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 - nome: Casa com área de lazer
   credito: fachada e área de lazer
   imagens:
@@ -513,10 +513,10 @@ projetos:
   - imagem: /assets/img/projetos/externa-02.webp
     legenda: ''
   arquiteto: Lucas O.
-  fiz: render com IA a partir do modelo 3D
+  fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
-  - Magnific (IA)
+  - IA (método próprio)
 
 vray_chamada: render com V-Ray
 vray_titulo: fotorrealismo em *V-Ray*
