@@ -180,6 +180,7 @@ secoes:
   - QGIS
   - Illustrator
   curto: mapas urbanos
+  frase: leitura do território pronta pra banca
 - id: pranchas
   tipo: pranchas
   chamada: diagramação de prancha
@@ -233,6 +234,7 @@ secoes:
   - Illustrator
   - Photoshop
   curto: pranchas
+  frase: a banca entende de primeira
 - id: slides
   tipo: slides
   chamada: slides de apresentação
@@ -347,6 +349,7 @@ secoes:
   softwares:
   - Canva
   curto: slides
+  frase: apresentação com começo, meio e fim
 - id: portfolios
   tipo: slides
   chamada: portfólio
@@ -397,6 +400,7 @@ secoes:
   softwares:
   - Canva
   curto: portfólio
+  frase: pronto pra vaga de estágio
 - id: modelagem
   tipo: galeria
   chamada: modelagem 3D
@@ -424,6 +428,7 @@ secoes:
   softwares:
   - SketchUp
   curto: modelagem 3D
+  frase: seu projeto em 3D, do terreno ao detalhe
 - id: renders-tcc
   tipo: galeria
   chamada: renders pro TCC
@@ -473,6 +478,7 @@ secoes:
   - SketchUp
   - Magnific (IA)
   curto: renders pro TCC
+  frase: do print ao render, o projeto ganha vida
 etapas_chamada: simples assim
 etapas_titulo: como *funciona*
 etapas:

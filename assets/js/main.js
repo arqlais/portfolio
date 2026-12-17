@@ -176,6 +176,23 @@ document.addEventListener('DOMContentLoaded', () => {
     $$('[data-idx-list]').forEach((l) => { l.hidden = l.dataset.idxList !== b.dataset.idx; });
   }));
 
+  /* ---------- Contador dos números ---------- */
+  const conta = new IntersectionObserver((itens) => {
+    itens.forEach((i) => {
+      if (!i.isIntersecting) return;
+      const el = i.target; conta.unobserve(el);
+      const alvo = parseInt(el.dataset.count, 10) || 0; const suf = el.dataset.suffix || '';
+      const t0 = performance.now();
+      const passo = (t) => {
+        const p = Math.min(1, (t - t0) / 1600);
+        el.innerHTML = `${Math.round(alvo * (1 - Math.pow(1 - p, 3)))}<span>${suf}</span>`;
+        if (p < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    });
+  }, { threshold: 0.4 });
+  $$('.num[data-count]').forEach((el) => conta.observe(el));
+
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');
   if (ano) ano.textContent = new Date().getFullYear();

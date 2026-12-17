@@ -42,12 +42,15 @@ numeros:
   - numero: 5
     sufixo: "+"
     legenda: "anos de experiência na área do design gráfico"
+    curta: "anos de design"
   - numero: 150
     sufixo: "+"
     legenda: "imagens no portfólio"
+    curta: "imagens entregues"
   - numero: 8
     sufixo: "+"
     legenda: "softwares dominados"
+    curta: "softwares"
 destaque_frase: "você projeta"
 destaque_titulo: "eu cuido da produção"
 destaque_texto: "ofereço apoio e terceirização de produção pra arquitetos, designers e escritórios — assumindo renderização, modelagem 3D, detalhamento e projeto executivo, pra você ganhar tempo e entregar com qualidade."

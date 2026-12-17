@@ -532,3 +532,13 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @keyframes foto{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .idx-wrap .stack.is-fit img{border-color:var(--bg);padding:4px}
+
+/* contador */
+.nums-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.nums-row div{background:var(--white);border-radius:24px;padding:14px 8px 12px;text-align:center}
+.nums-row b{display:block;font-size:26px;font-weight:700;color:var(--navy-dark);letter-spacing:-.8px;line-height:1.1}
+.nums-row b span{color:var(--rose-dark)}
+.nums-row div > span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.idx-wrap{margin-top:14px}
+@media (min-width:760px){.nums-row{max-width:720px;margin:28px auto 0}.nums-row b{font-size:38px}}
+.row{border-radius:0}.row:active{background:none}.row-t small{display:block;line-height:1.35;margin-top:3px}

@@ -21,6 +21,13 @@
       </div>
     </section>
 
+    <!-- ============ NÚMEROS (contador) ============ -->
+    <section class="nums-row">
+      {%- for n in inicio.numeros %}
+      <div><b class="num" data-count="{{ n.numero }}" data-suffix="{{ n.sufixo }}">{{ n.numero }}{{ n.sufixo }}</b><span>{{ n.curta | default: n.legenda | escape }}</span></div>
+      {%- endfor %}
+    </section>
+
     <!-- ============ ÍNDICE: escolhe o público e vê os tipos de trabalho ============ -->
     {%- assign aq = site.data.arquitetos -%}
     {%- assign est = site.data.estudantes -%}
@@ -35,17 +42,17 @@
         {%- capture t2 %}{% for p in aq.projetos limit:3 %}{{ p.imagens.first.imagem }}|{% endfor %}{% endcapture %}
         {%- capture t3 %}{% for p in aq.book_imagens offset:1 limit:3 %}{{ p.imagem }}|{% endfor %}{% endcapture %}
         {%- capture t4 %}{% for c in aq.comparacoes limit:1 %}{{ c.imagem_print }}|{{ c.imagem_ia }}|{% endfor %}{% endcapture %}
-        {% include indice-linha.html titulo="detalhamento e executivo" info=aq.detalhamentos.size sufixo="projetos" link="/arquitetos/#detalhamento" fotos=t1 inteira="sim" %}
-        {% include indice-linha.html titulo="render com IA" info=aq.projetos.size sufixo="projetos" link="/arquitetos/#ia" fotos=t2 %}
-        {% include indice-linha.html titulo="book de vendas" info="36" sufixo="imagens" link="/arquitetos/#book" fotos=t3 %}
-        {% include indice-linha.html titulo="print × IA" info=aq.comparacoes.size sufixo="comparações" link="/arquitetos/#ia" fotos=t4 %}
+        {% include indice-linha.html titulo="detalhamento e executivo" info="plantas, vistas e marcenaria cotada" link="/arquitetos/#detalhamento" fotos=t1 inteira="sim" %}
+        {% include indice-linha.html titulo="render com IA" info="do print ao render fotorrealista" link="/arquitetos/#ia" fotos=t2 %}
+        {% include indice-linha.html titulo="book de vendas" info="um empreendimento inteiro pra vender na planta" link="/arquitetos/#book" fotos=t3 %}
+        {% include indice-linha.html titulo="print × IA" info="arraste e veja a diferença" link="/arquitetos/#ia" fotos=t4 %}
       </div>
 
       <div class="idx" data-idx-list="est" hidden>
         {%- for s in est.secoes %}
         {%- capture tf %}{% for p in s.projetos limit:3 %}{{ p.capa | default: p.imagens.first.imagem }}|{% endfor %}{% endcapture %}
         {%- if s.tipo == 'mapas' %}{% assign red = 'sim' %}{% else %}{% assign red = '' %}{% endif %}
-        {% include indice-linha.html titulo=s.curto info=s.projetos.size sufixo="projetos" link="/estudantes/#" link2=s.id fotos=tf redondo=red %}
+        {% include indice-linha.html titulo=s.curto info=s.frase link="/estudantes/#" link2=s.id fotos=tf redondo=red %}
         {%- endfor %}
       </div>
     </section>
