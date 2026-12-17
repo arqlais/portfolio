@@ -456,3 +456,12 @@ body{padding-bottom:84px}
 .cmp-rail,.steps{scroll-padding:0 20px}
 .cmp-rail::after,.rail::after,.steps::after{content:"";flex:0 0 10px}
 @media (min-width:760px){.cmp-rail,.steps,.rail{scroll-padding:0}}
+/* tudo bem arredondado: botões em pílula, cartões com cantos grandes */
+.pill,.pill-big,.guide a,.switch,.switch button,.tags span,.soft span,.pj-chips span,.tag,.count,.top-nav a,.next{border-radius:999px}
+.card-img,.cmp,.pj-slide,.plan,.door,.hero-img{border-radius:26px}
+.tile,.fact,.badge,.stp,.about,.pj-meta dl > div,.pj-close,.rail-btn{border-radius:22px}
+.stack img{border-radius:16px}
+.pj-thumbs button{border-radius:12px}
+.cta{border-radius:32px}
+.guide a{padding:0 16px}
+.switch{padding:4px}
