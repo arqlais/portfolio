@@ -122,7 +122,7 @@ detalhamentos:
   capa: /assets/img/detalhamento/detalh-comercial-01-capa.webp
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
-ia_texto: você manda o print, eu devolvo o render. arraste pra ver a diferença.
+ia_texto: a modelagem e a composição são minhas; a IA entra só no acabamento da imagem. arraste pra ver a diferença.
 ia_vantagens:
 - icone: alvo
   titulo: fiel ao projeto
@@ -161,16 +161,16 @@ comparacoes:
 book_chamada: book de vendas
 book_botao: quero um book pro meu empreendimento
 ia_botao: quero meus renders com IA
-book_titulo: um empreendimento *inteiro* com IA
-book_texto: do condomínio à casa decorada, tudo pra lançar e vender na planta.
+book_titulo: um empreendimento *inteiro*, do 3D ao book
+book_texto: 'combo completo feito por mim: mobiliei a casa inteira, modelei a fachada e o condomínio, fiz todas as imagens e montei o book pra lançar e vender na planta.'
 book_nome: Residencial Terra Vitta
 book_ficha:
+- rotulo: o que eu fiz
+  valor: modelagem da fachada e do condomínio, mobiliário de toda a casa, imagens e diagramação do book
 - rotulo: imagens
-  valor: 36 renders com IA (aqui, uma amostra)
+  valor: 36 imagens (aqui, uma amostra)
 - rotulo: conteúdo
-  valor: implantação, áreas comuns, fachadas, interiores e planta
-- rotulo: base
-  valor: modelo 3D em SketchUp
+  valor: implantação, áreas comuns, fachadas, interiores e planta humanizada
 book_imagens:
 - imagem: /assets/img/ia/terra-31.webp
   legenda: implantação
@@ -291,22 +291,6 @@ projetos:
   softwares:
   - SketchUp
   - Magnific (IA)
-- nome: Living e jantar
-  credito: apartamento
-  imagens:
-  - imagem: /assets/img/projetos/living-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/living-02.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/living-03.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/living-04.webp
-    legenda: ''
-  arquiteto: Cristina L.
-  fiz: render com IA a partir do modelo 3D
-  softwares:
-  - SketchUp
-  - Magnific (IA)
 - nome: Salas comerciais
   credito: reunião e espera
   imagens:
@@ -319,18 +303,6 @@ projetos:
   - imagem: /assets/img/projetos/salas-04.webp
     legenda: ''
   arquiteto: Kétrin W.
-  fiz: render com IA a partir do modelo 3D
-  softwares:
-  - SketchUp
-  - Magnific (IA)
-- nome: Sala e quarto
-  credito: apartamento
-  imagens:
-  - imagem: /assets/img/projetos/apto-claro-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/apto-claro-02.webp
-    legenda: ''
-  arquiteto: Morada D.
   fiz: render com IA a partir do modelo 3D
   softwares:
   - SketchUp

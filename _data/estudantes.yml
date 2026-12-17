@@ -39,132 +39,100 @@ secoes:
   tipo: mapas
   chamada: mapas urbanos
   titulo: leitura do *território*
-  texto: 'cada mapa com uma linguagem: uso do solo, gabarito, mobilidade, verde e mais.'
+  texto: uso e ocupação, gabarito, estudo solar, mobilidade, verde e mais. cada um com a sua linguagem.
   capa: /assets/img/estudantes/canoas-01-c.webp
   botao: quero mapas pro meu TCC
   projetos:
   - nome: Canoas
-    capa: /assets/img/estudantes/canoas-01-c.webp
-    credito: RS · Bárbara F.
+    credito: uso do solo
     imagens:
-    - imagem: /assets/img/estudantes/canoas-01-c.webp
-      legenda: equipamentos e bairros
-    - imagem: /assets/img/estudantes/canoas-02-c.webp
-      legenda: hierarquia viária
-    - imagem: /assets/img/estudantes/canoas-03-c.webp
-      legenda: mobilidade urbana
     - imagem: /assets/img/estudantes/canoas-04-c.webp
       legenda: uso do solo
-    - imagem: /assets/img/estudantes/canoas-05-c.webp
-      legenda: gabarito
-    - imagem: /assets/img/estudantes/canoas-07-c.webp
-      legenda: topografia
   - nome: Sapopemba
-    capa: /assets/img/estudantes/aurora-1-c.webp
-    credito: São Paulo, SP
+    credito: cheios e vazios
     imagens:
-    - imagem: /assets/img/estudantes/aurora-1-c.webp
-      legenda: uso e ocupação do solo
     - imagem: /assets/img/estudantes/aurora-2-c.webp
       legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/aurora-3-c.webp
-      legenda: mobilidade urbana
-    - imagem: /assets/img/estudantes/aurora-4-c.webp
-      legenda: áreas verdes
-    - imagem: /assets/img/estudantes/aurora-5-c.webp
-      legenda: equipamentos
-    - imagem: /assets/img/estudantes/aurora-6-c.webp
-      legenda: hipsometria
-    - imagem: /assets/img/estudantes/aurora-7-c.webp
-      legenda: zoneamento
   - nome: Tatuapé
-    credito: São Paulo, SP · trabalho em grupo
+    credito: gabarito de altura
     imagens:
-    - imagem: /assets/img/estudantes/tatuape-01-c.webp
-      legenda: uso e ocupação do solo
     - imagem: /assets/img/estudantes/tatuape-02-c.webp
       legenda: gabarito de altura
-    - imagem: /assets/img/estudantes/tatuape-03-c.webp
-      legenda: sistema de áreas livres
-    - imagem: /assets/img/estudantes/tatuape-04-c.webp
-      legenda: hierarquia viária
-    capa: /assets/img/estudantes/tatuape-01-c.webp
   - nome: Santana de Parnaíba
-    capa: /assets/img/estudantes/santana-01-c.webp
-    credito: SP
+    credito: estudo solar e ventilação
     imagens:
-    - imagem: /assets/img/estudantes/santana-01-c.webp
-      legenda: zoneamento
-    - imagem: /assets/img/estudantes/santana-04-c.webp
-      legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/santana-05-c.webp
-      legenda: gabarito
-    - imagem: /assets/img/estudantes/santana-06-c.webp
-      legenda: equipamentos urbanos
-    - imagem: /assets/img/estudantes/santana-07-c.webp
-      legenda: sistema viário e modais
     - imagem: /assets/img/estudantes/santana-08-c.webp
       legenda: estudo solar e ventilação
   - nome: Pituba
-    capa: /assets/img/estudantes/salvador-01-c.webp
-    credito: Salvador, BA · Cleice F.
+    credito: topografia
     imagens:
-    - imagem: /assets/img/estudantes/salvador-01-c.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/salvador-02-c.webp
-      legenda: gabarito
-    - imagem: /assets/img/estudantes/salvador-03-c.webp
-      legenda: sistema viário
-    - imagem: /assets/img/estudantes/salvador-04-c.webp
-      legenda: vegetação
     - imagem: /assets/img/estudantes/salvador-05-c.webp
       legenda: topografia
   - nome: Mogi das Cruzes
-    capa: /assets/img/estudantes/mogi-01-c.webp
-    credito: SP · Fabrine C.
+    credito: uso e ocupação do solo
     imagens:
     - imagem: /assets/img/estudantes/mogi-01-c.webp
       legenda: uso e ocupação do solo
-    - imagem: /assets/img/estudantes/mogi-02-c.webp
-      legenda: cheios e vazios
-    - imagem: /assets/img/estudantes/mogi-03-c.webp
-      legenda: sistema viário
-    - imagem: /assets/img/estudantes/mogi-04-c.webp
-      legenda: estudo solar e ventilação
-  - nome: São Paulo e Guarulhos
-    capa: /assets/img/projetos/mapa-guarulhos-01-c.webp
-    credito: SP · Mylena B.
-    imagens:
-    - imagem: /assets/img/projetos/mapa-guarulhos-01-c.webp
-      legenda: mapa 1
-    - imagem: /assets/img/projetos/mapa-guarulhos-02-c.webp
-      legenda: mapa 2
-    - imagem: /assets/img/projetos/mapa-guarulhos-03-c.webp
-      legenda: mapa 3
-    - imagem: /assets/img/projetos/mapa-guarulhos-04-c.webp
-      legenda: mapa 4
   - nome: Parambu
-    capa: /assets/img/projetos/mapa-ceara-01-c.webp
-    credito: CE · Cleice F.
+    credito: vegetação
     imagens:
-    - imagem: /assets/img/projetos/mapa-ceara-01-c.webp
-      legenda: uso e ocupação do solo
-    - imagem: /assets/img/projetos/mapa-ceara-02-c.webp
-      legenda: gabarito
-    - imagem: /assets/img/projetos/mapa-ceara-03-c.webp
-      legenda: sistema viário
     - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
       legenda: vegetação
-    - imagem: /assets/img/projetos/mapa-ceara-05-c.webp
-      legenda: topografia
+  - nome: Sapopemba
+    credito: mobilidade urbana
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-3-c.webp
+      legenda: mobilidade urbana
+  - nome: Canoas
+    credito: hierarquia viária
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-02-c.webp
+      legenda: hierarquia viária
+  - nome: Santana de Parnaíba
+    credito: zoneamento
+    imagens:
+    - imagem: /assets/img/estudantes/santana-01-c.webp
+      legenda: zoneamento
   - nome: Campinas
-    capa: /assets/img/projetos/mapa-campinas-01-c.webp
-    credito: SP · Giovanna N.
+    credito: uso e ocupação do solo
     imagens:
     - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
       legenda: uso e ocupação do solo
-    - imagem: /assets/img/projetos/mapa-campinas-02-c.webp
+  - nome: Tatuapé
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/estudantes/tatuape-01-c.webp
+      legenda: uso e ocupação do solo
+  - nome: Mogi das Cruzes
+    credito: estudo solar e ventilação
+    imagens:
+    - imagem: /assets/img/estudantes/mogi-04-c.webp
       legenda: estudo solar e ventilação
+  - nome: Pituba
+    credito: gabarito
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-02-c.webp
+      legenda: gabarito
+  - nome: Sapopemba
+    credito: áreas verdes
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-4-c.webp
+      legenda: áreas verdes
+  - nome: Canoas
+    credito: topografia
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-07-c.webp
+      legenda: topografia
+  - nome: Sapopemba
+    credito: hipsometria
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-6-c.webp
+      legenda: hipsometria
+  - nome: Santana de Parnaíba
+    credito: cheios e vazios
+    imagens:
+    - imagem: /assets/img/estudantes/santana-04-c.webp
+      legenda: cheios e vazios
   fiz: 'mapas urbanos: base, leitura e pós-produção'
   softwares:
   - QGIS
@@ -231,7 +199,7 @@ secoes:
   tipo: slides
   chamada: slides de apresentação
   titulo: uma apresentação pra *banca*
-  texto: diagramação dos slides, com começo, meio e fim.
+  texto: estudo da identidade do projeto e diagramação completa da apresentação a partir dela.
   capa: /assets/img/estudantes/slides-poty-02.webp
   botao: quero meus slides assim
   projetos:
@@ -246,18 +214,6 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-04.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-06.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-07.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-08.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-09.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-10.webp
-      legenda: ''
   - nome: Centro de Reabilitação do Idoso
     credito: Mooca, SP · Rafaela M.
     imagens:
@@ -268,20 +224,6 @@ secoes:
     - imagem: /assets/img/estudantes/slides-idoso-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-idoso-04.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-06.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-07.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-08.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-09.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-10.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-11.webp
       legenda: ''
   - nome: Vértice Canoas
     credito: RS · Bárbara F.
@@ -294,22 +236,6 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/slides-vertice-04.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-06.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-07.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-08.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-09.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-10.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-11.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-12.webp
-      legenda: ''
   - nome: Estação Bom Retiro
     credito: SP · Kevin R.
     imagens:
@@ -321,23 +247,7 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-04.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-06.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-07.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-08.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-09.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-10.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-11.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-12.webp
-      legenda: ''
-  fiz: diagramação dos slides da apresentação
+  fiz: estudo da identidade visual do projeto (cores, fontes, ícones e grid) e diagramação completa dos slides de acordo com ela
   softwares:
   - Canva
   curto: slides
@@ -362,10 +272,6 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-giulia-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-giulia-06.webp
-      legenda: ''
   - nome: Portfólio de arquitetura
     credito: Kevin R.
     imagens:
@@ -376,18 +282,6 @@ secoes:
     - imagem: /assets/img/estudantes/portfolio-kevin-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-kevin-04.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-05.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-06.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-07.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-08.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-09.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-kevin-10.webp
       legenda: ''
   fiz: diagramação do portfólio
   softwares:
@@ -459,15 +353,6 @@ secoes:
       legenda: ''
     - imagem: /assets/img/compare/poty-quadras-ia.webp
       legenda: ''
-  - nome: Espaços internos
-    credito: Suelen M.
-    imagens:
-    - imagem: /assets/img/projetos/suelen-01.webp
-      legenda: ''
-    - imagem: /assets/img/projetos/suelen-02.webp
-      legenda: ''
-    - imagem: /assets/img/projetos/suelen-03.webp
-      legenda: ''
   fiz: render com IA a partir do modelo 3D
   softwares:
   - SketchUp
@@ -480,9 +365,13 @@ etapas_titulo: como *funciona*
 etapas:
 - titulo: me chama
   texto: tema, prazo e o que a orientação pediu
+  icone: conversa
 - titulo: orçamento
   texto: valor e prazo de cada item
+  icone: maleta
 - titulo: prévias
   texto: você acompanha e pede ajustes
+  icone: tela
 - titulo: pronto pra banca
   texto: arquivos em alta, prontos
+  icone: check
