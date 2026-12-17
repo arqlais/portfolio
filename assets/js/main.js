@@ -158,6 +158,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- Índice do início: arquiteto ou estudante ---------- */
+  $$('[data-idx]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-idx]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    $$('[data-idx-list]').forEach((l) => { l.hidden = l.dataset.idxList !== b.dataset.idx; });
+  }));
+
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');
   if (ano) ano.textContent = new Date().getFullYear();

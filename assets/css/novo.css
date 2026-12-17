@@ -406,3 +406,40 @@ body{padding-bottom:84px}
   .intro-name h1{font-size:52px}
   .intro .lead{font-size:16px;max-width:46ch}
 }
+
+/* ---------- início no estilo índice (dez/2026) ---------- */
+.intro{grid-template-areas:"foto nome";grid-template-columns:42% 1fr;align-items:end;padding-top:8px}
+.intro-line{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px}
+.intro-name h1{font-size:30px}
+.idx-wrap{margin-top:26px}
+.switch{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:var(--bg-2)}
+.switch button{height:42px;border-radius:12px;font-size:14px;font-weight:600;color:var(--navy)}
+.switch button.on{background:var(--white);color:var(--navy-dark);box-shadow:0 2px 8px rgba(62,77,89,.08)}
+.idx{padding:6px 0 0}
+.row{display:flex;align-items:center;gap:12px;padding:16px 2px;border-bottom:1px solid rgba(62,77,89,.1)}
+.idx .row:last-child{border-bottom:0}
+.row-t{flex:1;min-width:0}
+.row-t b{display:block;font-size:17px;font-weight:600;color:var(--navy-dark);letter-spacing:-.3px;line-height:1.2}
+.row-t small{font-size:12px;color:var(--muted)}
+.stack{display:flex;flex:0 0 auto}
+.stack img{width:50px;height:50px;border-radius:14px;object-fit:cover;border:3px solid var(--bg);margin-left:-18px;background:var(--white)}
+.stack img:first-child{margin-left:0}
+.stack.is-round img{border-radius:50%;object-fit:contain;background:none;border-color:transparent}
+.row-go{width:30px;height:30px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--rose-dark);flex:0 0 30px}
+.row-go svg{width:16px;height:16px}
+@media (min-width:760px){
+  .intro{grid-template-columns:300px 1fr}
+  .intro-line{font-size:16px;max-width:40ch}
+  .idx-wrap{max-width:720px;margin:40px auto 0}
+  .row-t b{font-size:22px}
+  .stack img{width:64px;height:64px}
+}
+/* nome numa linha só e letras legíveis */
+.intro-name h1{font-size:25px;white-space:nowrap;letter-spacing:-.8px}
+.intro-name h1 .script{font-size:1.18em}
+.intro .hi{font-size:22px}
+.intro-line{font-size:14px}
+.row-t small,.card figcaption span,.pj-n,.sec-head p{font-size:13px}
+.card b{font-size:14px}
+.next{font-size:13px}
+@media (min-width:760px){.intro-name h1{font-size:50px}}

@@ -1,0 +1,7 @@
+{%- comment -%} Uma linha do índice do início: título, quantidade e três miniaturas. fotos = endereços separados por "|". {%- endcomment -%}
+{%- assign fotos = include.fotos | strip | split: '|' -%}
+<a class="row" href="{{ include.link | append: include.link2 | relative_url }}">
+  <span class="row-t"><b>{{ include.titulo | escape }}</b><small>{{ include.info }} {% if include.info == 1 %}{{ include.sufixo | remove_last: "s" }}{% else %}{{ include.sufixo }}{% endif %}</small></span>
+  <span class="stack{% if include.redondo == 'sim' %} is-round{% endif %}">{% for f in fotos %}{% assign f2 = f | strip %}{% if f2 != '' %}<img src="{{ f2 | relative_url }}" alt="" decoding="async">{% endif %}{% endfor %}</span>
+  <span class="row-go">{% include icone.html nome="seta2" %}</span>
+</a>

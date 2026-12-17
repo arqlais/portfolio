@@ -179,7 +179,7 @@ secoes:
   softwares:
   - QGIS
   - Illustrator
-  curto: mapas
+  curto: mapas urbanos
 - id: pranchas
   tipo: pranchas
   chamada: diagramação de prancha
@@ -423,7 +423,7 @@ secoes:
   fiz: modelagem 3D
   softwares:
   - SketchUp
-  curto: modelagem
+  curto: modelagem 3D
 - id: renders-tcc
   tipo: galeria
   chamada: renders pro TCC
@@ -472,7 +472,7 @@ secoes:
   softwares:
   - SketchUp
   - Magnific (IA)
-  curto: renders
+  curto: renders pro TCC
 etapas_chamada: simples assim
 etapas_titulo: como *funciona*
 etapas:
