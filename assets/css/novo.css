@@ -770,3 +770,7 @@ main,.top,.faixa{max-width:100vw}
 .ficha small{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dark)}
 .ficha b{font-size:13px;font-weight:500;line-height:1.4;color:var(--navy-dark)}
 .sub-t{margin:6px 0 10px;font-size:13px;font-weight:500;color:var(--navy-dark)}
+/* rótulos do print × IA discretos: sem pílula, letra pequena e translúcida, com sombra leve pra não sumir */
+.cmp .lbl{background:none!important;padding:0;bottom:10px;font-size:9px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(30,38,44,.55)}
+.cmp .lb-base{right:12px}.cmp .lb-over{left:12px}
+.cmp-hint{background:none;font-size:9.5px;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(30,38,44,.55)}
