@@ -19,7 +19,8 @@ permalink: /arquitetos/
         <h1>{% include destaque.html texto=aq.titulo %}</h1>
         <p class="lead">{{ aq.texto | escape }}</p>
         <div class="hero-actions">
-                    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
+                    <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose hero-btn cta-anim">{% include icone.html nome="whatsapp" %}{{ aq.botao | escape }}</a>
+          <a href="#detalhamento" class="pill hero-btn hero-ghost">ver trabalhos {% include icone.html nome="seta2" %}</a>
         </div>
       </div>
     </section>
@@ -113,11 +114,11 @@ permalink: /arquitetos/
         <span class="step"><b>5</b>{{ cf.chamada | escape }}</span>
         <h2>{% include destaque.html texto=cf.titulo %}</h2>
       </div>
-      <div class="steps">
+      <ol class="tl">
         {%- for e in cf.etapas %}
-        <div class="stp"><i>0{{ forloop.index }}</i><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div>
+        <li class="tl-i"><span class="tl-ic">{% include icone.html nome=e.icone %}</span><div><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div></li>
         {%- endfor %}
-      </div>
+      </ol>
     </section>
 
   </div>

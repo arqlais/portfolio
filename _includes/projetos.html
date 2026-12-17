@@ -3,7 +3,7 @@
   softwares e créditos). Parâmetros: lista (projetos), id (prefixo único), ajuste ("inteira" = capa sem corte),
   fiz e softwares (padrão da seção, quando o projeto não tem os seus), papel ("arquiteto" ou "aluno").
 {%- endcomment -%}
-<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% endif %}" data-trilho>
+<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% elsif include.ajuste == 'slide' %} wide{% endif %}" data-trilho>
   {%- for p in include.lista %}
   {%- assign capa = p.imagens | first %}
   {%- assign fiz = p.fiz | default: include.fiz %}
@@ -22,6 +22,7 @@
           {%- if softs and softs.size > 0 %}<div><dt>softwares</dt><dd class="pj-chips">{% for s in softs %}<span>{{ s | escape }}</span>{% endfor %}</dd></div>{% endif %}
           {%- if p.arquiteto and p.arquiteto != '' %}<div><dt>projeto</dt><dd>arq. {{ p.arquiteto | escape }}</dd></div>{% endif %}
         </dl>
+        {%- if include.amostra %}<p class="pj-amostra">{{ include.amostra | escape }}</p>{% endif %}
       </div>
       {%- for im in p.imagens %}
       <img data-src="{{ im.imagem | relative_url }}" alt="{{ im.legenda | default: p.nome | escape }}">

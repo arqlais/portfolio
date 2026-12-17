@@ -228,6 +228,28 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.4 });
   $$('.num[data-count]').forEach((el) => conta.observe(el));
 
+  /* ---------- Avaliações (aprovadas na planê) ---------- */
+  const avBox = document.querySelector('[data-avaliacoes]');
+  if (avBox) {
+    const URL_SUPA = 'https://lbggvjebkhdcybpkxzxs.supabase.co/rest/v1/rpc/avaliacoes_portfolio';
+    const CHAVE = 'sb_publishable_uqo6nAVMS7iZsidCPNQRhg_YA9RNaYA';
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    fetch(URL_SUPA, { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: '{}' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((lista) => {
+        if (!Array.isArray(lista) || !lista.length) return;
+        const estrela = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+        avBox.querySelector('[data-avals-lista]').innerHTML = lista.map((a) => `
+          <figure class="aval">
+            <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
+            <blockquote>${esc(a.texto)}</blockquote>
+            <figcaption><b>${esc(a.nome)}</b>${a.papel ? ' · ' + esc(a.papel) : ''}${a.servico ? '<span>' + esc(a.servico) + '</span>' : ''}</figcaption>
+          </figure>`).join('');
+        avBox.hidden = false;
+      })
+      .catch(() => {});
+  }
+
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');
   if (ano) ano.textContent = new Date().getFullYear();
@@ -236,18 +258,26 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('[data-cmp]').forEach((cmp) => {
     const over = cmp.querySelector('.over');
     const handle = cmp.querySelector('.handle');
-    let arrastando = false;
     const setPos = (x) => {
       const r = cmp.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100));
+      const pct = Math.max(2, Math.min(98, ((x - r.left) / r.width) * 100));
       over.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
       handle.style.left = pct + '%';
       cmp.classList.add('touched');
     };
-    cmp.addEventListener('pointerdown', (e) => { arrastando = true; cmp.setPointerCapture(e.pointerId); setPos(e.clientX); });
-    cmp.addEventListener('pointermove', (e) => { if (arrastando) setPos(e.clientX); });
-    const soltar = (e) => { arrastando = false; try { cmp.releasePointerCapture(e.pointerId); } catch (_) {} };
-    cmp.addEventListener('pointerup', soltar);
-    cmp.addEventListener('pointercancel', soltar);
+    /* toque: só arrasta quando o dedo anda mais para o lado; para cima/baixo a página rola normal */
+    let x0 = 0, y0 = 0, modo = '';
+    cmp.addEventListener('touchstart', (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; modo = ''; }, { passive: true });
+    cmp.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      if (!modo) { const dx = Math.abs(t.clientX - x0), dy = Math.abs(t.clientY - y0); if (dx < 4 && dy < 4) return; modo = dx > dy ? 'x' : 'y'; }
+      if (modo === 'x') { e.preventDefault(); e.stopPropagation(); setPos(t.clientX); }
+    }, { passive: false });
+    cmp.addEventListener('touchend', (e) => { if (!modo) setPos(x0); modo = ''; });
+    /* mouse */
+    let arrastando = false;
+    cmp.addEventListener('mousedown', (e) => { arrastando = true; setPos(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', (e) => { if (arrastando) setPos(e.clientX); });
+    window.addEventListener('mouseup', () => { arrastando = false; });
   });
 });
