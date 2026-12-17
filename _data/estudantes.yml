@@ -219,8 +219,10 @@ secoes:
   - nome: evolução da forma
     credito: do terreno ao volume, passo a passo
     imagens:
+    - imagem: /assets/img/estudantes/diag-evolucao.webp
+      legenda: ideia inicial do partido
     - imagem: /assets/img/estudantes/diag-evolucao-prancha.webp
-      legenda: evolução da forma
+      legenda: evolução da forma na prancha
   - nome: diagrama estrutural
     credito: como o prédio se monta
     imagens:
