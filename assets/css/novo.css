@@ -554,3 +554,23 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .idx.idx-entra .stack img{animation:pop .5s var(--ease) both}
 .idx.idx-entra .stack img:nth-child(2){animation-delay:.08s}.idx.idx-entra .stack img:nth-child(3){animation-delay:.16s}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+/* contador igual ao do portfólio antigo: número serifado, "+" fino em rosé, linhas finas entre eles, sem fundo */
+.nums-row{gap:0;margin-top:26px}
+.nums-row div{background:none;border-radius:0;padding:4px 6px;position:relative}
+.nums-row div + div::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:rgba(62,77,89,.14)}
+.nums-row b{font-family:"The Seasons",serif;font-style:normal;font-weight:700;font-size:40px;letter-spacing:0;color:var(--navy-dark)}
+.nums-row b span{font-family:"Poppins",sans-serif;font-weight:300;font-size:.6em;color:var(--rose-dark);vertical-align:.45em;margin-left:2px}
+.nums-row div > span{font-size:12.5px;font-weight:600;color:var(--muted);max-width:14ch;margin:4px auto 0;line-height:1.35}
+
+/* menos fundo preenchido: blocos sem caixa, só os cartões têm fundo */
+.sec,.sec:nth-of-type(even){background:none;padding:30px 0 6px;border-radius:0}
+.sec .rail,.sec .cmp-rail,.sec .steps{margin:0 -20px;padding-left:20px;padding-right:20px;scroll-padding:0 20px}
+.sec .tile,.sec .fact,.sec .stp,.sec .soft span,.sec:nth-of-type(odd) .tile,.sec:nth-of-type(odd) .fact,.sec:nth-of-type(odd) .stp,.sec:nth-of-type(odd) .soft span,.sec:nth-of-type(even) .tile,.sec:nth-of-type(even) .fact,.sec:nth-of-type(even) .stp,.sec:nth-of-type(even) .soft span{background:var(--white)}
+.sec .card-img,.sec:nth-of-type(even) .card-img{background:var(--bg-2)}
+.sec .fit .card-img{background:#fff}
+.idx-wrap{background:none;padding:0}
+.idx-wrap .stack img{border-color:var(--bg)}
+.idx-wrap .row-go{background:var(--white)}
+.idx-wrap .switch{background:var(--bg-2)}
+@media (min-width:760px){.sec,.sec:nth-of-type(even){padding:64px 0 10px}.sec .rail,.sec .cmp-rail,.sec .steps{margin:0;padding-left:0;padding-right:0}}

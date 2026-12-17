@@ -43,9 +43,9 @@ numeros:
     sufixo: "+"
     legenda: "anos de experiência na área do design gráfico"
     curta: "anos de design"
-  - numero: 150
+  - numero: 250
     sufixo: "+"
-    legenda: "imagens no portfólio"
+    legenda: "imagens entregues"
     curta: "imagens entregues"
   - numero: 8
     sufixo: "+"
