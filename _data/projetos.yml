@@ -62,7 +62,7 @@ projetos:
     categoria: "detalhamento"
     titulo: "precisão em cada *detalhe*"
     texto: "esse detalhamento foi feito pro projeto da Daniele, especificando medidas, materiais e acabamentos de marcenaria pra evitar erros na produção."
-    texto_servico: "O detalhamento de marcenaria, serralheria, marmoraria ou outro garante que cada elemento seja executado com precisão, definindo medidas, materiais e acabamentos. Ele evita erros na produção, facilita a comunicação com os fornecedores e assegura um resultado final fiel ao projeto."
+    texto_servico: "O detalhamento de marcenaria, marmoraria, elétrica ou outro garante que cada elemento seja executado com precisão, definindo medidas, materiais e acabamentos. Ele evita erros na produção, facilita a comunicação com os fornecedores e assegura um resultado final fiel ao projeto."
     ficha:
       - rotulo: "projeto"
         valor: "Daniele Rossi"
