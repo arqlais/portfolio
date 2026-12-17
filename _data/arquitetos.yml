@@ -34,8 +34,7 @@ detalhamentos:
   arquiteto: Letícia G.
   fiz: 'projeto executivo completo: plantas, elétrica, iluminação e vistas'
   softwares:
-  - SketchUp
-  - LayOut
+  - Vectorworks
   capa: /assets/img/detalhamento/detalh-casa-01-capa.webp
 - nome: Sobrado
   credito: marcenaria e pedras · térreo
@@ -142,14 +141,15 @@ comparacoes:
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-cozinha-print.webp
   imagem_ia: /assets/img/compare/tv-cozinha-ia.webp
-- ambiente: portaria
-  credito: Residencial Terra Vitta
-  imagem_print: /assets/img/compare/tv-portaria-print.webp
-  imagem_ia: /assets/img/compare/tv-portaria-ia.webp
 - ambiente: sala de estar
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-estar-print.webp
   imagem_ia: /assets/img/compare/tv-estar-ia.webp
+book_comparacoes:
+- ambiente: portaria
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-portaria-print.webp
+  imagem_ia: /assets/img/compare/tv-portaria-ia.webp
 - ambiente: área de lazer
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-praca-print.webp
@@ -166,11 +166,14 @@ book_texto: 'combo completo feito por mim: mobiliei a casa inteira, modelei a fa
 book_nome: Residencial Terra Vitta
 book_ficha:
 - rotulo: o que eu fiz
-  valor: modelagem da fachada e do condomínio, mobiliário de toda a casa, imagens e diagramação do book
+  valor: modelagem, mobiliário, imagens e book
+  icone: lapis
 - rotulo: imagens
-  valor: 36 imagens (aqui, uma amostra)
+  valor: 36, aqui uma amostra
+  icone: fotos
 - rotulo: conteúdo
-  valor: implantação, áreas comuns, fachadas, interiores e planta humanizada
+  valor: implantação, áreas comuns, fachadas, interiores e planta
+  icone: livro
 book_imagens:
 - imagem: /assets/img/ia/terra-31.webp
   legenda: implantação

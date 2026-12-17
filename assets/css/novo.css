@@ -703,3 +703,70 @@ body.pg-sai main{transition:opacity .2s,transform .2s;opacity:0;transform:transl
 .cta-mail{display:inline-block;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.7);text-decoration:underline;text-underline-offset:3px}
 @media (min-width:760px){.cta h2{font-size:28px}.cta em{font-size:22px}}
 .foot-card{background:none;padding:14px 0 6px}.foot-social a{background:var(--white)}
+/* nada sai da tela para os lados */
+html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+main,.top,.faixa{max-width:100vw}
+
+/* botões do topo das páginas: menores e lado a lado */
+.hero-actions{display:flex;gap:8px;flex-wrap:nowrap;align-items:center}
+.hero-btn{height:42px;padding:0 16px;font-size:13px;font-weight:600;gap:7px;white-space:nowrap}
+.hero-btn svg{width:16px;height:16px}
+.hero-ghost{background:var(--white);color:var(--navy-dark);box-shadow:inset 0 0 0 1px var(--line)}
+.hero-ghost svg{width:14px;height:14px;transform:rotate(90deg)}
+/* faixa: mesmo respiro em cima e embaixo, texto centralizado na altura */
+.faixa{margin:16px -20px 0;padding:0;height:36px;display:flex;align-items:center}
+.faixa-trilho{line-height:1;display:flex;align-items:center}
+.faixa span,.faixa i{line-height:1;display:inline-flex;align-items:center}
+.intro{padding-top:16px}
+@media (min-width:760px){.faixa{margin:24px 0 0;height:40px}.intro{padding-top:24px}}
+/* legendas discretas: azul com pouca opacidade */
+.row-t small,.card figcaption span,.cmp-credit,.sec-head p{color:rgba(62,77,89,.5)}
+/* sombra dos círculos sem corte */
+.rail{padding-top:14px;padding-bottom:26px;margin-top:-10px;margin-bottom:-14px}
+
+/* slides e portfólio: cartão no formato da tela (16:9), sem cortar */
+.wide .card{flex-basis:82%;max-width:420px}
+.wide .card-img{aspect-ratio:16/9;background:#fff}
+.wide .card-img img{object-fit:contain}
+.pj-amostra{margin:12px 0 0;font-size:12px;font-style:italic;color:rgba(62,77,89,.55)}
+
+/* avaliações de clientes (só aparecem quando há aprovadas) */
+.avals{padding:34px 0 8px}
+.avals-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:12px -20px 0;padding:4px 20px 20px}
+.avals-rail::-webkit-scrollbar{display:none}
+.aval{flex:0 0 80%;max-width:340px;scroll-snap-align:start;margin:0;background:var(--white);border-radius:22px;padding:18px 18px 16px;box-shadow:0 8px 24px rgba(43,52,58,.06)}
+.aval-stars{display:flex;gap:3px;color:var(--rose)}
+.aval-stars svg{width:14px;height:14px;fill:currentColor}
+.aval blockquote{margin:10px 0 12px;font-size:14px;line-height:1.55;color:var(--text)}
+.aval figcaption{font-size:12.5px;color:rgba(62,77,89,.6)}
+.aval figcaption b{color:var(--navy-dark);font-weight:600}
+.aval figcaption span{display:block;margin-top:2px;font-style:italic}
+/* divisão clara entre uma seção e outra: linha fina com ✦ no meio */
+.sec + .sec{position:relative;margin-top:30px;padding-top:44px}
+.sec + .sec::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent)}
+.sec + .sec::after{content:"✦";position:absolute;top:-9px;left:50%;transform:translateX(-50%);padding:0 10px;background:var(--bg);color:var(--rose);font-size:11px;line-height:18px}
+.next{display:none}
+
+/* como funciona: linha do tempo com símbolos */
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;position:relative}
+.tl-i{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;position:relative;padding-bottom:20px}
+.tl-i:last-child{padding-bottom:0}
+.tl-i:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:2px;width:1.5px;background:repeating-linear-gradient(to bottom,var(--rose-light,#e1cac4) 0 4px,transparent 4px 8px)}
+.tl-ic{width:44px;height:44px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--rose-dark);box-shadow:0 6px 16px rgba(43,52,58,.06)}
+.tl-ic svg{width:19px;height:19px}
+.tl-i:last-child .tl-ic{background:var(--navy-dark);color:#fff}
+.tl-i b{display:block;font-size:15px;font-weight:600;color:var(--navy-dark);padding-top:3px}
+.tl-i span{display:block;font-size:13px;line-height:1.45;color:rgba(62,77,89,.6);margin-top:2px}
+@media (min-width:760px){.tl{grid-template-columns:repeat(4,1fr);gap:18px}.tl-i{grid-template-columns:1fr;padding:0}.tl-i:not(:last-child)::before{left:44px;right:-18px;top:21px;bottom:auto;width:auto;height:1.5px;background:repeating-linear-gradient(to right,var(--rose-light,#e1cac4) 0 4px,transparent 4px 8px)}}
+.tl-i .tl-ic{display:grid;margin:0;font-size:0}
+
+/* ficha do book: uma lista só, organizada, com símbolos */
+.ficha{list-style:none;margin:0 0 14px;padding:4px 16px;background:var(--white);border-radius:22px}
+.ficha li{display:grid;grid-template-columns:34px 92px 1fr;align-items:center;gap:10px;padding:11px 0}
+.ficha li + li{border-top:1px solid var(--line)}
+.ficha-ic{width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--rose-dark)}
+.ficha-ic svg{width:16px;height:16px}
+.ficha small{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-dark)}
+.ficha b{font-size:13px;font-weight:500;line-height:1.4;color:var(--navy-dark)}
+.sub-t{margin:6px 0 10px;font-size:13px;font-weight:500;color:var(--navy-dark)}
