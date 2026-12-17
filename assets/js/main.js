@@ -1,3 +1,13 @@
+/* ao recarregar, volta exatamente de onde a pessoa parou */
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (_) {}
+const chaveRolagem = 'rolagem:' + location.pathname;
+window.addEventListener('pagehide', () => { try { sessionStorage.setItem(chaveRolagem, String(window.scrollY)); } catch (_) {} });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { sessionStorage.setItem(chaveRolagem, String(window.scrollY)); } catch (_) {} } });
+let tRol; window.addEventListener('scroll', () => { clearTimeout(tRol); tRol = setTimeout(() => { try { sessionStorage.setItem(chaveRolagem, String(window.scrollY)); } catch (_) {} }, 200); }, { passive: true });
+window.addEventListener('load', () => {
+  let y = 0; try { y = parseInt(sessionStorage.getItem(chaveRolagem) || '0', 10); } catch (_) {}
+  if (y > 0 && !location.hash) { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 250); }
+});
 document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Troca de página suave (quando o navegador não faz sozinho) ---------- */
   const nativo = 'onpagereveal' in window;
