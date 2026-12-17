@@ -14,9 +14,11 @@
     <!-- ============ APRESENTAÇÃO ============ -->
     <section class="intro">
       <div class="intro-photo"><img src="{{ inicio.foto | relative_url }}"{% include enquadramento.html e=inicio.foto_enquadramento %} alt="{{ inicio.foto_alt | escape }}" fetchpriority="high" decoding="async"></div>
-      <div>
+      <div class="intro-name">
         <p class="hi">{{ inicio.saudacao | escape }}</p>
         <h1>{% include destaque.html texto=inicio.titulo %}</h1>
+      </div>
+      <div class="intro-txt">
         <p class="lead">{{ inicio.texto | escape }}</p>
         <div class="tags">{% for item in inicio.faixa_rolante limit:4 %}<span>{{ item | escape }}</span>{% endfor %}</div>
       </div>

@@ -389,3 +389,20 @@ body{padding-bottom:84px}
   .top-cta span{display:none}
   .top-cta svg{width:19px;height:19px}
 }
+
+/* apresentação: foto ao lado do nome */
+.intro{display:grid;grid-template-columns:40% 1fr;grid-template-areas:"foto nome" "txt txt";gap:16px 18px;align-items:center;text-align:left;padding:10px 0 4px}
+.intro-photo{grid-area:foto;width:100%;margin:0;aspect-ratio:4/5}
+.intro-name{grid-area:nome}
+.intro-name h1{font-size:30px;margin:6px 0 0}
+.intro .hi{font-size:24px}
+.intro-txt{grid-area:txt}
+.intro .lead{margin:0 0 12px;font-size:14px;max-width:none}
+.intro .tags{justify-content:flex-start}
+@media (min-width:760px){
+  .intro{grid-template-columns:300px 1fr;grid-template-areas:"foto nome" "foto txt";gap:10px 48px;align-content:center;padding:40px 0 10px}
+  .intro-name{align-self:end}
+  .intro-txt{align-self:start}
+  .intro-name h1{font-size:52px}
+  .intro .lead{font-size:16px;max-width:46ch}
+}
