@@ -172,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Índice do início: arquiteto ou estudante ---------- */
   $$('[data-idx]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-idx]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    const sw = b.closest('.switch'); if (sw) sw.classList.toggle('is-est', b.dataset.idx === 'est');
     $$('[data-idx-list]').forEach((l) => { l.hidden = l.dataset.idxList !== b.dataset.idx; });
   }));
 

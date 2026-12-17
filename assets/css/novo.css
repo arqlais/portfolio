@@ -483,3 +483,52 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .foot-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .foot-nav a{padding:8px 14px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:500;color:var(--navy)}
 .foot-card small{font-size:12px;color:var(--muted)}
+
+/* rodapé enxuto */
+.foot-card{padding:22px 20px 18px;gap:12px}
+.foot-social a{width:40px;height:40px}
+.foot-social svg{width:18px;height:18px}
+
+/* blocos com fundo preenchido e cantos arredondados */
+.sec{background:var(--white);border-radius:32px;padding:24px 18px 20px;margin-top:14px}
+.sec:nth-of-type(even){background:var(--rose-tint)}
+.sec .rail,.sec .cmp-rail,.sec .steps{margin:0 -18px;padding-left:18px;padding-right:18px;scroll-padding:0 18px}
+.sec:nth-of-type(even) .tile,.sec:nth-of-type(even) .fact,.sec:nth-of-type(even) .stp,.sec:nth-of-type(even) .soft span{background:var(--white)}
+.sec:nth-of-type(odd) .tile,.sec:nth-of-type(odd) .fact,.sec:nth-of-type(odd) .stp,.sec:nth-of-type(odd) .soft span{background:var(--bg)}
+.sec .card-img{background:var(--bg)}
+.sec:nth-of-type(even) .card-img{background:var(--white)}
+.idx-wrap{background:var(--white);border-radius:32px;padding:14px 16px 6px}
+.idx-wrap .stack img{border-color:var(--white)}
+.idx-wrap .row-go{background:var(--bg)}
+.cta{margin-top:14px}
+@media (min-width:760px){
+  .sec{padding:44px 40px 36px}
+  .sec .rail,.sec .cmp-rail,.sec .steps{margin:0;padding-left:0;padding-right:0}
+  .idx-wrap{padding:20px 28px 10px}
+}
+
+/* interação: respostas ao toque e chave que desliza */
+.switch{position:relative;isolation:isolate}
+.switch::before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--white);box-shadow:0 2px 10px rgba(62,77,89,.1);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.switch.is-est::before{transform:translateX(100%)}
+.switch button,.switch button.on{background:none;box-shadow:none;transition:color .3s}
+.idx-wrap .switch{background:var(--bg)}
+.row{transition:transform .2s var(--ease),background .2s;border-radius:18px}
+.row:active{transform:scale(.98);background:var(--bg)}
+.row-go{transition:transform .25s var(--ease),background .25s,color .25s}
+.row:hover .row-go,.row:active .row-go{transform:translateX(3px);background:var(--navy-dark);color:#fff}
+.stack img{transition:transform .35s var(--ease)}
+.row:hover .stack img:nth-child(1){transform:translateX(-4px) rotate(-3deg)}
+.row:hover .stack img:nth-child(3){transform:translateX(4px) rotate(3deg)}
+.idx .row{animation:entra .5s var(--ease) both}
+.idx .row:nth-child(2){animation-delay:.05s}.idx .row:nth-child(3){animation-delay:.1s}.idx .row:nth-child(4){animation-delay:.15s}.idx .row:nth-child(5){animation-delay:.2s}.idx .row:nth-child(6){animation-delay:.25s}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{transition:transform .2s var(--ease)}
+.card:active{transform:scale(.97)}
+.pill,.guide a,.tabbar a,.foot-social a,.top-cta{transition:transform .18s var(--ease),background .25s,color .25s}
+.pill:active,.guide a:active,.tabbar a:active,.foot-social a:active,.top-cta:active{transform:scale(.94)}
+.intro-photo{animation:foto .9s var(--ease) both}
+.intro-name{animation:entra .7s .15s var(--ease) both}
+@keyframes foto{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.idx-wrap .stack.is-fit img{border-color:var(--bg);padding:4px}
