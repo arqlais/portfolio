@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       imagens = $$('img', tpl).map((i) => ({ src: i.dataset.src, alt: i.alt }));
       titulo.textContent = info.dataset.nome;
       meta.innerHTML = info.innerHTML;
-      palco.innerHTML = imagens.map((im, i) => `<div class="pj-slide"><span class="wm-box"><img src="${im.src}" alt="${im.alt}" ${i > 1 ? 'loading="lazy"' : ''}><i class="wm">lais3d.com.br</i><i class="wm-c">laís 3d</i></span></div>`).join('');
+      palco.innerHTML = imagens.map((im, i) => `<div class="pj-slide"><span class="wm-box"><img src="${im.src}" alt="${im.alt}" ${i > 1 ? 'loading="lazy"' : ''}><i class="wm">lais3d.com.br · @lais_3d</i><i class="wm-c">laís 3d</i></span></div>`).join('');
       miniaturas.innerHTML = imagens.length > 1 ? imagens.map((im, i) => `<button aria-label="imagem ${i + 1}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('') : '';
       miniaturas.hidden = imagens.length < 2;
       $$('button', miniaturas).forEach((b, i) => b.addEventListener('click', () => ir(i)));
