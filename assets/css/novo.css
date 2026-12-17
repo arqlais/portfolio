@@ -894,3 +894,8 @@ main,.top,.faixa{max-width:100vw}
 .tabbar a.wa::after{animation-name:anel2}
 .top-cta::before{inset:-4px!important}
 ::view-transition-group(menu){overflow:visible}
+/* imagem ampliada e folha: sempre no tamanho máximo que cabe na tela */
+.lightbox .wm-box{max-width:96vw}
+.lightbox img{max-width:min(96vw,1400px)!important;max-height:80vh!important;width:auto;height:auto}
+.pj-slide img{max-width:calc(100vw - 32px)!important}
+@media (min-width:760px){.pj-slide img{max-width:calc(100vw - 64px)!important}}
