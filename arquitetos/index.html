@@ -18,9 +18,6 @@ permalink: /arquitetos/
         <span class="eyebrow">{{ aq.chamada | escape }}</span>
         <h1>{% include destaque.html texto=aq.titulo %}</h1>
         <p>{{ aq.texto | escape }}</p>
-        <div class="chips">
-          {%- for e in aq.etiquetas %}<span class="chip">{{ e | escape }}</span>{% endfor %}
-        </div>
         <div class="hero-cta">
           <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{{ aq.botao | escape }} {% include icone.html nome="seta" %}</a>
           <a href="#ia" class="btn btn-ghost">ver trabalhos</a>
@@ -47,6 +44,10 @@ permalink: /arquitetos/
         {%- endfor %}
       </div>
       {% include comparar.html lista=aq.comparacoes %}
+      <div class="work-next reveal">
+        <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ aq.ia_botao | escape }}</a>
+        <a class="work-skip" href="#book">próximo: book de vendas ↓</a>
+      </div>
     </div>
   </section>
 
@@ -86,6 +87,10 @@ permalink: /arquitetos/
         </figure>
         {%- endif %}
       </div>
+      <div class="work-next reveal">
+        <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="btn btn-primary">{% include icone.html nome="whatsapp" %} {{ aq.book_botao | escape }}</a>
+        <a class="work-skip" href="#servicos">próximo: serviços ↓</a>
+      </div>
     </div>
   </section>
 
@@ -96,7 +101,6 @@ permalink: /arquitetos/
       <div class="section-head reveal">
         <span class="eyebrow">{{ sv.chamada | escape }}</span>
         <h2>{% include destaque.html texto=sv.titulo %}</h2>
-        <p>{{ sv.texto | escape }}</p>
       </div>
       <div class="services-grid reveal-stagger">
         {%- for s in sv.servicos %}
@@ -117,7 +121,6 @@ permalink: /arquitetos/
       <div class="section-head reveal">
         <span class="eyebrow">{{ pj.chamada | escape }}</span>
         <h2>{% include destaque.html texto=pj.titulo %}</h2>
-        <p>{{ pj.texto | escape }}</p>
       </div>
       {% for c in pj.projetos %}
       <div class="case reveal">
@@ -128,7 +131,7 @@ permalink: /arquitetos/
         <div class="case-body">
           <span class="eyebrow">{{ c.categoria | escape }}</span>
           <h3>{% include destaque.html texto=c.titulo %}</h3>
-          <p class="desc">{{ c.texto | escape }}</p>
+          <p class="desc clamp">{{ c.texto | escape }}</p>
           <div class="case-meta">
             {%- for f in c.ficha %}
             <div><div class="k">{{ f.rotulo | escape }}</div><div class="v">{{ f.valor | escape }}</div></div>
@@ -147,7 +150,6 @@ permalink: /arquitetos/
       <div class="section-head reveal">
         <span class="eyebrow">{{ pf.chamada | escape }}</span>
         <h2>{% include destaque.html texto=pf.titulo %}</h2>
-        <p>{{ pf.texto | escape }}</p>
       </div>
       <div class="filters reveal" data-filtros="galeria">
         <button class="filter-btn active" data-filter="all">todos</button>
@@ -171,12 +173,11 @@ permalink: /arquitetos/
 
   <!-- ============ COMO FUNCIONA ============ -->
   {%- assign cf = site.data.como_funciona %}
-  <section id="como-funciona" class="how">
+  <section id="como-funciona" class="how how-mini">
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">{{ cf.chamada | escape }}</span>
         <h2>{% include destaque.html texto=cf.titulo %}</h2>
-        <p>{{ cf.texto | escape }}</p>
       </div>
       <div class="how-grid reveal-stagger">
         {%- for e in cf.etapas %}
@@ -197,7 +198,6 @@ permalink: /arquitetos/
       <div class="section-head reveal">
         <span class="eyebrow">{{ sv.softwares_chamada | escape }}</span>
         <h2>{% include destaque.html texto=sv.softwares_titulo %}</h2>
-        <p>{{ sv.softwares_texto | escape }}</p>
       </div>
       <div class="tools-grid reveal-stagger">
         {%- for t in sv.softwares %}<span class="tool-chip">{{ t | escape }}</span>{% endfor %}
