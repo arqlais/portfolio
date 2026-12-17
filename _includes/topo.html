@@ -36,13 +36,13 @@
       <a href="{{ '/arquitetos/' | relative_url }}"{% if include.pagina == 'arquitetos' %} class="on"{% endif %}>arquitetos</a>
       <a href="{{ '/estudantes/' | relative_url }}"{% if include.pagina == 'estudantes' %} class="on"{% endif %}>estudantes</a>
     </nav>
-    <a href="{{ wa }}" target="_blank" rel="noopener" class="pill pill-dark">{% include icone.html nome="whatsapp" %}orçamento</a>
+    <a href="{{ wa }}" target="_blank" rel="noopener" class="pill pill-dark top-cta">{% include icone.html nome="whatsapp" %}<span>orçamento</span></a>
   </div>
 </header>
 
 <nav class="tabbar glass" aria-label="menu">
-  <a href="{{ '/' | relative_url }}"{% if include.pagina == 'inicio' %} class="on"{% endif %}>{% include icone.html nome="casa" %}início</a>
-  <a href="{{ '/arquitetos/' | relative_url }}"{% if include.pagina == 'arquitetos' %} class="on"{% endif %}>{% include icone.html nome="regua" %}arquitetos</a>
-  <a href="{{ '/estudantes/' | relative_url }}"{% if include.pagina == 'estudantes' %} class="on"{% endif %}>{% include icone.html nome="formatura" %}estudantes</a>
-  <a href="{{ wa }}" target="_blank" rel="noopener" class="wa">{% include icone.html nome="whatsapp" %}whatsapp</a>
+  <a href="{{ '/' | relative_url }}"{% if include.pagina == 'inicio' %} class="on"{% endif %}>{% include icone.html nome="casa" %}<span>início</span></a>
+  <a href="{{ '/arquitetos/' | relative_url }}"{% if include.pagina == 'arquitetos' %} class="on"{% endif %}>{% include icone.html nome="regua" %}<span>arquitetos</span></a>
+  <a href="{{ '/estudantes/' | relative_url }}"{% if include.pagina == 'estudantes' %} class="on"{% endif %}>{% include icone.html nome="formatura" %}<span>estudantes</span></a>
+  <a href="{{ wa }}" target="_blank" rel="noopener" class="wa">{% include icone.html nome="whatsapp" %}<span>whatsapp</span></a>
 </nav>
