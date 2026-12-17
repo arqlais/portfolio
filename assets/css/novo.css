@@ -579,3 +579,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .logo .logo-dot{font-style:normal;font-weight:400;color:var(--rose-dark);margin:0 1px}
 .logo{gap:4px;align-items:baseline}
 .nums-row b{font-size:28px}.nums-row div > span{font-size:12px}.nums-row{margin-top:20px}@media (min-width:760px){.nums-row b{font-size:36px}}
+/* menos negrito: títulos em peso médio, o resto normal */
+h1,h2{font-weight:600}
+.intro-name h1{font-weight:600}
+.row-t b,.card b,.tile b,.stp b,.fact b,.pj-title,.door-txt b,.cmp-cap,.sub,.sub-t,.badge b,.pj-meta dd{font-weight:500}
+.switch button,.pill,.guide a,.tabbar a,.foot-nav a,.next,.next span,.tags span,.soft span{font-weight:500}
+.nums-row div > span,.cmp-credit,.card figcaption span,.row-t small{font-weight:400}
+.sec-head .step,.eyebrow,.pj-meta dt,.fact small{font-weight:500}
+.nums-row b{font-weight:400}
