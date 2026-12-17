@@ -48,21 +48,51 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/canoas-07-c.webp
       legenda: topografia
-  - nome: Tatuapé
-    credito: gabarito de altura
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-02-c.webp
-      legenda: gabarito de altura
-  - nome: Mogi das Cruzes
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/mogi-01-c.webp
-      legenda: uso e ocupação do solo
   - nome: Santana de Parnaíba
     credito: zoneamento
     imagens:
     - imagem: /assets/img/estudantes/santana-01-c.webp
       legenda: zoneamento
+  - nome: Pituba
+    credito: gabarito
+    imagens:
+    - imagem: /assets/img/estudantes/salvador-02-c.webp
+      legenda: gabarito
+  - nome: Tatuapé
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/estudantes/tatuape-01-c.webp
+      legenda: uso e ocupação do solo
+  - nome: Mogi das Cruzes
+    credito: uso e ocupação do solo
+    imagens:
+    - imagem: /assets/img/estudantes/mogi-01-c.webp
+      legenda: uso e ocupação do solo
+  - nome: Sapopemba
+    credito: cheios e vazios
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-2-c.webp
+      legenda: cheios e vazios
+  - nome: Santana de Parnaíba
+    credito: estudo solar e ventilação
+    imagens:
+    - imagem: /assets/img/estudantes/santana-08-c.webp
+      legenda: estudo solar e ventilação
+  - nome: Tatuapé
+    credito: gabarito de altura
+    imagens:
+    - imagem: /assets/img/estudantes/tatuape-02-c.webp
+      legenda: gabarito de altura
+  - nome: Canoas
+    credito: uso do solo
+    imagens:
+    - imagem: /assets/img/estudantes/canoas-04-c.webp
+      legenda: uso do solo
+  - nome: Parambu
+    credito: vegetação
+    imagens:
+    - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
+      legenda: vegetação
   - nome: Sapopemba
     credito: mobilidade urbana
     imagens:
@@ -73,26 +103,6 @@ secoes:
     imagens:
     - imagem: /assets/img/projetos/mapa-campinas-01-c.webp
       legenda: uso e ocupação do solo
-  - nome: Sapopemba
-    credito: cheios e vazios
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-2-c.webp
-      legenda: cheios e vazios
-  - nome: Canoas
-    credito: uso do solo
-    imagens:
-    - imagem: /assets/img/estudantes/canoas-04-c.webp
-      legenda: uso do solo
-  - nome: Santana de Parnaíba
-    credito: estudo solar e ventilação
-    imagens:
-    - imagem: /assets/img/estudantes/santana-08-c.webp
-      legenda: estudo solar e ventilação
-  - nome: Parambu
-    credito: vegetação
-    imagens:
-    - imagem: /assets/img/projetos/mapa-ceara-04-c.webp
-      legenda: vegetação
   - nome: Pituba
     credito: topografia
     imagens:
@@ -108,26 +118,16 @@ secoes:
     imagens:
     - imagem: /assets/img/estudantes/mogi-04-c.webp
       legenda: estudo solar e ventilação
-  - nome: Pituba
-    credito: gabarito
-    imagens:
-    - imagem: /assets/img/estudantes/salvador-02-c.webp
-      legenda: gabarito
-  - nome: Tatuapé
-    credito: uso e ocupação do solo
-    imagens:
-    - imagem: /assets/img/estudantes/tatuape-01-c.webp
-      legenda: uso e ocupação do solo
-  - nome: Sapopemba
-    credito: áreas verdes
-    imagens:
-    - imagem: /assets/img/estudantes/aurora-4-c.webp
-      legenda: áreas verdes
   - nome: Canoas
     credito: hierarquia viária
     imagens:
     - imagem: /assets/img/estudantes/canoas-02-c.webp
       legenda: hierarquia viária
+  - nome: Sapopemba
+    credito: áreas verdes
+    imagens:
+    - imagem: /assets/img/estudantes/aurora-4-c.webp
+      legenda: áreas verdes
   - nome: Santana de Parnaíba
     credito: cheios e vazios
     imagens:
