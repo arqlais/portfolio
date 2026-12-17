@@ -2,36 +2,42 @@ chamada: o que eu faço
 titulo: serviços
 texto: do modelo 3D à entrega final — cada etapa pensada pra comunicar o projeto com clareza e ajudar a vender.
 servicos:
-  - icone: imagem
-    titulo: render com IA
-    texto: imagens realistas a partir do print do seu modelo, internas, externas e aéreas, fiéis ao projeto.
-  - icone: maleta
-    titulo: book de vendas
-    texto: o conjunto de imagens pra lançar um empreendimento — implantação, áreas comuns, fachadas e decorados.
-  - icone: prancha
-    titulo: planta humanizada
-    texto: plantas e implantações humanizadas, fáceis de entender pro cliente final.
-  - icone: cubo
-    titulo: modelagem 3d
-    texto: o projeto ganha forma em 3D — visualize os espaços antes da obra.
-  - icone: lapis
-    titulo: detalhamento
-    texto: marcenaria, marmoraria e serralheria com medidas, materiais e acabamentos definidos pra obra.
-  - icone: prancheta
-    titulo: projeto executivo
-    texto: detalhamentos técnicos organizados, prontos pra execução.
+- icone: lapis
+  titulo: detalhamento
+  texto: marcenaria, marmoraria e serralheria com medidas, materiais e acabamentos definidos pra obra.
+  curto: marcenaria, marmoraria e serralheria cotadas pra obra.
+- icone: prancheta
+  titulo: projeto executivo
+  texto: detalhamentos técnicos organizados, prontos pra execução.
+  curto: plantas, elétrica, hidráulica e iluminação prontas pra executar.
+- icone: imagem
+  titulo: render com IA
+  texto: imagens realistas a partir do print do seu modelo, internas, externas e aéreas, fiéis ao projeto.
+  curto: internas, externas e aéreas, fiéis ao seu projeto.
+- icone: maleta
+  titulo: book de vendas
+  texto: o conjunto de imagens pra lançar um empreendimento — implantação, áreas comuns, fachadas e decorados.
+  curto: todas as imagens pra lançar um empreendimento.
+- icone: prancha
+  titulo: planta humanizada
+  texto: plantas e implantações humanizadas, fáceis de entender pro cliente final.
+  curto: plantas e implantações fáceis de entender.
+- icone: cubo
+  titulo: modelagem 3d
+  texto: o projeto ganha forma em 3D — visualize os espaços antes da obra.
+  curto: seu projeto em 3D antes da obra.
 botao: quero um orçamento personalizado
 mensagem_whatsapp: Olá! Quero um orçamento personalizado.
 softwares_chamada: bastidores
 softwares_titulo: softwares que *utilizo*
 softwares_texto: domino essas ferramentas pra cobrir qualquer etapa do seu projeto — veja o que dá pra terceirizar comigo.
 softwares:
-  - AutoCAD
-  - SketchUp
-  - Layout
-  - Vectorworks
-  - Illustrator
-  - Photoshop
-  - V-Ray
-  - Canva
-  - IA
+- AutoCAD
+- SketchUp
+- Layout
+- Vectorworks
+- Illustrator
+- Photoshop
+- V-Ray
+- Canva
+- IA

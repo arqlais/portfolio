@@ -14,7 +14,7 @@ etiquetas:
 - planta humanizada
 - modelagem 3D
 detalh_chamada: detalhamento e projeto executivo
-detalh_titulo: do layout à *marcenaria*
+detalh_titulo: executivo e *detalhamento*
 detalh_texto: plantas, elétrica, iluminação, paginação, vistas e marcenaria cotada peça por peça. toque pra ver as pranchas.
 detalh_botao: quero orçamento de detalhamento
 detalhamentos:
@@ -322,3 +322,80 @@ projetos:
   softwares:
   - SketchUp
   - Magnific (IA)
+
+vray_chamada: render com V-Ray
+vray_titulo: fotorrealismo em *V-Ray*
+vray_texto: antes da IA, tudo era modelado e renderizado em V-Ray, com luz, materiais e pós-produção feitos à mão.
+vray_projetos:
+- nome: Projeto autoral
+  credito: residencial
+  imagens:
+  - imagem: /assets/img/gallery/g11.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g12.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g13.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g15.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g17.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g18.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g19.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g20.jpg
+    legenda: ''
+  fiz: modelagem 3D, materiais, iluminação, render em V-Ray e pós-produção
+  softwares:
+  - SketchUp
+  - V-Ray
+  - Photoshop
+- nome: Interiores residenciais
+  credito: escritório Barlô Arquitetura
+  imagens:
+  - imagem: /assets/img/gallery/g01.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g02.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g04.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g05.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g06.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g07.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g08.jpg
+    legenda: ''
+  fiz: modelagem 3D, materiais, iluminação, render em V-Ray e pós-produção
+  softwares:
+  - SketchUp
+  - V-Ray
+  - Photoshop
+- nome: Apartamento
+  arquiteto: Marla R.
+  imagens:
+  - imagem: /assets/img/gallery/g27.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g28.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g29.jpg
+    legenda: ''
+  fiz: modelagem 3D, materiais, iluminação, render em V-Ray e pós-produção
+  softwares:
+  - SketchUp
+  - V-Ray
+  - Photoshop
+- nome: Casa
+  arquiteto: Lucas O.
+  imagens:
+  - imagem: /assets/img/gallery/g09.jpg
+    legenda: ''
+  - imagem: /assets/img/gallery/g10.jpg
+    legenda: ''
+  fiz: modelagem 3D, materiais, iluminação, render em V-Ray e pós-produção
+  softwares:
+  - SketchUp
+  - V-Ray
+  - Photoshop
