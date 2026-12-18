@@ -6,17 +6,8 @@
 {%- capture wa -%}https://api.whatsapp.com/send?phone={{ g.whatsapp_numero }}{%- endcapture -%}
 {%- assign titulo_aba = include.titulo | default: g.titulo_pagina -%}
 {%- assign descricao_aba = include.descricao | default: g.descricao_pagina -%}
-{%- assign pag = include.pagina | default: 'inicio' -%}
-{%- if pag == 'arquitetos' -%}
-  {%- assign og_titulo = 'Laís 3D · você projeta, eu produzo' -%}
-  {%- assign og_desc = 'Detalhamento, projeto executivo, render com IA e book de vendas para arquitetos, escritórios e construtoras.' -%}
-{%- elsif pag == 'estudantes' -%}
-  {%- assign og_titulo = 'Laís 3D · seu TCC com cara de profissional' -%}
-  {%- assign og_desc = 'Mapas urbanos, pranchas, diagramas, slides e renders para o TCC de arquitetura.' -%}
-{%- else -%}
-  {%- assign og_titulo = 'Laís 3D · do detalhamento ao render' -%}
-  {%- assign og_desc = 'Detalhamento, projeto executivo, render com IA e modelagem 3D para arquitetos. Mapas, pranchas e slides para TCC.' -%}
-{%- endif -%}
+{%- assign og_titulo = 'Laís 3D · detalhamento, render e TCC de arquitetura' -%}
+{%- assign og_desc = 'Detalhamento, projeto executivo, render com IA e modelagem 3D para arquitetos. Mapas, pranchas e slides para estudantes.' -%}
 {%- if include.pagina == 'inicio' %}{% assign base = '' %}{% else %}{% assign base = '/' %}{% endif -%}
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -35,7 +26,7 @@
 <meta property="og:title" content="{{ og_titulo | escape }}">
 <meta property="og:description" content="{{ og_desc | escape }}">
 <meta property="og:url" content="https://www.lais3d.com.br{{ page.url | replace: 'index.html','' }}">
-<meta property="og:image" content="https://www.lais3d.com.br/assets/img/compartilhar/{{ pag }}.jpg?v=2">
+<meta property="og:image" content="https://www.lais3d.com.br/assets/img/compartilhar/geral.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
