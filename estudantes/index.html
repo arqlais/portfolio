@@ -20,6 +20,7 @@ permalink: /estudantes/
           <a href="#mapas" class="pill hero-btn hero-ghost">ver trabalhos {% include icone.html nome="seta2" %}</a>
         </div>
       </div>
+      {%- if est.imagem %}<figure class="hero-art hero-circulo"><img src="{{ est.imagem | relative_url }}"{% include enquadramento.html e=est.imagem_enquadramento %} alt="{{ est.imagem_alt | escape }}" decoding="async"></figure>{% endif %}
     </section>
   </div>
 

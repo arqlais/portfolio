@@ -23,6 +23,7 @@ permalink: /arquitetos/
           <a href="#detalhamento" class="pill hero-btn hero-ghost">ver trabalhos {% include icone.html nome="seta2" %}</a>
         </div>
       </div>
+      {%- if aq.imagem %}<figure class="hero-art hero-arco"><img src="{{ aq.imagem | relative_url }}"{% include enquadramento.html e=aq.imagem_enquadramento %} alt="{{ aq.imagem_alt | escape }}" decoding="async"></figure>{% endif %}
     </section>
   </div>
 
