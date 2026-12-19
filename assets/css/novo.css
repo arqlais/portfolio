@@ -1094,3 +1094,13 @@ main,.top,.faixa{max-width:100vw}
 .rail-btn{display:none!important}
 .rail:not(.round){cursor:grab}
 .rail.pegando{cursor:grabbing;-webkit-user-select:none;user-select:none}
+
+/* trilhos passam um por vez: sem ímã enquanto arrasta, e o JS centraliza */
+.rail.pegando,.sec .rail.pegando,#slides .rail.pegando{scroll-snap-type:none!important;scroll-behavior:auto!important}
+.rail.round .card-img{transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+/* pranchas: folhas uma do lado da outra, numa fileira só */
+@media (min-width:760px){
+  #pranchas .rail{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;gap:34px!important;padding:12px 6px 34px!important;margin:0 -6px!important}
+  #pranchas .rail .card{flex:0 0 300px!important;width:300px!important}
+  #pranchas .rail::after{content:"";flex:0 0 1px}
+}
