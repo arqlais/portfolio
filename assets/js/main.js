@@ -84,118 +84,126 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- Trilhos sem setas: arrasta com o mouse e gira com a rodinha ---------- */
+  /* ---------- Trilhos: um de cada vez, sozinhos; dedo, mouse ou rodinha ---------- */
   $$('.rail').forEach((trilho) => {
-    trilho.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* trackpad já rola de lado */
-      const max = trilho.scrollWidth - trilho.clientWidth;
-      if (max < 4) return;
-      const d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
-      if ((d > 0 && trilho.scrollLeft >= max - 1) || (d < 0 && trilho.scrollLeft <= 0)) return; /* no fim, a página segue */
-      e.preventDefault();
-      trilho.scrollLeft += d;
-    }, { passive: false });
-    if (trilho.classList.contains('round')) return;
-    $$('img', trilho).forEach((im) => { im.draggable = false; });
-    let x0 = 0, s0 = 0, pegando = false, moveu = false, snap = '';
-    trilho.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      pegando = true; moveu = false; x0 = e.clientX; s0 = trilho.scrollLeft;
-    });
-    window.addEventListener('pointermove', (e) => {
-      if (!pegando) return;
-      const dx = e.clientX - x0;
-      if (!moveu && Math.abs(dx) > 5) { moveu = true; snap = trilho.style.scrollSnapType; trilho.style.scrollSnapType = 'none'; trilho.classList.add('pegando'); }
-      if (moveu) trilho.scrollLeft = s0 - dx;
-    });
-    window.addEventListener('pointerup', () => {
-      if (!pegando) return;
-      pegando = false; trilho.classList.remove('pegando');
-      if (moveu) { const sl = trilho.scrollLeft; trilho.style.scrollSnapType = snap; trilho.scrollLeft = sl; }
-    });
-    trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
-  });
-
-  /* ---------- Mapas redondos: giram sozinhos, o do centro cresce, arrasta com dedo ou mouse ---------- */
-  $$('.rail.round').forEach((trilho) => {
+    const redondo = trilho.classList.contains('round');
     const pe = trilho.nextElementSibling;
     if (pe && pe.classList.contains('rail-foot')) pe.classList.add('auto');
     const originais = $$('.card', trilho);
-    if (originais.length < 3) return;
+    if (!originais.length) return;
     $$('img', trilho).forEach((im) => { im.draggable = false; });
-    const copiar = () => originais.forEach((c) => {
-      const k = c.cloneNode(true);
-      k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
-      k.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.draggable = false; });
-      trilho.appendChild(k);
-    });
-    copiar();
+
+    /* mapas: cópias para girar sem fim */
     let volta = 0;
-    const medir = () => {
+    if (redondo && originais.length >= 3) {
+      const copiar = () => originais.forEach((c) => {
+        const k = c.cloneNode(true);
+        k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
+        k.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.draggable = false; });
+        trilho.appendChild(k);
+      });
+      copiar();
       volta = trilho.children[originais.length].offsetLeft - originais[0].offsetLeft;
       while (trilho.children.length / originais.length < 2 + trilho.clientWidth / volta) copiar();
-    };
-    medir();
+    }
     const cards = () => $$('.card', trilho);
-    trilho.scrollLeft = volta;
-    let pos = trilho.scrollLeft, parado = 0, visivel = false, antes = 0;
-    const calmoSO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const segurar = (ms) => { parado = Math.max(parado, performance.now() + ms); };
-    const dar = () => {
+    const centro = redondo || trilho.closest('#slides');
+    const alvo = (c) => {
+      const tr = trilho.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(trilho).paddingLeft) || 0;
+      return trilho.scrollLeft + (cr.left - tr.left) - (centro ? (tr.width - cr.width) / 2 : pad);
+    };
+    const atual = () => {
+      let m = 0, dm = Infinity;
+      cards().forEach((c, i) => { const d = Math.abs(alvo(c) - trilho.scrollLeft); if (d < dm) { dm = d; m = i; } });
+      return m;
+    };
+    const desvirar = () => {
+      if (!volta) return;
       const sl = trilho.scrollLeft;
       if (sl < volta * 0.5) trilho.scrollLeft = sl + volta;
       else if (sl > volta * 1.5) trilho.scrollLeft = sl - volta;
     };
+    const ir = (i, suave = true) => {
+      const lista = cards();
+      const c = lista[Math.max(0, Math.min(lista.length - 1, i))];
+      trilho.scrollTo({ left: Math.max(0, alvo(c)), behavior: suave ? 'smooth' : 'auto' });
+    };
+
+    /* zoom no mapa do centro */
     const zoom = () => {
+      if (!redondo) return;
       const r = trilho.getBoundingClientRect(), meio = r.left + r.width / 2;
       cards().forEach((c) => {
-        const b = c.getBoundingClientRect();
-        if (b.right < r.left - 60 || b.left > r.right + 60) return;
-        const d = Math.abs(b.left + b.width / 2 - meio) / (b.width * 1.15);
+        const bx = c.getBoundingClientRect();
+        if (bx.right < r.left - 60 || bx.left > r.right + 60) return;
+        const d = Math.abs(bx.left + bx.width / 2 - meio) / (bx.width * 1.15);
         c.style.setProperty('--z', (1 + (window.innerWidth < 760 ? 0.18 : 0.22) * Math.max(0, 1 - d * d)).toFixed(3));
       });
     };
-    trilho.addEventListener('scroll', () => { dar(); zoom(); }, { passive: true });
-    window.addEventListener('resize', () => { medir(); zoom(); });
-    ['touchstart', 'wheel'].forEach((ev) => trilho.addEventListener(ev, () => segurar(2600), { passive: true }));
-    trilho.addEventListener('mouseenter', () => { trilho.dataset.sobre = '1'; });
-    trilho.addEventListener('mouseleave', () => { delete trilho.dataset.sobre; segurar(600); });
+    let tFim;
+    trilho.addEventListener('scroll', () => { zoom(); clearTimeout(tFim); tFim = setTimeout(desvirar, 160); }, { passive: true });
+    if (volta) { trilho.scrollLeft = alvo(cards()[originais.length]); }
+    zoom();
+
+    /* pausa quando a pessoa mexe */
+    let parado = 0;
+    const segurar = (ms) => { parado = Math.max(parado, Date.now() + ms); };
+    trilho.addEventListener('touchstart', () => segurar(6000), { passive: true });
+
+    /* rodinha do mouse: um cartão por vez */
+    let tRoda = 0;
+    trilho.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { segurar(6000); return; }
+      const max = trilho.scrollWidth - trilho.clientWidth;
+      if (max < 4) return;
+      const d = e.deltaY;
+      if (!volta && ((d > 0 && trilho.scrollLeft >= max - 2) || (d < 0 && trilho.scrollLeft <= 2))) return;
+      e.preventDefault();
+      segurar(6000);
+      if (Date.now() - tRoda < 420 || Math.abs(d) < 2) return;
+      tRoda = Date.now();
+      desvirar();
+      ir(atual() + (d > 0 ? 1 : -1));
+    }, { passive: false });
+
     /* arrastar com o mouse */
-    let x0 = 0, s0 = 0, pegando = false, moveu = false;
+    let x0 = 0, s0 = 0, t0 = 0, pegando = false, moveu = false;
     trilho.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      pegando = true; moveu = false; x0 = e.clientX; s0 = trilho.scrollLeft;
-      trilho.classList.add('pegando');
+      pegando = true; moveu = false; x0 = e.clientX; s0 = trilho.scrollLeft; t0 = Date.now();
     });
     window.addEventListener('pointermove', (e) => {
       if (!pegando) return;
       const dx = e.clientX - x0;
-      if (Math.abs(dx) > 5) moveu = true;
-      if (moveu) {
-        trilho.scrollLeft = s0 - dx;
-        const sl = trilho.scrollLeft;
-        if (Math.abs(sl - (s0 - dx)) > 1) { s0 = sl + dx; }
-      }
+      if (!moveu && Math.abs(dx) > 5) { moveu = true; trilho.classList.add('pegando'); }
+      if (moveu) trilho.scrollLeft = s0 - dx;
     });
-    window.addEventListener('pointerup', () => {
+    window.addEventListener('pointerup', (e) => {
       if (!pegando) return;
-      pegando = false; trilho.classList.remove('pegando'); segurar(1800);
+      pegando = false; segurar(6000);
+      if (!moveu) return;
+      const dx = e.clientX - x0, rapido = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
+      let i = atual();
+      if (rapido) i = i + (dx < 0 ? 1 : -1);
+      trilho.classList.remove('pegando');
+      ir(i);
     });
     trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
-    new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }).observe(trilho);
-    const passo = (t) => {
-      const dt = antes ? Math.min(64, t - antes) : 16; antes = t;
-      if (visivel && !pegando && t > parado && !document.hidden) {
-        if (Math.abs(pos - trilho.scrollLeft) > 2) pos = trilho.scrollLeft;
-        pos += dt * (trilho.dataset.sobre ? 0.014 : (calmoSO ? 0.02 : 0.034));
-        trilho.scrollLeft = pos;
-        if (trilho.scrollLeft !== Math.round(pos) && Math.abs(trilho.scrollLeft - pos) > 2) pos = trilho.scrollLeft;
-      } else pos = trilho.scrollLeft;
-      requestAnimationFrame(passo);
-    };
-    zoom();
-    requestAnimationFrame(passo);
+
+    /* passa sozinho, um de cada vez */
+    let visivel = false;
+    new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.35 }).observe(trilho);
+    setInterval(() => {
+      if (!visivel || pegando || document.hidden || Date.now() < parado) return;
+      const max = trilho.scrollWidth - trilho.clientWidth;
+      if (max < 4) return;
+      desvirar();
+      if (!volta && trilho.scrollLeft >= max - 4) { trilho.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+      ir(atual() + 1);
+    }, redondo ? 2600 : 4200);
   });
+
 
   /* ---------- Ficha do projeto ---------- */
   const pj = document.querySelector('.pj');
