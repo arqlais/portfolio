@@ -66,8 +66,8 @@
       </div>
     </section>
 
-    <section class="avals" data-avaliacoes hidden aria-label="avaliações de clientes">
-      <span class="eyebrow">quem já contratou</span>
+    <section class="avals" id="avaliacoes" data-avaliacoes hidden aria-label="avaliações de clientes">
+      <span class="eyebrow">{{ inicio.avaliacoes_chamada | default: 'quem já contratou' }}</span>
       <div class="avals-rail" data-avals-lista></div>
     </section>
 

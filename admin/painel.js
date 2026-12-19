@@ -181,6 +181,15 @@
       ],
     },
     {
+      id: 'inicio-avaliacoes', arquivo: 'inicio', nome: 'avaliações', ancora: '#avaliacoes',
+      titulo: 'avaliações de <span class="script">clientes</span>',
+      descricao: 'as avaliações chegam pela planê. lá você aprova quais aparecem aqui no site, e elas entram sozinhas, sem precisar salvar.',
+      grupos: [
+        { titulo: 'no site agora', campos: [{ type: 'avaliacoes' }] },
+        { titulo: 'texto da seção', campos: [texto('avaliacoes_chamada', 'chamada acima das avaliações', { hint: 'ex.: quem já contratou' })] },
+      ],
+    },
+    {
       arquivo: 'comparar', nome: 'comparar', ancora: '#compare',
       titulo: 'arraste para <span class="script">comparar</span>',
       descricao: 'as imagens “antes e depois” (print × IA). o enquadramento vale para as duas fotos de cada par.',
@@ -1991,6 +2000,40 @@
     return wrap;
   };
 
+  /* Avaliações aprovadas na planê (as mesmas que o site mostra). Só leitura: aprovar fica na planê. */
+  const PLANE_AVALIACOES = 'https://useplane.com.br/#/avaliacoes';
+  const campoAvaliacoes = () => {
+    const wrap = el('div', 'campo-avals');
+    const topo = el('div', 'avals-topo');
+    const info = el('p', 'avals-info', 'carregando as avaliações…');
+    const abrir = el('a', 'btn btn-sm btn-primary', 'aprovar novas na planê');
+    abrir.href = PLANE_AVALIACOES;
+    abrir.target = '_blank';
+    abrir.rel = 'noreferrer';
+    topo.append(info, abrir);
+    const lista = el('div', 'avals-lista');
+    wrap.append(topo, lista);
+    const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const CHAVE = 'sb_publishable_uqo6nAVMS7iZsidCPNQRhg_YA9RNaYA';
+    fetch('https://lbggvjebkhdcybpkxzxs.supabase.co/rest/v1/rpc/avaliacoes_portfolio', { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: '{}' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((itens) => {
+        if (!Array.isArray(itens) || !itens.length) {
+          info.textContent = 'nenhuma avaliação no site ainda. quando chegar uma, aprove na planê e ela aparece aqui.';
+          return;
+        }
+        info.textContent = `${itens.length} ${itens.length > 1 ? 'avaliações aparecem' : 'avaliação aparece'} no início do site, na ordem abaixo.`;
+        lista.innerHTML = itens.map((a) => `
+          <figure class="aval-item">
+            <div class="aval-estrelas" aria-label="${a.estrelas} de 5">${'★'.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
+            <blockquote>${esc(a.texto)}</blockquote>
+            <figcaption><b>${esc(a.nome)}</b>${a.papel ? ' · ' + esc(a.papel) : ''}${a.servico ? ' · ' + esc(a.servico) : ''}</figcaption>
+          </figure>`).join('');
+      })
+      .catch(() => { info.textContent = 'não deu para carregar agora. confira a internet e abra de novo.'; });
+    return wrap;
+  };
+
   const renderizarCampo = (campo, obj) => {
     switch (campo.type) {
       case 'duas': {
@@ -2005,6 +2048,7 @@
       case 'list': return campoLista(campo, obj);
       case 'escala': return campoEscala(campo, obj);
       case 'liga': return campoLiga(campo, obj);
+      case 'avaliacoes': return campoAvaliacoes();
       case 'objeto': {
         if (!obj[campo.name] || typeof obj[campo.name] !== 'object') obj[campo.name] = {};
         const d = el('div', 'objeto');
