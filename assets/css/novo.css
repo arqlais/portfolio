@@ -1040,3 +1040,35 @@ main,.top,.faixa{max-width:100vw}
   .rail.round .card-img{width:160px!important;height:160px!important}
   .rail.round{margin-top:-14px!important;padding-top:50px!important;--zmax:.22}
 }
+
+/* ===== cada seção com o seu formato (computador) ===== */
+@media (min-width:760px){
+  /* pranchas e diagramas: mural em grade, tudo à vista */
+  #pranchas .rail,#diagramas .rail{display:grid!important;gap:22px!important;overflow:visible!important;margin:0!important;padding:0!important;-webkit-mask-image:none;mask-image:none}
+  #pranchas .rail{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #diagramas .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pranchas .rail::after,#diagramas .rail::after{content:none}
+  #pranchas .rail .card,#diagramas .rail .card{flex:none!important;width:auto!important;max-width:none!important}
+  #pranchas .rail .card-img{aspect-ratio:3/4!important}
+  #pranchas .rail + .rail-foot,#diagramas .rail + .rail-foot{display:none!important}
+
+  /* slides: apresentação, um slide grande por vez com o próximo aparecendo */
+  #slides .rail{scroll-snap-type:x mandatory!important;gap:20px!important}
+  #slides .rail .card{flex:0 0 74%!important;width:74%!important;max-width:none!important;scroll-snap-align:center}
+  #slides .rail .card-img{aspect-ratio:16/9!important}
+  #slides .rail .card figcaption b{font-size:18px}
+
+  /* modelagem com um projeto só: imagem grande e a ficha ao lado */
+  #modelagem .rail:has(> .card:only-of-type) .card{display:grid!important;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:end}
+  #modelagem .rail:has(> .card:only-of-type) .card-img{aspect-ratio:16/10!important}
+  #modelagem .rail:has(> .card:only-of-type) figcaption{display:flex;flex-direction:column;gap:6px;padding-bottom:12px}
+  #modelagem .rail:has(> .card:only-of-type) figcaption b{font-size:26px;line-height:1.15}
+  #modelagem .rail:has(> .card:only-of-type) figcaption span{font-size:18px}
+  #modelagem .rail:has(> .card:only-of-type) figcaption::after{content:"ver todas as imagens →";font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-dark);margin-top:10px}
+}
+/* celular: slides também em modo apresentação */
+@media (max-width:759px){
+  #slides .rail{scroll-snap-type:x mandatory!important}
+  #slides .rail .card{flex:0 0 86%!important;width:86%!important;max-width:none!important;scroll-snap-align:center}
+}
+@media (min-width:760px){#modelagem .rail:has(> .card:only-of-type) figcaption b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block}}
