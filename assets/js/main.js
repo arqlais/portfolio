@@ -84,6 +84,87 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* ---------- Mapas redondos: giram sozinhos, o do centro cresce, arrasta com dedo ou mouse ---------- */
+  $$('.rail.round').forEach((trilho) => {
+    const pe = trilho.nextElementSibling;
+    if (pe && pe.classList.contains('rail-foot')) pe.classList.add('auto');
+    const originais = $$('.card', trilho);
+    if (originais.length < 3) return;
+    $$('img', trilho).forEach((im) => { im.draggable = false; });
+    const copiar = () => originais.forEach((c) => {
+      const k = c.cloneNode(true);
+      k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
+      k.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.draggable = false; });
+      trilho.appendChild(k);
+    });
+    copiar();
+    let volta = 0;
+    const medir = () => {
+      volta = trilho.children[originais.length].offsetLeft - originais[0].offsetLeft;
+      while (trilho.children.length / originais.length < 2 + trilho.clientWidth / volta) copiar();
+    };
+    medir();
+    const cards = () => $$('.card', trilho);
+    trilho.scrollLeft = volta;
+    let pos = trilho.scrollLeft, parado = 0, visivel = false, antes = 0;
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const segurar = (ms) => { parado = Math.max(parado, performance.now() + ms); };
+    const dar = () => {
+      const sl = trilho.scrollLeft;
+      if (sl < volta * 0.5) trilho.scrollLeft = sl + volta;
+      else if (sl > volta * 1.5) trilho.scrollLeft = sl - volta;
+    };
+    const zoom = () => {
+      const r = trilho.getBoundingClientRect(), meio = r.left + r.width / 2;
+      cards().forEach((c) => {
+        const b = c.getBoundingClientRect();
+        if (b.right < r.left - 60 || b.left > r.right + 60) return;
+        const d = Math.abs(b.left + b.width / 2 - meio) / (b.width * 1.6);
+        c.style.setProperty('--z', (1 + (window.innerWidth < 760 ? 0.22 : 0.3) * Math.max(0, 1 - d * d)).toFixed(3));
+      });
+    };
+    trilho.addEventListener('scroll', () => { dar(); zoom(); }, { passive: true });
+    window.addEventListener('resize', () => { medir(); zoom(); });
+    ['touchstart', 'wheel'].forEach((ev) => trilho.addEventListener(ev, () => segurar(2600), { passive: true }));
+    trilho.addEventListener('mouseenter', () => { trilho.dataset.sobre = '1'; });
+    trilho.addEventListener('mouseleave', () => { delete trilho.dataset.sobre; segurar(600); });
+    /* arrastar com o mouse */
+    let x0 = 0, s0 = 0, pegando = false, moveu = false;
+    trilho.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pegando = true; moveu = false; x0 = e.clientX; s0 = trilho.scrollLeft;
+      trilho.classList.add('pegando');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!pegando) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 5) moveu = true;
+      if (moveu) {
+        trilho.scrollLeft = s0 - dx;
+        const sl = trilho.scrollLeft;
+        if (Math.abs(sl - (s0 - dx)) > 1) { s0 = sl + dx; }
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!pegando) return;
+      pegando = false; trilho.classList.remove('pegando'); segurar(1800);
+    });
+    trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }).observe(trilho);
+    const passo = (t) => {
+      const dt = antes ? Math.min(64, t - antes) : 16; antes = t;
+      if (visivel && !calmo && !pegando && !trilho.dataset.sobre && t > parado && !document.hidden) {
+        if (Math.abs(pos - trilho.scrollLeft) > 2) pos = trilho.scrollLeft;
+        pos += dt * 0.034;
+        trilho.scrollLeft = pos;
+        if (trilho.scrollLeft !== Math.round(pos) && Math.abs(trilho.scrollLeft - pos) > 2) pos = trilho.scrollLeft;
+      } else pos = trilho.scrollLeft;
+      requestAnimationFrame(passo);
+    };
+    zoom();
+    requestAnimationFrame(passo);
+  });
+
   /* ---------- Ficha do projeto ---------- */
   const pj = document.querySelector('.pj');
   if (pj) {

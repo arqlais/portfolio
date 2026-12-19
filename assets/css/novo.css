@@ -990,3 +990,53 @@ main,.top,.faixa{max-width:100vw}
   .cta{display:flex;flex-direction:column;align-items:center;gap:14px}
   .cta .cta-mail{display:block;margin:0!important}
 }
+
+/* mapas redondos: giram sozinhos, o do centro cresce sem cortar; sem setas (arrasta com dedo ou mouse) */
+.rail.round{scroll-snap-type:none!important;gap:26px!important;padding-top:58px!important;margin-top:-44px!important;cursor:grab;-webkit-user-select:none;user-select:none}
+.rail.round.pegando{cursor:grabbing}
+.rail.round .card{scroll-snap-align:none}
+.rail.round .card-img{transform:scale(var(--z,1));transform-origin:50% 100%;will-change:transform}
+.rail.round .card-img img{-webkit-user-drag:none}
+.rail.round .card:hover .card-img img{transform:none}
+.rail-foot.auto .rail-btn{display:none!important}
+
+/* pranchas: cartão em pé e mais estreito, a prancha ocupa quase tudo */
+#pranchas .rail .card{flex:0 0 230px!important;width:230px!important;max-width:230px!important}
+#pranchas .rail .card-img{width:100%!important;height:auto!important;aspect-ratio:3/4!important}
+#pranchas .rail .card-img img{padding:4px!important}
+@media (min-width:760px){
+  #pranchas .rail .card{flex:0 0 calc((100% - 48px)/4)!important;width:calc((100% - 48px)/4)!important;max-width:none!important}
+  .sec-head>p{justify-self:end;text-align:right}
+}
+@media (min-width:760px){
+  /* texto do topo da seção mais largo, encostado à direita */
+  .sec-head>p{max-width:60ch!important}
+  /* com 1 ou 2 itens, os cartões ocupam a largura toda (sem vazio à direita) */
+  .rail:not(.round):not(.wide):has(> .card:nth-child(2):last-of-type) .card{flex:0 0 calc((100% - 16px)/2)!important;width:calc((100% - 16px)/2)!important}
+  .rail:not(.round):not(.wide):has(> .card:only-of-type) .card{flex:0 0 100%!important;width:100%!important}
+  .rail:not(.round):not(.wide):has(> .card:nth-child(2):last-of-type) .card-img,.rail:not(.round):not(.wide):has(> .card:only-of-type) .card-img{aspect-ratio:16/10!important}
+  .cmp-rail:has(> .cmp-col:nth-child(2):last-of-type) .cmp-col{flex:0 0 calc((100% - 16px)/2);gap:0}
+  .cmp-rail:has(> .cmp-col:only-of-type) .cmp-col{flex:0 0 100%}
+  .rail-foot:has(.rail-btn):not(.auto){display:flex}
+}
+/* mapas um pouco maiores e esmaecendo nas laterais (sem corte seco) */
+.rail.round .card{flex:0 0 176px!important;width:176px!important;max-width:none!important}
+.rail.round .card-img{width:176px!important;height:176px!important}
+.rail.round{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+@media (min-width:760px){
+  .rail.round .card{flex:0 0 210px!important;width:210px!important}
+  .rail.round .card-img{width:210px!important;height:210px!important}
+  .rail.round{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+}
+@media (min-width:760px){
+  .rail:not(.round):not(.wide):has(> .card:only-of-type) .card-img{aspect-ratio:2.2/1!important}
+  /* quando tudo cabe na tela, as setas somem */
+  .rail:has(> .card:only-of-type) + .rail-foot .rail-btn,.rail:not(.round):has(> .card:nth-child(2):last-of-type) + .rail-foot .rail-btn{display:none!important}
+}
+/* divisão entre seções: só a linha, sem o símbolo */
+.sec + .sec::after{content:none!important}
+@media (max-width:759px){
+  .rail.round .card{flex:0 0 160px!important;width:160px!important}
+  .rail.round .card-img{width:160px!important;height:160px!important}
+  .rail.round{margin-top:-14px!important;padding-top:50px!important;--zmax:.22}
+}
