@@ -182,18 +182,6 @@ secoes:
     fiz: diagramação da prancha (o projeto, a modelagem e as imagens são da aluna)
     softwares:
     - SketchUp
-  - nome: mirante e nascente
-    credito: Fabrício C.
-    imagens:
-    - imagem: /assets/img/projetos/mirante-01.webp
-      legenda: implantação
-    - imagem: /assets/img/projetos/mirante-02.webp
-      legenda: mirante
-    - imagem: /assets/img/projetos/mirante-03.webp
-      legenda: nascente
-    fiz: modelagem 3D e imagens das pranchas
-    softwares:
-    - SketchUp
   fiz: diagramação e identidade visual da prancha
   softwares:
   - Illustrator
@@ -359,6 +347,18 @@ secoes:
       legenda: pátio interno
     - imagem: /assets/img/estudantes/modelagem-08.webp
       legenda: playground
+  - nome: mirante e nascente
+    credito: Fabrício C.
+    imagens:
+    - imagem: /assets/img/projetos/mirante-01.webp
+      legenda: implantação
+    - imagem: /assets/img/projetos/mirante-02.webp
+      legenda: mirante
+    - imagem: /assets/img/projetos/mirante-03.webp
+      legenda: nascente
+    fiz: modelagem 3D e imagens das pranchas
+    softwares:
+    - SketchUp
   fiz: modelagem 3D
   softwares:
   - SketchUp

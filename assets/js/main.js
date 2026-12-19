@@ -84,6 +84,38 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  /* ---------- Trilhos sem setas: arrasta com o mouse e gira com a rodinha ---------- */
+  $$('.rail').forEach((trilho) => {
+    trilho.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; /* trackpad já rola de lado */
+      const max = trilho.scrollWidth - trilho.clientWidth;
+      if (max < 4) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+      if ((d > 0 && trilho.scrollLeft >= max - 1) || (d < 0 && trilho.scrollLeft <= 0)) return; /* no fim, a página segue */
+      e.preventDefault();
+      trilho.scrollLeft += d;
+    }, { passive: false });
+    if (trilho.classList.contains('round')) return;
+    $$('img', trilho).forEach((im) => { im.draggable = false; });
+    let x0 = 0, s0 = 0, pegando = false, moveu = false, snap = '';
+    trilho.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      pegando = true; moveu = false; x0 = e.clientX; s0 = trilho.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!pegando) return;
+      const dx = e.clientX - x0;
+      if (!moveu && Math.abs(dx) > 5) { moveu = true; snap = trilho.style.scrollSnapType; trilho.style.scrollSnapType = 'none'; trilho.classList.add('pegando'); }
+      if (moveu) trilho.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!pegando) return;
+      pegando = false; trilho.classList.remove('pegando');
+      if (moveu) { const sl = trilho.scrollLeft; trilho.style.scrollSnapType = snap; trilho.scrollLeft = sl; }
+    });
+    trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  });
+
   /* ---------- Mapas redondos: giram sozinhos, o do centro cresce, arrasta com dedo ou mouse ---------- */
   $$('.rail.round').forEach((trilho) => {
     const pe = trilho.nextElementSibling;
@@ -107,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = () => $$('.card', trilho);
     trilho.scrollLeft = volta;
     let pos = trilho.scrollLeft, parado = 0, visivel = false, antes = 0;
-    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const calmoSO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const segurar = (ms) => { parado = Math.max(parado, performance.now() + ms); };
     const dar = () => {
       const sl = trilho.scrollLeft;
@@ -119,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
       cards().forEach((c) => {
         const b = c.getBoundingClientRect();
         if (b.right < r.left - 60 || b.left > r.right + 60) return;
-        const d = Math.abs(b.left + b.width / 2 - meio) / (b.width * 1.6);
-        c.style.setProperty('--z', (1 + (window.innerWidth < 760 ? 0.22 : 0.3) * Math.max(0, 1 - d * d)).toFixed(3));
+        const d = Math.abs(b.left + b.width / 2 - meio) / (b.width * 1.15);
+        c.style.setProperty('--z', (1 + (window.innerWidth < 760 ? 0.18 : 0.22) * Math.max(0, 1 - d * d)).toFixed(3));
       });
     };
     trilho.addEventListener('scroll', () => { dar(); zoom(); }, { passive: true });
@@ -153,9 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
     new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }).observe(trilho);
     const passo = (t) => {
       const dt = antes ? Math.min(64, t - antes) : 16; antes = t;
-      if (visivel && !calmo && !pegando && !trilho.dataset.sobre && t > parado && !document.hidden) {
+      if (visivel && !pegando && t > parado && !document.hidden) {
         if (Math.abs(pos - trilho.scrollLeft) > 2) pos = trilho.scrollLeft;
-        pos += dt * 0.034;
+        pos += dt * (trilho.dataset.sobre ? 0.014 : (calmoSO ? 0.02 : 0.034));
         trilho.scrollLeft = pos;
         if (trilho.scrollLeft !== Math.round(pos) && Math.abs(trilho.scrollLeft - pos) > 2) pos = trilho.scrollLeft;
       } else pos = trilho.scrollLeft;
