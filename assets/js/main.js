@@ -84,71 +84,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ---------- Trilhos: um de cada vez, sozinhos; dedo, mouse ou rodinha ---------- */
+  /* ---------- Trilhos: dedo, mouse ou rodinha; bordas esmaecidas; mapas passam sozinhos ---------- */
   $$('.rail').forEach((trilho) => {
     const redondo = trilho.classList.contains('round');
     const pe = trilho.nextElementSibling;
     if (pe && pe.classList.contains('rail-foot')) pe.classList.add('auto');
-    const originais = $$('.card', trilho);
-    if (!originais.length) return;
+    if (!trilho.querySelector('.card')) return;
     $$('img', trilho).forEach((im) => { im.draggable = false; });
-
-    /* mapas: cópias para girar sem fim */
-    let volta = 0;
-    if (redondo && originais.length >= 3) {
-      const copiar = () => originais.forEach((c) => {
-        const k = c.cloneNode(true);
-        k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
-        k.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.draggable = false; });
-        trilho.appendChild(k);
-      });
-      copiar();
-      volta = trilho.children[originais.length].offsetLeft - originais[0].offsetLeft;
-      while (trilho.children.length / originais.length < 2 + trilho.clientWidth / volta) copiar();
-    }
     const cards = () => $$('.card', trilho);
-    const centro = redondo || trilho.closest('#slides');
+    const centro = redondo || !!trilho.closest('#slides');
+    const pad = () => parseFloat(getComputedStyle(trilho).paddingLeft) || 0;
     const alvo = (c) => {
       const tr = trilho.getBoundingClientRect(), cr = c.getBoundingClientRect();
-      const pad = parseFloat(getComputedStyle(trilho).paddingLeft) || 0;
-      return trilho.scrollLeft + (cr.left - tr.left) - (centro ? (tr.width - cr.width) / 2 : pad);
+      return trilho.scrollLeft + (cr.left - tr.left) - (centro ? (tr.width - cr.width) / 2 : pad());
     };
-    const atual = () => {
-      let m = 0, dm = Infinity;
-      cards().forEach((c, i) => { const d = Math.abs(alvo(c) - trilho.scrollLeft); if (d < dm) { dm = d; m = i; } });
+    const perto = () => {
+      let m = null, dm = Infinity;
+      cards().forEach((c) => { const d = Math.abs(alvo(c) - trilho.scrollLeft); if (d < dm) { dm = d; m = c; } });
       return m;
     };
-    const desvirar = () => {
-      if (!volta) return;
-      const sl = trilho.scrollLeft;
-      if (sl < volta * 0.5) trilho.scrollLeft = sl + volta;
-      else if (sl > volta * 1.5) trilho.scrollLeft = sl - volta;
-    };
-    const ir = (i, suave = true) => {
-      const lista = cards();
-      const c = lista[Math.max(0, Math.min(lista.length - 1, i))];
-      trilho.scrollTo({ left: Math.max(0, alvo(c)), behavior: suave ? 'smooth' : 'auto' });
+    const ir = (c) => { if (c) trilho.scrollTo({ left: Math.max(0, alvo(c)), behavior: 'smooth' }); };
+    const vizinho = (c, d) => (d > 0 ? c.nextElementSibling : c.previousElementSibling);
+
+    /* bordas: esmaece só o lado que ainda tem conteúdo */
+    const bordas = () => {
+      const max = trilho.scrollWidth - trilho.clientWidth;
+      trilho.classList.toggle('mais-esq', trilho.scrollLeft > 4);
+      trilho.classList.toggle('mais-dir', trilho.scrollLeft < max - 4);
     };
 
-    /* zoom no mapa do centro */
-    const zoom = () => {
+    /* mapas: o do centro sobe; os outros descem. Sem cópias: o primeiro vai pro fim sem ninguém ver */
+    const passo = () => {
+      const c = cards()[0];
+      return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(trilho).columnGap) || 0) : 0;
+    };
+    const equilibrar = () => {
       if (!redondo) return;
-      const r = trilho.getBoundingClientRect(), meio = r.left + r.width / 2;
-      cards().forEach((c) => {
-        const bx = c.getBoundingClientRect();
-        if (bx.right < r.left - 60 || bx.left > r.right + 60) return;
-        const d = Math.abs(bx.left + bx.width / 2 - meio) / (bx.width * 1.15);
-        c.style.setProperty('--z', (1 + (window.innerWidth < 760 ? 0.18 : 0.22) * Math.max(0, 1 - d * d)).toFixed(3));
-      });
+      const lista = cards(), ativo = trilho.querySelector('.card.on') || perto();
+      const i = lista.indexOf(ativo), meio = Math.floor(lista.length / 2);
+      const prev = trilho.style.scrollBehavior;
+      trilho.style.scrollBehavior = 'auto';
+      for (let k = i; k > meio; k--) { const p = passo(); trilho.appendChild(trilho.querySelector('.card')); trilho.scrollLeft -= p; }
+      for (let k = i; k < meio; k++) { const p = passo(); trilho.insertBefore(cards()[cards().length - 1], trilho.querySelector('.card')); trilho.scrollLeft += p; }
+      trilho.style.scrollBehavior = prev;
     };
-    let tFim;
-    trilho.addEventListener('scroll', () => { zoom(); clearTimeout(tFim); tFim = setTimeout(desvirar, 160); }, { passive: true });
-    if (volta) { trilho.scrollLeft = alvo(cards()[originais.length]); }
-    zoom();
+    const acender = (c) => { cards().forEach((x) => x.classList.toggle('on', x === c)); };
 
-    /* pausa quando a pessoa mexe */
-    let parado = 0;
+    let parado = 0, tFim;
     const segurar = (ms) => { parado = Math.max(parado, Date.now() + ms); };
+    trilho.addEventListener('scroll', () => {
+      bordas();
+      clearTimeout(tFim);
+      tFim = setTimeout(() => { if (redondo) { acender(perto()); equilibrar(); } }, 140);
+    }, { passive: true });
+    if (redondo) {
+      trilho.style.scrollBehavior = 'auto';
+      const lista = cards();
+      acender(lista[0]); equilibrar();
+      trilho.scrollLeft = alvo(trilho.querySelector('.card.on'));
+      trilho.style.scrollBehavior = '';
+    }
+    bordas();
+    window.addEventListener('resize', bordas);
     trilho.addEventListener('touchstart', () => segurar(6000), { passive: true });
 
     /* rodinha do mouse: um cartão por vez */
@@ -158,13 +155,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const max = trilho.scrollWidth - trilho.clientWidth;
       if (max < 4) return;
       const d = e.deltaY;
-      if (!volta && ((d > 0 && trilho.scrollLeft >= max - 2) || (d < 0 && trilho.scrollLeft <= 2))) return;
+      if (!redondo && ((d > 0 && trilho.scrollLeft >= max - 2) || (d < 0 && trilho.scrollLeft <= 2))) return;
       e.preventDefault();
       segurar(6000);
-      if (Date.now() - tRoda < 420 || Math.abs(d) < 2) return;
+      if (Date.now() - tRoda < 450 || Math.abs(d) < 2) return;
       tRoda = Date.now();
-      desvirar();
-      ir(atual() + (d > 0 ? 1 : -1));
+      const atual = redondo ? (trilho.querySelector('.card.on') || perto()) : perto();
+      const prox = vizinho(atual, d > 0 ? 1 : -1);
+      if (redondo && prox) acender(null);
+      ir(prox);
     }, { passive: false });
 
     /* arrastar com o mouse */
@@ -176,32 +175,33 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pointermove', (e) => {
       if (!pegando) return;
       const dx = e.clientX - x0;
-      if (!moveu && Math.abs(dx) > 5) { moveu = true; trilho.classList.add('pegando'); }
+      if (!moveu && Math.abs(dx) > 5) { moveu = true; trilho.classList.add('pegando'); if (redondo) acender(null); }
       if (moveu) trilho.scrollLeft = s0 - dx;
     });
     window.addEventListener('pointerup', (e) => {
       if (!pegando) return;
       pegando = false; segurar(6000);
       if (!moveu) return;
-      const dx = e.clientX - x0, rapido = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
-      let i = atual();
-      if (rapido) i = i + (dx < 0 ? 1 : -1);
       trilho.classList.remove('pegando');
-      ir(i);
+      const dx = e.clientX - x0, rapido = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
+      let c = perto();
+      if (rapido) c = vizinho(c, dx < 0 ? 1 : -1) || c;
+      ir(c);
     });
     trilho.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
 
-    /* passa sozinho, um de cada vez */
+    /* só os mapas passam sozinhos: o do centro desce, desliza pro próximo, que sobe */
+    if (!redondo) return;
     let visivel = false;
     new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.35 }).observe(trilho);
     setInterval(() => {
       if (!visivel || pegando || document.hidden || Date.now() < parado) return;
-      const max = trilho.scrollWidth - trilho.clientWidth;
-      if (max < 4) return;
-      desvirar();
-      if (!volta && trilho.scrollLeft >= max - 4) { trilho.scrollTo({ left: 0, behavior: 'smooth' }); return; }
-      ir(atual() + 1);
-    }, redondo ? 2600 : 4200);
+      const atual = trilho.querySelector('.card.on') || perto();
+      const prox = atual && atual.nextElementSibling;
+      if (!prox) return;
+      acender(null);
+      setTimeout(() => ir(prox), 380);
+    }, 3200);
   });
 
 
