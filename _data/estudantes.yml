@@ -38,7 +38,7 @@ secoes:
 - id: mapas
   tipo: mapas
   chamada: mapas urbanos
-  titulo: leitura do *território*
+  titulo: leitura do *lote*
   texto: uso e ocupação, gabarito, estudo solar, mobilidade, verde e mais. cada um com a sua linguagem.
   capa: /assets/img/estudantes/canoas-01-c.webp
   botao: quero mapas pro meu TCC
@@ -138,7 +138,7 @@ secoes:
   - QGIS
   - Illustrator
   curto: mapas urbanos
-  frase: leitura do território pronta pra banca
+  frase: leitura do lote pronta pra banca
   icone: mapa
 - id: pranchas
   tipo: pranchas
