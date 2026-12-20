@@ -337,7 +337,7 @@ book_imagens:
 - imagem: /assets/img/ia/terra-23.webp
   legenda: lavanderia
   grupo: interiores
-book_planta: /assets/img/ia/terra-planta-h.webp
+book_planta: /assets/img/ia/terra-planta-recorte.webp
 book_planta_legenda: planta humanizada
 projetos_chamada: outros projetos
 projetos_titulo: mais projetos com *IA*
