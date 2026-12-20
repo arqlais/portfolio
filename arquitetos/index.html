@@ -23,7 +23,7 @@ permalink: /arquitetos/
           <a href="#detalhamento" class="pill hero-btn hero-ghost">ver trabalhos {% include icone.html nome="seta2" %}</a>
         </div>
       </div>
-      {%- if aq.imagem %}<figure class="hero-art hero-arco"><img src="{{ aq.imagem | relative_url }}"{% include enquadramento.html e=aq.imagem_enquadramento %} alt="{{ aq.imagem_alt | escape }}" decoding="async"></figure>{% endif %}
+      {%- if aq.imagem %}<figure class="hero-art hero-45"><img src="{{ aq.imagem | relative_url }}"{% include enquadramento.html e=aq.imagem_enquadramento %} alt="{{ aq.imagem_alt | escape }}" decoding="async"></figure>{% endif %}
     </section>
   </div>
 
@@ -92,6 +92,8 @@ permalink: /arquitetos/
             {%- assign x = gr.items[k] %}
             {%- if x and n < 12 %}
             {%- assign quem = x.projeto | remove: ' Arquitetura' | remove: 'Arquitetura ' %}
+            {%- assign partes = quem | split: ' ' %}
+            {%- if partes.size == 2 and partes[0] != 'Residencial' %}{% assign ini = partes[1] | slice: 0 %}{% assign quem = partes[0] | append: ' ' | append: ini | append: '.' %}{% endif %}
             <figure class="acv" data-lb="acervo" data-caption="{{ quem | escape }} · {% if x.tipo == 'ia' %}IA{% else %}V-Ray{% endif %}">
               <div class="acv-img"><img src="{{ x.imagem | relative_url }}"{% include enquadramento.html e=x.enquadramento %} alt="render · {{ quem | escape }}" loading="lazy" decoding="async"></div>
               <figcaption><span>{{ quem | escape }}</span>{% if x.tipo == 'ia' %}<em class="pilula ia">IA</em>{% else %}<em class="pilula">V-Ray</em>{% endif %}</figcaption>

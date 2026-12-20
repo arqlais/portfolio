@@ -6,9 +6,14 @@
 {%- capture wa_msg -%}{{ wa }}{% if include.mensagem %}&text={{ include.mensagem | url_encode | replace: '+', '%20' }}{% endif %}{%- endcapture -%}
   <div class="wrap">
     <section class="cta reveal" id="contato">
-      <h2>vamos <em>conversar?</em></h2>
+      <div class="cta-txt">
+        <h2>vamos <em>conversar?</em></h2>
+        <p>{{ ct.cta_texto | default: "me conta do seu projeto e do prazo. respondo rápido pelo WhatsApp e te passo valor e prazo fechados." | escape }}</p>
+      </div>
+      <div class="cta-acoes">
       <a href="{{ wa_msg }}" target="_blank" rel="noopener" class="pill pill-rose pill-big cta-anim">{% include icone.html nome="whatsapp" %}{{ ct.botao_orcamento | escape }}</a>
       <a href="mailto:{{ g.email }}" class="cta-mail">ou mande um e-mail</a>
+      </div>
     </section>
   </div>
 </main>
@@ -50,6 +55,6 @@
   <button class="lb-nav lb-next" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 
-<script src="{{ '/assets/js/main.js' | relative_url }}?v=2026-12-20b"></script>
+<script src="{{ '/assets/js/main.js' | relative_url }}?v=2026-12-20c"></script>
 </body>
 </html>
