@@ -1195,3 +1195,11 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .aval-quem b,.aval-quem small{display:block}
 .aval-serv{font-family:"Poppins",system-ui,sans-serif!important}
 @media (min-width:760px){.cta-txt,.cta-txt h2,.cta-txt p{text-align:left!important}.cta-txt h2{justify-content:flex-start}}
+/* avaliações: todas do mesmo tamanho, pontinha sempre no mesmo lugar */
+.avals-rail{align-items:stretch!important}
+.aval{height:auto}
+.aval-balao{flex:1 1 auto;display:flex;flex-direction:column}
+.aval figcaption{min-height:40px}
+@media (min-width:760px){.aval{flex:0 0 340px!important;width:340px;max-width:340px!important}}
+.aval-quem small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.aval-quem{flex:1 1 auto}
