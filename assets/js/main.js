@@ -32,9 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
   let ultimoToque = 0;
   document.addEventListener('touchend', (e) => { const agora = Date.now(); if (agora - ultimoToque < 300) e.preventDefault(); ultimoToque = agora; }, { passive: false });
-  document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest('img, picture, .card-img, .cmp, .acv-img, .plan, .pj-slide, .lightbox, .hero-art, .intro-photo')) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
-  ['copy', 'cut'].forEach((ev) => document.addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest('input, textarea')) e.preventDefault(); }));
+  document.addEventListener('dragstart', (e) => { if (e.target.tagName === 'IMG') e.preventDefault(); });
   document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && ['s', 'c', 'u', 'p'].includes(e.key.toLowerCase())) e.preventDefault(); });
 
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
@@ -363,6 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (avBox) {
     const URL_SUPA = 'https://lbggvjebkhdcybpkxzxs.supabase.co/rest/v1/rpc/avaliacoes_portfolio';
     const CHAVE = 'sb_publishable_uqo6nAVMS7iZsidCPNQRhg_YA9RNaYA';
+    const curto = (n) => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1].charAt(0).toUpperCase() + '.' : p[0] || ''; };
     const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     fetch(URL_SUPA, { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: '{}' })
       .then((r) => (r.ok ? r.json() : []))
@@ -371,9 +372,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const estrela = '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
         avBox.querySelector('[data-avals-lista]').innerHTML = lista.map((a) => `
           <figure class="aval">
-            <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
-            <blockquote>${esc(a.texto)}</blockquote>
-            <figcaption><b>${esc(a.nome)}</b>${a.papel ? ' · ' + esc(a.papel) : ''}${a.servico ? '<span>' + esc(a.servico) + '</span>' : ''}</figcaption>
+            <div class="aval-balao">
+              <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
+              <blockquote>${esc(a.texto)}</blockquote>
+            </div>
+            <figcaption>
+              <span class="aval-ini">${esc(curto(a.nome).charAt(0).toUpperCase())}</span>
+              <span class="aval-quem"><b>${esc(curto(a.nome))}</b>${a.papel ? '<small>' + esc(a.papel) + '</small>' : ''}</span>
+              ${a.servico ? '<em class="aval-serv">' + esc(a.servico) + '</em>' : ''}
+            </figcaption>
           </figure>`).join('');
         avBox.hidden = false;
       })
