@@ -190,6 +190,18 @@ detalhamentos:
   softwares:
   - Vectorworks
   - LayOut
+nivel_chamada: "uma prancha de perto"
+nivel_titulo: "nível de *detalhe*"
+nivel_texto: "uma prancha real de marcenaria. toque nos números e veja o que vai em cada parte."
+nivel_imagem: /assets/img/nichos/capa-marcenaria.webp
+nivel_alt: "Prancha de marcenaria com planta, vistas cotadas, detalhe do painel ripado e isométrica"
+nivel_pontos:
+  - {titulo: "planta com as vistas", texto: "cada parede ganha uma vista (V1 a V4), pra ninguém se perder na obra", x: 0.05, y: 0.14, w: 0.33, h: 0.37, px: 0.245, py: 0.36}
+  - {titulo: "vistas cotadas", texto: "todas as medidas, da altura do painel ao vão da porta", x: 0.40, y: 0.14, w: 0.32, h: 0.39, px: 0.57, py: 0.25}
+  - {titulo: "detalhe ampliado", texto: "ripas, espaçamento e fixação desenhados em escala maior", x: 0.73, y: 0.29, w: 0.23, h: 0.21, px: 0.84, py: 0.41}
+  - {titulo: "material especificado", texto: "cor, acabamento e fornecedor de cada peça", x: 0.78, y: 0.2, w: 0.15, h: 0.08, px: 0.805, py: 0.243}
+  - {titulo: "isométrica", texto: "o volume em 3D, pro marceneiro entender de primeira", x: 0.04, y: 0.54, w: 0.22, h: 0.31, px: 0.15, py: 0.66}
+  - {titulo: "peças cotadas", texto: "vista frontal e lateral com cada medida, pronta pra fabricar", x: 0.28, y: 0.54, w: 0.43, h: 0.32, px: 0.47, py: 0.64}
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: a modelagem e a composição são minhas; a IA entra no acabamento. e todas as cenas do projeto saem com a mesma luz, como se tivessem sido fotografadas na mesma hora do dia.
