@@ -1,0 +1,46 @@
+{%- comment -%}
+  Página inicial: prévia de cada serviço e pra quem é (profissionais, estudantes ou todos).
+  O detalhamento e executivo vem em destaque: cada símbolo troca a prancha mostrada.
+  Textos e imagens em _data/inicio.yml (servicos_*).
+{%- endcomment -%}
+{%- assign i = site.data.inicio -%}
+{%- assign d = i.servicos_destaque -%}
+{%- assign rot = i.servicos_para -%}
+<section class="sec svx" id="servicos-inicio">
+  <div class="sec-head">
+    <span class="step">{{ i.servicos_chamada | escape }}</span>
+    <h2>{% include destaque.html texto=i.servicos_titulo %}</h2>
+    <p>{{ i.servicos_texto | escape }}</p>
+  </div>
+  <ul class="svx-leg" aria-label="pra quem é cada serviço">
+    <li><i class="svx-tag p-profissionais">{{ rot.profissionais }}</i><span>arquitetos, designers, escritórios e construtoras</span></li>
+    <li><i class="svx-tag p-estudantes">{{ rot.estudantes }}</i><span>TCC, TFG e faculdade</span></li>
+    <li><i class="svx-tag p-todos">{{ rot.todos }}</i><span>serve pros dois</span></li>
+  </ul>
+
+  <article class="svx-dest" data-svx>
+    <a class="svx-dest-img" href="{{ d.link | relative_url }}" aria-label="{{ d.botao | escape }}">
+      {%- for t in d.temas %}<img src="{{ t.imagem | relative_url }}" alt="prancha de {{ t.nome | escape }}" loading="lazy" decoding="async" data-i="{{ forloop.index0 }}"{% if forloop.first %} class="on"{% endif %}>{% endfor %}
+    </a>
+    <div class="svx-dest-txt">
+      <i class="svx-tag p-{{ d.para }}">{{ rot[d.para] }}</i>
+      <h3>{{ d.titulo | escape }}</h3>
+      <p>{{ d.texto | escape }}</p>
+      <div class="svx-temas" role="tablist" aria-label="especialidades">
+        {%- for t in d.temas %}
+        <button type="button" role="tab" data-i="{{ forloop.index0 }}"{% if forloop.first %} class="on" aria-selected="true"{% else %} aria-selected="false"{% endif %}>{% include icone.html nome=t.icone %}<span>{{ t.nome | escape }}</span></button>
+        {%- endfor %}
+      </div>
+      <a class="svx-link" href="{{ d.link | relative_url }}">{{ d.botao | escape }} {% include icone.html nome="seta" %}</a>
+    </div>
+  </article>
+
+  <ul class="svx-grid">
+    {%- for s in i.servicos_lista %}
+    <li><a class="svx-card" href="{{ s.link | relative_url }}">
+      <span class="svx-img"><img src="{{ s.imagem | relative_url }}" alt="{{ s.titulo | escape }}" loading="lazy" decoding="async"></span>
+      <span class="svx-txt"><i class="svx-tag p-{{ s.para }}">{{ rot[s.para] }}</i><b>{{ s.titulo | escape }}</b><small>{{ s.texto | escape }}</small></span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+</section>

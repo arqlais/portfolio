@@ -1483,3 +1483,100 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .nb-vista{border-radius:2px!important}
 .nb-base{padding-top:2.4%!important;margin:0 -3.5%!important}
 @media (max-width:559px){.nb-tela{padding:1.4% 1.4% 1.8%!important;border-radius:9px 9px 2px 2px!important}.nb-tela::before{display:none}}
+/* notebook: a tela rola pelos slides (um por vez, pra baixo) */
+.nb-scr{position:relative;border-radius:2px;overflow:hidden}
+.nb-vista{aspect-ratio:16/10!important;overflow-y:auto!important;overflow-x:hidden!important;scroll-snap-type:y mandatory;scrollbar-width:none;background:#0f1113!important;cursor:auto!important;border-radius:2px!important;outline:0}
+.nb-vista::-webkit-scrollbar{display:none}
+.nb-vista::after{display:none}
+.nb-pag{position:static!important;display:none!important;opacity:1!important;transform:none!important;transition:none!important}
+.nb-pag.on{display:block!important;animation:nbEntra .5s ease}
+@keyframes nbEntra{from{opacity:0}to{opacity:1}}
+.nb-sl{margin:0;height:100%;display:grid;place-items:center;scroll-snap-align:start;scroll-snap-stop:always;background:#0f1113}
+.nb-vista .nb-pag,.nb-vista{height:auto}
+.nb-pag{height:100%}
+.nb-sl img{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.nb-scr .wm{position:absolute;left:10px;bottom:8px;right:auto;font:400 9px/1 "Poppins",sans-serif;color:rgba(255,255,255,.7);text-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:none;font-style:normal}
+.nb-n{position:absolute;right:8px;bottom:7px;padding:4px 8px;border-radius:99px;background:rgba(15,17,19,.62);color:#fff;font:500 10px/1 "Poppins",sans-serif;letter-spacing:.06em;pointer-events:none;font-variant-numeric:tabular-nums}
+.nb-n:empty{display:none}
+.nb-base{padding-top:1.6%!important;margin:0 -3%!important;background:linear-gradient(180deg,#eceef1 0,#d5d9de 60%,#b4bac1 100%)!important;border-radius:1px 1px 40% 40%/1px 1px 100% 100%!important;box-shadow:0 14px 24px -14px rgba(43,52,58,.4)!important}
+.nb-base::before{height:1px!important}
+.nb-base span{height:55%!important;width:13%!important;background:linear-gradient(#b9bfc6,#cfd3d8)!important;border-radius:0 0 6px 6px!important}
+@media (max-width:559px){.nb-scr .wm{font-size:7.5px;left:6px;bottom:5px}.nb-n{font-size:8.5px;padding:3px 6px;right:5px;bottom:5px}}
+
+/* diagramas: os quatro cartões no mesmo formato; os de antes e depois trocam com o botão */
+.rail.diag .card{flex:0 0 84%;max-width:none}
+@media (min-width:760px){.rail.diag .card{flex:0 0 calc((100% - 24px)/2)}}
+.rail.diag .card-img{aspect-ratio:3/2;height:auto!important;width:100%!important;background:#fff;border-radius:18px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 1px #efe8e2}
+.rail.diag .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;box-sizing:border-box;background:#fff}
+.card-img.ad .ad-antes{opacity:0;clip-path:inset(0 0 0 0);transition:opacity .7s ease}
+.card-img.ad .ad-depois{transition:clip-path 1.1s cubic-bezier(.65,0,.35,1)}
+.card-img.ad.mostra-antes .ad-antes{opacity:1;z-index:1}
+.card-img.ad.mostra-antes .ad-depois{clip-path:inset(0 100% 0 0)}
+.card-img.ad:not(.mostra-antes) .ad-depois{z-index:2;clip-path:inset(0 0 0 0)}
+.card-img.ad.sem-trans *{transition:none!important}
+.ad-tg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:99px;background:var(--navy-dark);box-shadow:0 6px 16px rgba(43,52,58,.18)}
+.ad-tg button{position:relative;z-index:1;border:0;background:none;cursor:pointer;font:500 11.5px/1 "Poppins",sans-serif;color:rgba(255,255,255,.7);padding:8px 13px;border-radius:99px;white-space:nowrap;transition:color .3s}
+.ad-tg button.on{color:var(--navy-dark)}
+.ad-tg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.card-img.ad:not(.mostra-antes) .ad-tg i{transform:translateX(100%)}
+@media (max-width:559px){.ad-tg button{font-size:10.5px;padding:7px 10px}}
+.nb-pag{height:auto!important}
+.nb-sl{height:auto!important;width:100%;aspect-ratio:16/10}
+.nb-sl img{position:static}
+.nb-vista,.nb-sl{aspect-ratio:16/9!important}
+.rail.diag .card-img{aspect-ratio:3/2!important;height:auto!important}
+.rail.diag .card-img.ad img{padding:4% 4% 58px}
+@media (max-width:559px){.rail.diag .card-img.ad img{padding:4% 4% 48px}.ad-tg{bottom:9px}}
+/* início: o que dá pra fazer juntos */
+.svx .sec-head{margin-bottom:14px}
+.svx-tag{display:inline-flex;align-items:center;gap:5px;font:600 10px/1 "Poppins",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;white-space:nowrap;width:max-content}
+.svx-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-profissionais{background:#e7edf1;color:var(--navy-dark)}
+.p-estudantes{background:var(--rose-tint);color:#94766e}
+.p-todos{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px #dcd4cd}
+.svx-leg{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.svx-leg li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.svx-dest{display:grid;gap:18px;background:var(--bg);border-radius:24px;padding:12px;margin-bottom:14px}
+.svx-dest-img{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fff}
+.svx-dest-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3%;box-sizing:border-box;background:#fff;opacity:0;transition:opacity .5s ease}
+.svx-dest-img img.on{opacity:1}
+.svx-dest-txt{display:flex;flex-direction:column;gap:10px;padding:4px 8px 8px}
+.svx-dest-txt h3{margin:2px 0 0;font-size:22px;font-weight:600;color:var(--navy-dark);line-height:1.2}
+.svx-dest-txt p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+.svx-temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.svx-temas button{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;background:#fff;border-radius:12px;padding:10px 11px;font:500 12.5px/1.2 "Poppins",sans-serif;color:var(--navy-dark);text-align:left;transition:background .3s,color .3s,box-shadow .3s}
+.svx-temas button svg{flex:0 0 auto;width:18px;height:18px;color:var(--rose-dark);transition:color .3s}
+.svx-temas button.on{background:var(--navy-dark);color:#fff;box-shadow:0 6px 16px rgba(43,52,58,.16)}
+.svx-temas button.on svg{color:var(--rose-soft)}
+.svx-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:500 13px/1 "Poppins",sans-serif;color:var(--rose-dark);text-decoration:none;width:max-content}
+.svx-link svg{width:14px;height:14px}
+.svx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.svx-card{display:flex;flex-direction:column;height:100%;background:var(--bg);border-radius:18px;padding:8px;text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s}
+.svx-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(43,52,58,.08)}
+.svx-img{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}
+.svx-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.svx-card:hover .svx-img img{transform:scale(1.04)}
+.svx-txt{display:flex;flex-direction:column;gap:5px;padding:10px 4px 4px}
+.svx-txt b{font-size:14px;font-weight:600;color:var(--navy-dark);line-height:1.25}
+.svx-txt small{font-size:12px;line-height:1.4;color:var(--muted)}
+@media (max-width:559px){.svx-txt .svx-tag{font-size:8.5px;padding:4px 7px}.svx-leg{gap:8px 16px}.svx-leg li span{font-size:11.5px}}
+@media (min-width:760px){
+  .svx-dest{grid-template-columns:1.25fr 1fr;align-items:center;padding:14px;gap:28px}
+  .svx-dest-txt{padding:10px 18px 10px 0}
+  .svx-dest-txt h3{font-size:28px}
+  .svx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .svx-txt b{font-size:15px}
+}
+/* entra uma vez quando a pessoa chega */
+.svx-grid li{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s var(--ease)}
+.svx.visto .svx-grid li{opacity:1;transform:none}
+.svx.visto .svx-grid li:nth-child(2){transition-delay:.06s}.svx.visto .svx-grid li:nth-child(3){transition-delay:.12s}.svx.visto .svx-grid li:nth-child(4){transition-delay:.18s}.svx.visto .svx-grid li:nth-child(5){transition-delay:.24s}.svx.visto .svx-grid li:nth-child(6){transition-delay:.3s}.svx.visto .svx-grid li:nth-child(7){transition-delay:.36s}.svx.visto .svx-grid li:nth-child(8){transition-delay:.42s}.svx.visto .svx-grid li:nth-child(9){transition-delay:.48s}
+@media (prefers-reduced-motion:reduce){.svx-grid li{opacity:1;transform:none;transition:none}}
+@media (min-width:1024px){.wrap:has(> .intro) > .svx{grid-column:1/-1;margin-top:72px}}
+
+.svx-img{aspect-ratio:16/10!important}
+.svx-img img[src*="slides-"]{object-position:left center}
+.detalh-temas{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
+@media (min-width:760px){.detalh-temas{display:flex!important;flex-wrap:wrap;gap:8px}.detalh-temas button{background:var(--white)}}
+.detalh-temas button:hover{background:var(--navy-dark);color:#fff}
+.detalh-temas button:hover svg{color:var(--rose-soft)}

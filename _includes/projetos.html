@@ -3,16 +3,24 @@
   softwares e créditos). Parâmetros: lista (projetos), id (prefixo único), ajuste ("inteira" = capa sem corte),
   fiz e softwares (padrão da seção, quando o projeto não tem os seus), papel ("arquiteto" ou "aluno").
 {%- endcomment -%}
-<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% elsif include.ajuste == 'slide' %} wide{% elsif include.ajuste == 'doc' %} wide doc{% endif %}" data-trilho>
+<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% elsif include.ajuste == 'slide' %} wide{% elsif include.ajuste == 'doc' %} wide doc{% elsif include.ajuste == 'diag' %} diag{% endif %}" data-trilho>
   {%- for p in include.lista %}
   {%- assign capa = p.imagens | first %}
   {%- assign fiz = p.fiz | default: include.fiz %}
   {%- assign softs = p.softwares | default: include.softwares %}
   <figure class="card" data-projeto tabindex="0">
+    {%- if p.antes %}
+    <div class="card-img ad" data-ad>
+      <img class="ad-depois" src="{{ capa.imagem | relative_url }}" alt="{{ p.nome | escape }}: como ficou" loading="lazy" decoding="async">
+      <img class="ad-antes" src="{{ p.antes | relative_url }}" alt="{{ p.nome | escape }}: como chegou" loading="lazy" decoding="async">
+      <span class="ad-tg" role="group" aria-label="antes e depois"><button type="button" data-ad-ver="antes">como chegou</button><button type="button" data-ad-ver="depois" class="on">como ficou</button><i aria-hidden="true"></i></span>
+    </div>
+    {%- else %}
     <div class="card-img">
       <img src="{{ p.capa | default: capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async">
       {%- if p.imagens.size > 1 %}<span class="count glass">{% include icone.html nome="fotos" %}{{ p.imagens.size }}</span>{% endif %}
     </div>
+    {%- endif %}
     <figcaption><b>{{ p.nome | escape }}</b>{% if p.arquiteto and p.arquiteto != '' %}<span>arq. {{ p.arquiteto | escape }}</span>{% elsif p.credito %}<span>{{ p.credito | escape }}</span>{% endif %}</figcaption>
     <template>
       <div class="pj-info" data-nome="{{ p.nome | escape }}">
