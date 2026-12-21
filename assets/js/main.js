@@ -460,6 +460,8 @@ document.addEventListener('DOMContentLoaded', () => {
       marcar(k);
       nv.classList.toggle('perto', k >= 0);
       if (tudo) tudo.hidden = k < 0;
+      /* zoom: só a parte escolhida fica nítida; o resto da prancha desfoca */
+      partes.forEach((p, n) => p.classList.toggle('alvo', n === k));
       if (k < 0) { zoom.style.transform = ''; return; }
       const d = pins[k].dataset;
       const x = +d.x, y = +d.y, w = +d.w, h = +d.h;
@@ -760,40 +762,37 @@ document.addEventListener('DOMContentLoaded', () => {
       /* no celular sempre passam sozinhas, lado a lado; no computador, até 3 ficam paradas */
       
       if (n === 1) { rail.classList.add('poucas', 'n1'); return; }
-      /* nota + iniciais em cima; embaixo, 4 avaliações (2 no celular) que trocam uma de cada vez, em cascata, sem parar */
-      rail.classList.add('troca');
+      /* nota + iniciais em cima; embaixo, todas as avaliações passando devagar, sem parar
+         (no computador, duas faixas em sentidos opostos). Cartões do mesmo tamanho: nada pula. */
       const cards = Array.from(rail.children);
       const media = (lista.reduce((t, a) => t + (a.estrelas || 5), 0) / lista.length).toFixed(1).replace('.', ',');
       const resumo = document.createElement('div');
       resumo.className = 'aval-resumo';
       resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">${lista.length === 1 ? '1 cliente avaliou' : lista.length + ' clientes já avaliaram'}</span><span class="aval-resumo-ini">${lista.slice(0, 6).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
       rail.before(resumo);
-      const vagas = Math.min(cards.length, window.innerWidth >= 760 ? 4 : 2);
+      const duas = window.innerWidth >= 900 && cards.length >= 6;
+      const grupos = duas ? [cards.filter((_, i) => i % 2 === 0), cards.filter((_, i) => i % 2 === 1)] : [cards];
+      rail.className = 'avals-faixas';
       rail.innerHTML = '';
-      const slots = [];
-      for (let k = 0; k < vagas; k++) {
-        const sl = document.createElement('div');
-        sl.className = 'aval-slot';
-        sl.appendChild(cards[k].cloneNode(true));
-        rail.appendChild(sl);
-        slots.push(k);
-      }
-      if (cards.length <= vagas) return;
-      let prox = vagas, vez = 0, visto = false;
-      new IntersectionObserver(([e]) => { visto = e.isIntersecting; }, { threshold: 0.2 }).observe(rail);
-      setInterval(() => {
-        if (!visto || document.hidden) return;
-        const k = vez % vagas; vez++;
-        const sl = rail.children[k];
-        sl.classList.add('sai');
-        setTimeout(() => {
-          sl.innerHTML = '';
-          sl.appendChild(cards[prox].cloneNode(true));
-          slots[k] = prox; prox = (prox + 1) % cards.length;
-          while (slots.includes(prox) && cards.length > vagas) prox = (prox + 1) % cards.length;
-          sl.classList.remove('sai');
-        }, 650);
-      }, 3200);
+      grupos.forEach((g, gi) => {
+        const faixa = document.createElement('div');
+        faixa.className = 'aval-faixa' + (gi === 1 ? ' volta' : '');
+        const trilha = document.createElement('div');
+        trilha.className = 'aval-trilha';
+        // duas cópias seguidas: quando a primeira sai, a segunda já está no lugar (giro contínuo, sem salto)
+        // cada volta cobre a tela toda (com poucas avaliações, a sequência se repete) e vai em dobro
+        const seq = [];
+        while (seq.length * 316 < Math.max(window.innerWidth, 1200) + 316) seq.push(...g);
+        [0, 1].forEach((c) => seq.forEach((card, i) => {
+          const el = card.cloneNode(true);
+          el.style.setProperty('--cor', String((cards.indexOf(card)) % 3));
+          if (c || i >= g.length) el.setAttribute('aria-hidden', 'true');
+          trilha.appendChild(el);
+        }));
+        trilha.style.setProperty('--dur', `${Math.max(30, seq.length * 9)}s`);
+        faixa.appendChild(trilha);
+        rail.appendChild(faixa);
+      });
       return;
       const orig = Array.from(rail.children);
       orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });

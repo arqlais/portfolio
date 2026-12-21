@@ -43,7 +43,7 @@
       <li><button type="button" data-i="{{ forloop.index0 }}"><span class="nv-n">{{ forloop.index }}</span><span><b>{{ p.titulo | escape }}</b><small>{{ p.texto | escape }}</small></span></button></li>
       {%- endfor %}
     </ol>
-    {%- if include.lado %}
+    {%- if include.lado and include.fonte %}
     <a class="svx-link" href="{{ '/arquitetos/#detalhamento' | relative_url }}">ver as pranchas {% include icone.html nome="seta" %}</a>
     </div>{% endif %}
     {%- endunless %}
