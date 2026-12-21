@@ -1750,3 +1750,16 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .ad-tg i{top:4px!important;bottom:4px!important;left:4px!important;width:calc(50% - 4px)!important}
 /* comparar: respeita o enquadramento escolhido (ex.: portaria do Terra Vitta mostra a placa inteira) */
 .cmp img[style*="--fx"]{object-position:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transform-origin:var(--fx,50%) var(--fy,50%)}
+
+/* início (computador): prancha à esquerda; título, texto e lista 1 a 6 à direita */
+@media (min-width:1024px){
+  .svx-nv{display:block!important;padding:0!important;background:none!important}
+  .svx-nv .nv{margin:0 0 28px}
+  .nv-lado .nv-corpo{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+  .nv-lado .nv-head{display:block;margin:0 0 12px}
+  .nv-lado .nv-head p{text-align:left;max-width:none;margin:6px 0 0}
+  .nv-lado .nv-head h3{font-size:32px}
+  .nv-lado .nv-lista{gap:2px;margin:0 0 14px}
+  .nv-lado .nv-lista button{padding:7px 10px}
+  .nv-lado .nv-lista small{font-size:12px}
+}
