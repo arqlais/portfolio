@@ -461,9 +461,10 @@ document.addEventListener('DOMContentLoaded', () => {
       nv.classList.toggle('perto', k >= 0);
       if (tudo) tudo.hidden = k < 0;
       /* zoom: só a parte escolhida fica nítida; o resto da prancha desfoca */
-      partes.forEach((p, n) => p.classList.toggle('alvo', n === k));
       if (k < 0) { zoom.style.transform = ''; return; }
       const d = pins[k].dataset;
+      /* vidro leve em volta: só a parte escolhida fica nítida */
+      ['x', 'y', 'w', 'h'].forEach((c) => zoom.style.setProperty('--f' + c, d[c]));
       const x = +d.x, y = +d.y, w = +d.w, h = +d.h;
       const s = Math.min(0.9 / w, 0.9 / h, 2.2);
       let tx = 0.5 - s * (x + w / 2), ty = 0.5 - s * (y + h / 2);
@@ -834,6 +835,41 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', encaixa);
   window.addEventListener('load', encaixa);
   encaixa();
+
+  /* ---------- Setinhas iguais em todo trilho que tem mais pro lado (e nenhuma quando tudo cabe) ---------- */
+  const seta = (d) => `<button type="button" class="rail-btn" aria-label="${d < 0 ? 'anterior' : 'próximo'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${d < 0 ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6'}"/></svg></button>`;
+  $$('.rail:not(.round), .cmp-rail').forEach((t) => {
+    let pe = t.nextElementSibling;
+    const nova = !pe || !pe.classList.contains('rail-foot');
+    if (nova) {
+      pe = document.createElement('div');
+      pe.className = 'rail-foot rail-foot-x';
+      pe.innerHTML = seta(-1) + seta(1);
+      t.after(pe);
+    }
+    const [ant, prox] = pe.querySelectorAll('.rail-btn');
+    if (!ant || !prox) return;
+    const passo = () => {
+      const c = t.firstElementChild;
+      return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(t).columnGap) || 12) : t.clientWidth;
+    };
+    if (nova) {
+      ant.addEventListener('click', () => t.scrollBy({ left: -passo(), behavior: 'smooth' }));
+      prox.addEventListener('click', () => t.scrollBy({ left: passo(), behavior: 'smooth' }));
+    }
+    const upd = () => {
+      const max = t.scrollWidth - t.clientWidth;
+      const tem = max > 4 && !t.classList.contains('cabe');
+      pe.classList.toggle('tem-mais', tem);
+      pe.classList.toggle('sem-mais', !tem);
+      ant.disabled = t.scrollLeft <= 4;
+      prox.disabled = t.scrollLeft >= max - 4;
+    };
+    t.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    window.addEventListener('load', upd);
+    upd();
+  });
 
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');

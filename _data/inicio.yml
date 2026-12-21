@@ -137,6 +137,8 @@ nivel_chamada: "uma prancha de perto"
 nivel_titulo: "marcenaria em *detalhes*"
 nivel_texto: "uma prancha real de marcenaria residencial. toque nos números e veja o que vai em cada parte."
 nivel_imagem: /assets/img/nichos/marc-godoy-limpa.webp
+nivel_w: 2200
+nivel_h: 1664
 nivel_alt: "Prancha de marcenaria residencial com isométricas, detalhe da fita de LED, vistas cotadas, materiais e bancada em pedra"
 nivel_pontos:
   - {titulo: "isométrica", texto: "o móvel em 3D, pra entender o todo antes das medidas", x: 0.05, y: 0.05, w: 0.2, h: 0.29, px: 0.15, py: 0.2}

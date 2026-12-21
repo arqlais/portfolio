@@ -192,6 +192,8 @@ nivel_chamada: "uma prancha de perto"
 nivel_titulo: "nível de *detalhe*"
 nivel_texto: "uma prancha real de cozinha. toque nos números e veja o que vai em cada parte."
 nivel_imagem: /assets/img/detalhamento/detalh-apto-02.webp
+nivel_w: 2200
+nivel_h: 1390
 nivel_alt: "Prancha de detalhamento de cozinha com isométrica, vistas cotadas, plantas, materiais e detalhe do armário"
 nivel_pontos:
   - {titulo: "isométrica", texto: "a cozinha em 3D, pra entender o todo", x: 0.03, y: 0.04, w: 0.2, h: 0.34, px: 0.14, py: 0.2}
@@ -199,7 +201,7 @@ nivel_pontos:
   - {titulo: "plantas", texto: "bancada e armários aéreos vistos de cima", x: 0.02, y: 0.44, w: 0.19, h: 0.53, px: 0.12, py: 0.6}
   - {titulo: "vistas laterais", texto: "laterais e alturas internas", x: 0.29, y: 0.44, w: 0.38, h: 0.34, px: 0.46, py: 0.56}
   - {titulo: "materiais", texto: "cada acabamento com nome e fornecedor", x: 0.3, y: 0.8, w: 0.19, h: 0.15, px: 0.29, py: 0.86}
-  - {titulo: "detalhe do armário", texto: "a fita de LED embutida, desenhada de perto", x: 0.51, y: 0.79, w: 0.14, h: 0.18, px: 0.67, py: 0.84}
+  - {titulo: "detalhe do armário", texto: "a fita de LED embutida, desenhada de perto", x: 0.53, y: 0.79, w: 0.13, h: 0.18, px: 0.67, py: 0.84}
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: a modelagem e a composição são minhas; a IA entra no acabamento. e todas as cenas do projeto saem com a mesma luz, como se tivessem sido fotografadas na mesma hora do dia.

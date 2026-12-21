@@ -17,12 +17,13 @@
   </div>
   {%- endunless %}
   <div class="nv-corpo">
-    <div class="nv-tela">
+    <div class="nv-tela"{% if aq.nivel_w %} style="aspect-ratio:{{ aq.nivel_w }} / {{ aq.nivel_h }}"{% endif %}>
       <div class="nv-zoom">
         <img class="nv-base" src="{{ img }}" alt="{{ aq.nivel_alt | escape }}" loading="lazy" decoding="async" draggable="false">
         {%- for p in aq.nivel_pontos %}
         <img class="nv-parte" src="{{ img }}" alt="" aria-hidden="true" draggable="false" style="clip-path:inset({{ p.y | times: 100 }}% {{ 1 | minus: p.x | minus: p.w | times: 100 }}% {{ 1 | minus: p.y | minus: p.h | times: 100 }}% {{ p.x | times: 100 }}%)">
         {%- endfor %}
+        <div class="nv-vidro" aria-hidden="true"><i class="v1"></i><i class="v2"></i><i class="v3"></i><i class="v4"></i></div>
         {%- for p in aq.nivel_pontos %}
         <button type="button" class="nv-pin" data-i="{{ forloop.index0 }}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-w="{{ p.w }}" data-h="{{ p.h }}" style="left:{{ p.px | times: 100 }}%;top:{{ p.py | times: 100 }}%" aria-label="{{ p.titulo | escape }}">{{ forloop.index }}</button>
         {%- endfor %}
