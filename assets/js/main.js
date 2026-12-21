@@ -807,6 +807,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  /* ---------- Trilhos: encaixa quando cabe; degradê só do lado que tem mais ---------- */
+  const LADO = '.cmp-rail, .guide-row, .steps, .nb-abas, .pj-thumbs';
+  const encaixa = () => {
+    $$('.rail:not(.round), .cmp-rail').forEach((t) => {
+      const n = t.children.length;
+      const pode = window.innerWidth >= 760 && n > 0 && n <= 3 && !t.closest('#pranchas');
+      t.classList.remove('cabe');
+      if (pode && t.scrollWidth - t.clientWidth < 140) { t.classList.add('cabe'); t.classList.remove('mais-esq', 'mais-dir'); t.scrollLeft = 0; }
+    });
+    $$(LADO).forEach((t) => {
+      if (t.classList.contains('cabe')) return;
+      const max = t.scrollWidth - t.clientWidth;
+      t.classList.toggle('mais-esq', t.scrollLeft > 4);
+      t.classList.toggle('mais-dir', t.scrollLeft < max - 4);
+    });
+  };
+  $$(LADO).forEach((t) => t.addEventListener('scroll', encaixa, { passive: true }));
+  window.addEventListener('resize', encaixa);
+  window.addEventListener('load', encaixa);
+  encaixa();
+
   /* ---------- Ano atual ---------- */
   const ano = document.querySelector('.js-year');
   if (ano) ano.textContent = new Date().getFullYear();

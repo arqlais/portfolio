@@ -1832,7 +1832,7 @@ body.bk-aberto{overflow:hidden}
 /* degradê completo nas bordas de tudo que desliza (sem corte seco) */
 .rail.mais-dir{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important}
 .rail.mais-esq{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important}
-.rail.mais-esq.mais-dir,.rail.round,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important}
+.rail.mais-esq.mais-dir,.rail.round,:is(.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important}
 @media (min-width:760px){#pranchas .rail{-webkit-mask-image:none!important;mask-image:none!important}}
 @media (min-width:1024px){.sec-split .split-rail .rail.mais-dir,.sec-split .split-rail .rail.mais-esq{-webkit-mask-image:none!important;mask-image:none!important}}
 /* quem já contratou: uma avaliação por vez, em destaque, trocando suave */
@@ -1878,3 +1878,12 @@ body.bk-aberto{overflow:hidden}
 .aval-resumo-ini i{width:26px;height:26px;margin-left:-4px}
 .aval-resumo-ini i:first-child{margin-left:0}
 @media (max-width:767px){.aval-resumo-ini{display:none}}
+/* só degradê quando tem mais pro lado */
+:is(.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs):not(.mais-esq):not(.mais-dir){-webkit-mask-image:none!important;mask-image:none!important}
+:is(.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-dir:not(.mais-esq){-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important}
+:is(.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq:not(.mais-dir){-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important}
+/* quando tudo cabe: encaixa lado a lado, sem arrastar, sem setinha, sem degradê */
+:is(.rail,.cmp-rail).cabe{overflow:visible!important;scroll-snap-type:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important}
+:is(.rail,.cmp-rail).cabe > *{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
+:is(.rail,.cmp-rail).cabe + .rail-foot{display:none!important}
+html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.rail,.cmp-rail).cabe > *{flex:1 1 0!important;width:auto!important;min-width:0!important;max-width:none!important}
