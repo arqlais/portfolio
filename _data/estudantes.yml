@@ -4,8 +4,8 @@ escolha_titulo: do que você *precisa*?
 tambem_titulo: também faço
 titulo: seu TCC com cara de *profissional*
 texto: mapas, pranchas, slides e renders prontos pra banca. você foca no projeto, eu cuido do visual.
-imagem: /assets/img/estudantes/aurora-1-circulo.webp
-imagem_alt: Mapa de uso e ocupação do solo em recorte circular
+imagem: /assets/img/estudantes/salvador-01-c.webp
+imagem_alt: Mapa urbano da Pituba em recorte circular
 botao: pedir orçamento pro meu TCC
 mensagem_whatsapp: Olá, Laís! Sou estudante de arquitetura e quero um orçamento pro meu trabalho.
 etiquetas:
@@ -193,9 +193,9 @@ secoes:
   tipo: diagramas
   chamada: diagramas
   titulo: ideias que se *explicam*
-  texto: 'evolução da forma, estrutura, fluxos e números: o projeto entendido num olhar.'
+  texto: 'evolução da forma, estrutura e implantação. você me manda o que tem, um esboço ou só a ideia, e eu transformo em diagrama.'
   botao: quero diagramas pro meu TCC
-  fiz: 'diagramas e infográficos: ilustração, ícones e diagramação'
+  fiz: 'diagramas: ilustração, cores e diagramação'
   softwares:
   - SketchUp
   - Illustrator
@@ -208,22 +208,12 @@ secoes:
     credito: do terreno ao volume, passo a passo
     imagens:
     - imagem: /assets/img/estudantes/diag-evolucao.webp
-      legenda: ideia inicial do partido
+      legenda: ''
   - nome: diagrama estrutural
     credito: como o prédio se monta
     imagens:
     - imagem: /assets/img/estudantes/diag-estrutural.webp
-      legenda: diagrama estrutural
-  - nome: programa e fluxos
-    credito: ambientes, áreas e percursos
-    imagens:
-    - imagem: /assets/img/estudantes/diag-fluxos.webp
-      legenda: programa e fluxos
-  - nome: o projeto em números
-    credito: infográfico de índices
-    imagens:
-    - imagem: /assets/img/estudantes/diag-numeros.webp
-      legenda: o projeto em números
+      legenda: ''
 - id: slides
   tipo: slides
   chamada: slides de apresentação

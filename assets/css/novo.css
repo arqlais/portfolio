@@ -1326,21 +1326,23 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .plan .tag{display:none!important}
 .plan-cap{margin:0 0 10px;font:italic 400 18px/1.2 "The Seasons",serif;color:var(--rose-dark);letter-spacing:0}
 
-/* passo a passo animado: o tracejado anda e cada etapa se pinta até a entrega */
-.tl-anim .tl-i:not(:last-child)::before{animation:tlAnda 1.4s linear infinite}
-@keyframes tlAnda{to{background-position:0 16px}}
-.tl-anim .tl-i:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:2px;width:1.5px;background:var(--rose-dark);transform:scaleY(0);transform-origin:top;transition:transform .9s var(--ease)}
-.tl-anim .tl-i.feito:not(:last-child)::after{transform:scaleY(1)}
-.tl-anim .tl-ic{transition:background .45s ease,color .45s ease,transform .45s var(--ease),box-shadow .45s ease}
-.tl-anim .tl-i.feito .tl-ic{background:var(--rose-dark);color:#fff;transform:scale(1.08);box-shadow:0 8px 22px rgba(202,159,159,.35)}
-.tl-anim .tl-i.feito:last-child .tl-ic{background:var(--navy-dark);box-shadow:0 0 0 8px rgba(62,77,89,.08),0 8px 22px rgba(43,52,58,.25)}
-.tl-anim .tl-i b,.tl-anim .tl-i span{transition:opacity .45s ease}
-.tl-anim .tl-i:not(.feito) b,.tl-anim .tl-i:not(.feito) span{opacity:.55}
+/* passo a passo animado: quando a pessoa chega, o tracejado se preenche até a entrega (uma vez só) */
+.tl-anim{position:relative}
+.tl-anim .tl-i::before,.tl-anim .tl-i::after{content:none!important}
+.tl-trilho{position:absolute;width:1.5px;pointer-events:none;z-index:0;background:repeating-linear-gradient(to bottom,rgba(62,77,89,.16) 0 5px,transparent 5px 10px)}
+.tl-trilho.deitado{height:1.5px;background:repeating-linear-gradient(to right,rgba(62,77,89,.16) 0 5px,transparent 5px 10px)}
+.tl-trilho i{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--rose-dark) 0 5px,transparent 5px 10px);clip-path:inset(0 0 var(--cheio,100%) 0);transition:clip-path .75s cubic-bezier(.45,0,.25,1)}
+.tl-trilho.deitado i{background:repeating-linear-gradient(to right,var(--rose-dark) 0 5px,transparent 5px 10px);clip-path:inset(0 var(--cheio,100%) 0 0)}
+.tl-anim .tl-i{position:relative;z-index:1}
+.tl-anim .tl-ic{background:var(--white);color:rgba(62,77,89,.4);transition:background .5s ease,color .5s ease,transform .5s var(--ease),box-shadow .5s ease}
+.tl-anim .tl-i:last-child .tl-ic{background:var(--white);color:rgba(62,77,89,.4)}
+.tl-anim .tl-i.feito .tl-ic{background:#f6e9e6;color:var(--rose-dark);transform:scale(1.06);box-shadow:0 0 0 1px rgba(202,159,159,.35),0 8px 20px rgba(202,159,159,.18)}
+.tl-anim .tl-i.feito:last-child .tl-ic{background:var(--navy-dark);color:#fff;box-shadow:0 0 0 6px rgba(62,77,89,.07),0 8px 20px rgba(43,52,58,.2)}
+.tl-anim .tl-i b,.tl-anim .tl-i span{transition:opacity .5s ease}
+.tl-anim .tl-i:not(.feito) b,.tl-anim .tl-i:not(.feito) span{opacity:.5}
 @media (min-width:760px){
-  @keyframes tlAndaH{to{background-position:16px 0}}
-  .tl-anim .tl-i:not(:last-child)::before{animation:tlAndaH 1.4s linear infinite}
-  .tl-anim .tl-i:not(:last-child)::after{left:44px;right:-18px;top:21px;bottom:auto;width:auto;height:1.5px;transform:scaleX(0);transform-origin:left}
-  .tl-anim .tl-i.feito:not(:last-child)::after{transform:scaleX(1)}
+  .tl-anim .tl-i:last-child{justify-items:end;text-align:right}
+  .tl-anim .tl-i:last-child span{margin-left:auto}
 }
 
 /* serviço da avaliação: minúsculo em itálico (estilo B) */
@@ -1352,3 +1354,12 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
   .wrap:has(> .intro){grid-template-areas:"foto nome" "foto txt" "foto nums" "idx idx" "como como" "avals avals"!important}
   .como-inicio{grid-area:como;margin-top:72px}
 }
+/* mapas: giram sem parar, todos do mesmo tamanho, com o raio tracejado em volta */
+.rail.round{padding-top:14px!important;padding-bottom:6px!important;margin-top:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important}
+.rail.round .card .card-img,.rail.round .card.on .card-img{transform:none!important;border-radius:50%;outline:1.5px dashed rgba(62,77,89,.42);outline-offset:6px}
+.rail.round .card figcaption,.rail.round .card.on figcaption{opacity:1!important;transform:none!important;margin-top:12px}
+.rail.round .card:hover .card-img{transform:scale(1.03)!important}
+.hero-circulo{overflow:visible!important;background:none!important}
+.hero-circulo img{border-radius:50%}
+.hero-circulo::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px dashed rgba(62,77,89,.42);pointer-events:none}
+.hero-circulo{position:relative}
