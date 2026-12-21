@@ -2,12 +2,13 @@
   Nível de detalhe com uma prancha real. Ao chegar, as partes da prancha aparecem uma a uma (com o número),
   e no fim a prancha inteira. Tocar num número dá zoom naquela parte. Dados: nivel_* em _data/arquitetos.yml.
   x, y, w, h = região de cada parte (frações da imagem); px, py = posição do número.
-  Parâmetro mini="sim": só a prancha (sem título e sem lista), pra página inicial.
+  Parâmetro mini="sim": só a prancha (sem título e sem lista).
+  Parâmetro lado="sim" (página inicial, computador): título, texto e lista numerada à direita da prancha, sem marca d'água.
 {%- endcomment -%}
 {%- assign aq = site.data.arquitetos -%}
 {%- assign img = aq.nivel_imagem | relative_url -%}
-<div class="nv{% if include.mini %} nv-mini{% endif %}" data-nv>
-  {%- unless include.mini %}
+<div class="nv{% if include.mini %} nv-mini{% endif %}{% if include.lado %} nv-lado{% endif %}" data-nv>
+  {%- unless include.mini or include.lado %}
   <div class="nv-head">
     <span class="eyebrow">{{ aq.nivel_chamada | escape }}</span>
     <h3>{% include destaque.html texto=aq.nivel_titulo %}</h3>
@@ -25,16 +26,25 @@
         <button type="button" class="nv-pin" data-i="{{ forloop.index0 }}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-w="{{ p.w }}" data-h="{{ p.h }}" style="left:{{ p.px | times: 100 }}%;top:{{ p.py | times: 100 }}%" aria-label="{{ p.titulo | escape }}">{{ forloop.index }}</button>
         {%- endfor %}
       </div>
-      <i class="wm">lais3d.com.br · @lais_3d</i>
+      {%- unless include.lado %}<i class="wm">lais3d.com.br · @lais_3d</i>{% endunless %}
       <span class="nv-leg" aria-live="polite"></span>
       <button type="button" class="nv-tudo" data-nv-tudo hidden>{% include icone.html nome="fechar" %}prancha inteira</button>
     </div>
     {%- unless include.mini %}
+    {%- if include.lado %}<div class="nv-dir">
+    <div class="nv-head">
+      <span class="eyebrow">{{ aq.nivel_chamada | escape }}</span>
+      <h3>{% include destaque.html texto=aq.nivel_titulo %}</h3>
+      <p>{{ aq.nivel_texto | escape }}</p>
+    </div>{% endif %}
     <ol class="nv-lista">
       {%- for p in aq.nivel_pontos %}
       <li><button type="button" data-i="{{ forloop.index0 }}"><span class="nv-n">{{ forloop.index }}</span><span><b>{{ p.titulo | escape }}</b><small>{{ p.texto | escape }}</small></span></button></li>
       {%- endfor %}
     </ol>
+    {%- if include.lado %}
+    <a class="svx-link" href="{{ '/arquitetos/#detalhamento' | relative_url }}">ver as pranchas {% include icone.html nome="seta" %}</a>
+    </div>{% endif %}
     {%- endunless %}
   </div>
 </div>
