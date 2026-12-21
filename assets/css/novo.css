@@ -1820,3 +1820,12 @@ body.bk-aberto{overflow:hidden}
 .bk-cel::before{top:calc(var(--w) * .062);width:calc(var(--w) * .3);height:calc(var(--w) * .085);margin-left:calc(var(--w) * -.15);background:#000}
 .bk-cel::after{right:-5px;top:calc(var(--w) * .58);width:3px;height:calc(var(--w) * .27);border-radius:0 3px 3px 0;background:#6f747a}
 .bk-cel-tela{border-radius:calc(var(--w) * .14);padding-top:calc(var(--w) * .2)}
+/* book: iPhone da última geração (proporção 71,5 × 149,6 mm), moldura bem fina */
+.bk-cel{aspect-ratio:71.5/149.6;padding:calc(var(--w) * .026);border-radius:calc(var(--w) * .165)}
+.bk-cel::before{top:calc(var(--w) * .05);width:calc(var(--w) * .27);height:calc(var(--w) * .078);margin-left:calc(var(--w) * -.135)}
+.bk-cel-tela{border-radius:calc(var(--w) * .14);padding-top:calc(var(--w) * .17)}
+.bk-modal .bk-cel{--w:min(78vw,440px,calc((100dvh - 110px) * .478))}
+/* como funciona: tracejado e contorno dos ícones mais finos */
+.tl-trilho{width:1px;margin-left:-.5px}
+.tl-trilho.deitado{height:1px;width:auto;margin-top:-.5px}
+.tl-anim .tl-i.feito .tl-ic{box-shadow:0 0 0 1px #dcbcb5,0 8px 20px rgba(202,159,159,.18)}
