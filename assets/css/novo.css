@@ -1965,3 +1965,9 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 :is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq:not(.mais-dir){-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important}
 :is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq.mais-dir,.rail.round{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
 :is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs):not(.mais-esq):not(.mais-dir):not(.round){-webkit-mask-image:none!important;mask-image:none!important}
+/* avaliações: um desfoque leve em cada lado, macio (sem linha) */
+.avals-faixas{position:relative}
+.avals-faixas::before,.avals-faixas::after{content:'';position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.avals-faixas::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.avals-faixas::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
+@media (max-width:759px){.avals-faixas::before,.avals-faixas::after{width:36px}}
