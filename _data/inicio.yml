@@ -129,7 +129,7 @@ servicos_lista:
   - {titulo: "mapas urbanos", para: ["estudantes"], imagem: "/assets/img/inicio/sv-mapas.webp", link: "/estudantes/#mapas"}
   - {titulo: "pranchas", para: ["estudantes"], imagem: "/assets/img/estudantes/aurora-prancha-1.webp", link: "/estudantes/#pranchas"}
   - {titulo: "diagramas", para: ["estudantes"], imagem: "/assets/img/estudantes/diag-estrutural.webp", link: "/estudantes/#diagramas"}
-  - {titulo: "apresentações e portfólios", para: ["profissionais", "estudantes"], imagem: "/assets/img/inicio/sv-portfolio.webp", link: "/estudantes/#slides"}
+  - {titulo: "apresentações e portfólios", para: ["profissionais", "estudantes"], imagem: "/assets/img/estudantes/portfolio-mariana-01.webp", link: "/estudantes/#slides"}
 servicos_publicos:
   profissionais: "profissionais"
   estudantes: "estudantes"
