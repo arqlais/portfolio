@@ -54,12 +54,19 @@ permalink: /arquitetos/
     </section>
 
     <!-- 2 · RENDER COM IA -->
-    <section class="sec" id="ia">
+    <section class="sec sec-ia" id="ia">
       <div class="sec-head">
         <span class="step"><b>2</b>{{ aq.ia_chamada | escape }}</span>
         <h2>{% include destaque.html texto=aq.ia_titulo %}</h2>
         <p>{{ aq.ia_texto | escape }}</p>
       </div>
+      {%- if aq.ia_vantagens %}
+      <ul class="ia-vant">
+        {%- for v in aq.ia_vantagens %}
+        <li><span class="ia-vant-ic">{% include icone.html nome=v.icone %}</span><b>{{ v.titulo | escape }}</b><small>{{ v.texto | escape }}</small></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
       {% include comparar.html lista=aq.comparacoes %}
       <p class="sub">{{ aq.projetos_titulo | remove: '*' | escape }} <span>{{ aq.projetos.size }} projetos</span></p>
       {% include projetos.html lista=aq.projetos id="arq" %}
@@ -67,13 +74,16 @@ permalink: /arquitetos/
     </section>
 
     <!-- MODELAGEM -->
-    <section class="sec" id="modelagem">
-      <div class="sec-head">
-        <span class="step"><b>✦</b>{{ aq.modelagem_chamada | escape }}</span>
+    <section class="sec sec-split" id="modelagem">
+      <div class="split-txt">
+        <span class="step">{{ aq.modelagem_chamada | escape }}</span>
         <h2>{% include destaque.html texto=aq.modelagem_titulo %}</h2>
         <p>{{ aq.modelagem_texto | escape }}</p>
+        {%- if aq.modelagem_pontos %}
+        <ul class="split-pontos">{% for x in aq.modelagem_pontos %}<li>{% include icone.html nome="check" %}{{ x | escape }}</li>{% endfor %}</ul>
+        {%- endif %}
       </div>
-      {% include projetos.html lista=aq.modelagem_projetos id="modelagem" %}
+      <div class="split-rail">{% include projetos.html lista=aq.modelagem_projetos id="modelagem" %}</div>
     </section>
 
     <!-- V-RAY -->
@@ -132,7 +142,7 @@ permalink: /arquitetos/
       {%- if aq.book_planta %}
       <figure class="plan" data-lb="book-planta" data-caption="{{ aq.book_planta_legenda | escape }} · {{ aq.book_nome | escape }}">
         <img src="{{ aq.book_planta | relative_url }}" alt="{{ aq.book_planta_legenda | escape }}" loading="lazy" decoding="async">
-        <span class="tag glass">{{ aq.book_planta_legenda | escape }}</span>
+        <figcaption class="plan-cap">{{ aq.book_planta_legenda | escape }}</figcaption>
       </figure>
       {%- endif %}
       <a class="next" href="#servicos">próximo: <span>serviços</span>{% include icone.html nome="seta" %}</a>
@@ -154,12 +164,12 @@ permalink: /arquitetos/
     </section>
 
     <!-- 5 · COMO FUNCIONA -->
-    <section class="sec" id="como">
+    <section class="sec sec-como" id="como">
       <div class="sec-head">
         <span class="step"><b>5</b>{{ cf.chamada | escape }}</span>
         <h2>{% include destaque.html texto=cf.titulo %}</h2>
       </div>
-      <ol class="tl">
+      <ol class="tl tl-anim" data-tl>
         {%- for e in cf.etapas %}
         <li class="tl-i"><span class="tl-ic">{% include icone.html nome=e.icone %}</span><div><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div></li>
         {%- endfor %}
