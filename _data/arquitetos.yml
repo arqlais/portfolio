@@ -298,6 +298,79 @@ ia_botao: quero meus renders com IA
 book_titulo: um empreendimento *inteiro*, do 3D ao book
 book_texto: 'combo completo feito por mim: mobiliei a casa inteira, modelei a fachada e o condomínio, fiz todas as imagens e montei o book pra lançar e vender na planta.'
 book_nome: Residencial Terra Vitta
+book_paginas: 34
+book_mock:
+- nome: book de vendas
+  credito: Residencial Terra Vitta
+  imagens:
+  - imagem: /assets/img/book/tv-book-01.webp
+    legenda: página 1 do book de vendas
+  - imagem: /assets/img/book/tv-book-02.webp
+    legenda: página 2 do book de vendas
+  - imagem: /assets/img/book/tv-book-03.webp
+    legenda: página 3 do book de vendas
+  - imagem: /assets/img/book/tv-book-04.webp
+    legenda: página 4 do book de vendas
+  - imagem: /assets/img/book/tv-book-05.webp
+    legenda: página 5 do book de vendas
+  - imagem: /assets/img/book/tv-book-06.webp
+    legenda: página 6 do book de vendas
+  - imagem: /assets/img/book/tv-book-07.webp
+    legenda: página 7 do book de vendas
+  - imagem: /assets/img/book/tv-book-08.webp
+    legenda: página 8 do book de vendas
+  - imagem: /assets/img/book/tv-book-09.webp
+    legenda: página 9 do book de vendas
+  - imagem: /assets/img/book/tv-book-10.webp
+    legenda: página 10 do book de vendas
+  - imagem: /assets/img/book/tv-book-11.webp
+    legenda: página 11 do book de vendas
+  - imagem: /assets/img/book/tv-book-12.webp
+    legenda: página 12 do book de vendas
+  - imagem: /assets/img/book/tv-book-13.webp
+    legenda: página 13 do book de vendas
+  - imagem: /assets/img/book/tv-book-14.webp
+    legenda: página 14 do book de vendas
+  - imagem: /assets/img/book/tv-book-15.webp
+    legenda: página 15 do book de vendas
+  - imagem: /assets/img/book/tv-book-16.webp
+    legenda: página 16 do book de vendas
+  - imagem: /assets/img/book/tv-book-17.webp
+    legenda: página 17 do book de vendas
+  - imagem: /assets/img/book/tv-book-18.webp
+    legenda: página 18 do book de vendas
+  - imagem: /assets/img/book/tv-book-19.webp
+    legenda: página 19 do book de vendas
+  - imagem: /assets/img/book/tv-book-20.webp
+    legenda: página 20 do book de vendas
+  - imagem: /assets/img/book/tv-book-21.webp
+    legenda: página 21 do book de vendas
+  - imagem: /assets/img/book/tv-book-22.webp
+    legenda: página 22 do book de vendas
+  - imagem: /assets/img/book/tv-book-23.webp
+    legenda: página 23 do book de vendas
+  - imagem: /assets/img/book/tv-book-24.webp
+    legenda: página 24 do book de vendas
+  - imagem: /assets/img/book/tv-book-25.webp
+    legenda: página 25 do book de vendas
+  - imagem: /assets/img/book/tv-book-26.webp
+    legenda: página 26 do book de vendas
+  - imagem: /assets/img/book/tv-book-27.webp
+    legenda: página 27 do book de vendas
+  - imagem: /assets/img/book/tv-book-28.webp
+    legenda: página 28 do book de vendas
+  - imagem: /assets/img/book/tv-book-29.webp
+    legenda: página 29 do book de vendas
+  - imagem: /assets/img/book/tv-book-30.webp
+    legenda: página 30 do book de vendas
+  - imagem: /assets/img/book/tv-book-31.webp
+    legenda: página 31 do book de vendas
+  - imagem: /assets/img/book/tv-book-32.webp
+    legenda: página 32 do book de vendas
+  - imagem: /assets/img/book/tv-book-33.webp
+    legenda: página 33 do book de vendas
+  - imagem: /assets/img/book/tv-book-34.webp
+    legenda: página 34 do book de vendas
 book_ficha:
 - rotulo: o que eu fiz
   valor: modelagem, mobiliário, imagens e book
