@@ -1914,10 +1914,6 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
   .avals:has(.avals-rail.troca) .aval-dest{align-items:center;text-align:center}
   .avals:has(.avals-rail.troca) .aval-dest-l{justify-content:center}
 }
-/* prancha: no zoom, o resto desfoca e só a parte escolhida fica nítida */
-.nv-base{transition:opacity .6s ease,filter .6s ease}
-.nv.perto .nv-base{filter:blur(3px) grayscale(.3);opacity:.28}
-.nv.montada .nv-parte.alvo,.nv.perto .nv-parte.alvo{opacity:1;transform:none;transition:opacity .5s ease}
 /* arquitetos: prancha no mesmo formato do início, sem a assinatura por cima */
 .nv-lado .nv-tela .wm{display:none!important}
 @media (min-width:1024px){#detalhamento .nv-lado{margin-top:40px}}
@@ -1947,3 +1943,25 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 .aval-faixa{overflow:hidden!important;scrollbar-width:none}
 .aval-faixa::-webkit-scrollbar{display:none}
 @media (prefers-reduced-motion:reduce){.aval-trilha{animation:aval-passa var(--dur,40s) linear infinite!important}.aval-faixa.volta .aval-trilha{animation-direction:reverse!important}}
+/* prancha: no zoom, um vidro leve cobre o resto e só a parte escolhida fica nítida (sem linha em volta) */
+.nv-tela[style*="aspect-ratio"]{height:auto}
+.nv-vidro{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.nv.perto .nv-vidro{opacity:1}
+.nv-vidro i{position:absolute;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+.nv-vidro .v1{left:0;right:0;top:0;height:calc(var(--fy,0) * 100%)}
+.nv-vidro .v2{left:0;right:0;bottom:0;top:calc((var(--fy,0) + var(--fh,0)) * 100%)}
+.nv-vidro .v3{left:0;top:calc(var(--fy,0) * 100%);height:calc(var(--fh,0) * 100%);width:calc(var(--fx,0) * 100%)}
+.nv-vidro .v4{right:0;top:calc(var(--fy,0) * 100%);height:calc(var(--fh,0) * 100%);left:calc((var(--fx,0) + var(--fw,0)) * 100%)}
+.nv.perto .nv-pin:not(.on){opacity:.35}
+/* setinhas: as mesmas em todo trilho, pequenas; somem quando tudo cabe */
+.rail-foot.tem-mais .rail-btn{width:30px!important;height:30px!important;flex:0 0 30px!important}
+.rail-foot.tem-mais .rail-btn svg{width:13px!important;height:13px!important}
+.rail-foot.sem-mais .rail-btn{display:none!important}
+.rail-foot-x.sem-mais{display:none!important}
+.rail-foot-x.tem-mais{margin-top:10px}
+.sec-ia .rail-foot.tem-mais .rail-btn{background:rgba(255,255,255,.9)}
+/* degradê: só uma beirada fina e macia do lado que tem mais (sem cobrir a imagem) */
+:is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-dir:not(.mais-esq){-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
+:is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq:not(.mais-dir){-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important}
+:is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs).mais-esq.mais-dir,.rail.round{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
+:is(.rail,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs):not(.mais-esq):not(.mais-dir):not(.round){-webkit-mask-image:none!important;mask-image:none!important}
