@@ -32,7 +32,7 @@ detalhamentos:
     legenda: arq. Iasmim R.
   - imagem: /assets/img/nichos/marc-da.webp
     legenda: arq. Mariani C.
-  - imagem: /assets/img/nichos/marc-godoy.webp
+  - imagem: /assets/img/nichos/marc-godoy-limpa.webp
     legenda: arq. Ana Flavia R.
   - imagem: /assets/img/detalhamento/detalh-sobrado-03.webp
     legenda: arq. Anaor G.
@@ -193,7 +193,7 @@ detalhamentos:
 nivel_chamada: "uma prancha de perto"
 nivel_titulo: "nível de *detalhe*"
 nivel_texto: "uma prancha real de marcenaria residencial. toque nos números e veja o que vai em cada parte."
-nivel_imagem: /assets/img/nichos/marc-godoy.webp
+nivel_imagem: /assets/img/nichos/marc-godoy-limpa.webp
 nivel_alt: "Prancha de marcenaria residencial com isométricas, detalhe da fita de LED, vistas cotadas, materiais e bancada em pedra"
 nivel_pontos:
   - {titulo: "isométrica", texto: "o móvel em 3D, pra entender o todo antes das medidas", x: 0.05, y: 0.05, w: 0.2, h: 0.29, px: 0.15, py: 0.2}
