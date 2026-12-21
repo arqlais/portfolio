@@ -118,7 +118,7 @@ detalhamentos:
   - AutoCAD
   - LayOut
 - nome: iluminação e forro
-  credito: luminárias, circuitos e rebaixos · 10 pranchas
+  credito: luminárias, circuitos e rebaixos · 9 pranchas
   capa: /assets/img/nichos/capa-iluminaoeforro.webp
   imagens:
   - imagem: /assets/img/nichos/ilum-wm.webp
@@ -135,8 +135,6 @@ detalhamentos:
     legenda: arq. Renato R.
   - imagem: /assets/img/nichos/ilum-mtg.webp
     legenda: arq. Anna M.
-  - imagem: /assets/img/nichos/forro-eds.webp
-    legenda: arq. Lettycia C.
   - imagem: /assets/img/nichos/forro-ls.webp
     legenda: arq. Daniele R.
   - imagem: /assets/img/nichos/forro-wm.webp
