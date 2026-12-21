@@ -414,8 +414,9 @@ document.addEventListener('DOMContentLoaded', () => {
         avBox.querySelector('[data-avals-lista]').innerHTML = lista.map((a) => `
           <figure class="aval">
             <div class="aval-balao">
-              <div class="aval-top"><div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>${a.servico ? '<em class="aval-serv" title="' + esc(a.servico) + '">' + esc(a.servico) + '</em>' : ''}</div>
+              <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
               <blockquote>${esc(limpo(a.texto))}</blockquote>
+              ${a.servico ? '<p class="aval-feito">' + esc(frase(a.servico)) + '</p>' : ''}
             </div>
             <figcaption>
               <span class="aval-ini">${esc(curto(a.nome).charAt(0))}</span>

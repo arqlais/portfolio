@@ -1275,3 +1275,7 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 }
 
 .pj-slide .wm-box .pj-print{line-height:1}
+/* serviço da avaliação: discreto, rosa e pequeno, embaixo do depoimento (sem fundo, sem cortar) */
+.aval-feito{margin:12px 0 0;font:400 11.5px/1.45 "Poppins",system-ui,sans-serif;color:var(--rose-dark);opacity:.85;letter-spacing:0;text-transform:none}
+.aval-balao{display:flex;flex-direction:column}
+.aval-balao blockquote{flex:1 1 auto}
