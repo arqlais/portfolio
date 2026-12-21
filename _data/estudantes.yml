@@ -430,6 +430,10 @@ secoes:
   capa: /assets/img/compare/poty-fachada-ia.webp
   botao: quero renders pro meu TCC
   comparacoes:
+  - ambiente: vista aérea
+    credito: Arena Poty · Cláudio C.
+    imagem_print: /assets/img/compare/poty-aerea-print.webp
+    imagem_ia: /assets/img/compare/poty-aerea-ia.webp
   - ambiente: fachada
     credito: Arena Poty · Cláudio C.
     imagem_print: /assets/img/compare/poty-fachada-print.webp
