@@ -347,10 +347,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const deitado = Math.abs(a1.x - a0.x) > Math.abs(a1.y - a0.y);
       trilho.classList.toggle('deitado', deitado);
       trilho.style.left = `${a0.x}px`; trilho.style.top = `${a0.y}px`;
-      trilho.style.width = deitado ? `${a1.x - a0.x}px` : '';
+      const fimX = deitado ? tl.getBoundingClientRect().width : a1.x;
+      trilho.style.width = deitado ? `${fimX - a0.x}px` : '';
       trilho.style.height = deitado ? '' : `${a1.y - a0.y}px`;
-      const total = deitado ? a1.x - a0.x : a1.y - a0.y;
-      const ate = k < 0 ? 0 : (deitado ? centro(ic[k]).x - a0.x : centro(ic[k]).y - a0.y);
+      const total = deitado ? fimX - a0.x : a1.y - a0.y;
+      const fim = k >= ic.length - 1;
+      const ate = k < 0 ? 0 : fim ? total : (deitado ? centro(ic[k]).x - a0.x : centro(ic[k]).y - a0.y);
       cheio.style.setProperty('--cheio', total > 0 ? `${Math.max(0, 100 - (ate / total) * 100)}%` : '100%');
     };
     medir();
@@ -543,8 +545,46 @@ document.addEventListener('DOMContentLoaded', () => {
             </figcaption>
           </figure>`).join('');
         avBox.hidden = false;
+        destaques(lista);
       })
       .catch(() => {});
+    /* destaques: o que mais aparece nas avaliações (no texto e nas opções que o cliente marcou) */
+    const TEMAS = [
+      ['atendimento atencioso', /atend|atencios|atenc|gentil|educad|simpat|querid|acolh/],
+      ['entrega no prazo', /prazo|rapid|agil|pontual|antes do tempo|super rapido/],
+      ['qualidade impecável', /qualidade|perfeit|impec|lind|incrivel|maravilh|excelente|espetac|\btop\b/],
+      ['comunicação fácil', /comunica|pacien|disponi|respond|ajuste|escut|entendeu/],
+      ['criatividade', /criativ|ideia|sugest/],
+      ['cuidado com os detalhes', /detalh|caprich|cuidado/],
+      ['profissionalismo', /profission|competen|seguranc|confian/],
+      ['indicam pra outras pessoas', /recomend|indic/],
+    ];
+    const tira = (t) => String(t || '').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function destaques(lista) {
+      const conta = TEMAS.map(([nome, re]) => ({ nome, n: lista.filter((a) => re.test(tira(a.texto))).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+      if (conta.length < 2) return;
+      const caixa = document.createElement('div');
+      caixa.className = 'aval-dest';
+      caixa.innerHTML = '<span class="aval-dest-t">o que mais aparece nas avaliações</span><div class="aval-dest-l"></div>';
+      avBox.appendChild(caixa);
+      const l = caixa.querySelector('.aval-dest-l');
+      const POR = 4;
+      let ini = 0;
+      const pinta = () => {
+        const parte = conta.length > POR ? Array.from({ length: POR }, (_, j) => conta[(ini + j) % conta.length]) : conta;
+        l.classList.remove('on');
+        setTimeout(() => {
+          l.innerHTML = parte.map((x) => `<span class="ad"><b>${esc(x.nome)}</b><small>${x.n} ${x.n === 1 ? 'avaliação' : 'avaliações'}</small></span>`).join('');
+          l.classList.add('on');
+        }, 260);
+      };
+      pinta();
+      if (conta.length > POR) {
+        let visivel = false;
+        new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { threshold: 0.3 }).observe(caixa);
+        setInterval(() => { if (!visivel || document.hidden) return; ini = (ini + POR) % conta.length; pinta(); }, 4200);
+      }
+    }
   }
 
   /* ---------- Ano atual ---------- */

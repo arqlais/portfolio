@@ -1342,12 +1342,11 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .tl-anim .tl-i:not(.feito) b,.tl-anim .tl-i:not(.feito) span{opacity:.5}
 @media (min-width:760px){
   .tl-anim{gap:24px!important;align-items:start!important}
-  .sec-como .sec-head,.como-inicio .sec-head{display:block!important;text-align:center}
-  .sec-como .sec-head .step,.como-inicio .sec-head .step{justify-content:center}
-  .tl-anim .tl-i{justify-items:center;text-align:center}
-  .tl-anim .tl-ic{margin:0 auto!important;width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important}
+  .sec-como .sec-head,.como-inicio .sec-head{display:block!important}
+  .tl-anim .tl-i{justify-items:start;text-align:left}
+  .tl-anim .tl-ic{margin:0!important;width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important}
   .tl-anim .tl-i b{padding-top:14px}
-  .tl-anim .tl-i span{max-width:26ch;margin:4px auto 0}
+  .tl-anim .tl-i span{max-width:30ch;margin:4px 0 0}
 }
 
 /* serviço da avaliação: minúsculo em itálico (estilo B) */
@@ -1357,7 +1356,8 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .como-inicio{margin-top:40px}
 @media (min-width:1024px){
   .wrap:has(> .intro){grid-template-areas:"foto nome" "foto txt" "foto nums" "idx idx" "como como" "avals avals"!important}
-  .como-inicio{grid-area:como;margin-top:72px}
+  .como-inicio{grid-area:como;margin-top:24px}
+  .wrap:has(> .intro) .como-inicio{margin-bottom:56px}
 }
 /* mapas: giram sem parar, todos do mesmo tamanho, com o raio tracejado em volta */
 .rail.round{padding-top:14px!important;padding-bottom:6px!important;margin-top:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important}
@@ -1395,3 +1395,12 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .rail.mais-esq{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 100%)!important}
 .rail.mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 95%,rgba(0,0,0,.45) 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 95%,rgba(0,0,0,.45) 100%)!important}
 .rail.round{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,#000 6%,#000 94%,rgba(0,0,0,.3) 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,#000 6%,#000 94%,rgba(0,0,0,.3) 100%)!important}
+/* destaques das avaliações: o que os clientes mais citam, trocando com calma */
+.aval-dest{margin:26px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left}
+.aval-dest-t{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dark)}
+.aval-dest-l{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px;min-height:44px;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s var(--ease)}
+.aval-dest-l.on{opacity:1;transform:none}
+.ad{display:inline-flex;align-items:baseline;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(202,159,159,.28)}
+.ad b{font:italic 400 17px/1 "The Seasons",serif;color:var(--navy-dark)}
+.ad small{font-size:11px;color:rgba(62,77,89,.55)}
+@media (max-width:759px){.ad{padding:8px 13px}.ad b{font-size:15px}}
