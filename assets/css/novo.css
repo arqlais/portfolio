@@ -1778,9 +1778,20 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .tl-trilho i{background:repeating-linear-gradient(to bottom,#dcbcb5 0 6px,transparent 6px 12px)}
 .tl-trilho.deitado i{background:repeating-linear-gradient(to right,#dcbcb5 0 6px,transparent 6px 12px)}
 /* book de vendas: celular com as páginas rolando sozinhas */
-.bk-cel{position:relative;width:min(272px,76vw);aspect-ratio:9/18.6;margin:8px auto 0;padding:9px;border-radius:42px;background:#1d2226;box-shadow:0 0 0 1px #3a4148 inset,0 24px 50px rgba(43,52,58,.22),0 6px 14px rgba(43,52,58,.12)}
+.bk-cel{position:relative;width:min(300px,78vw,calc((100dvh - 80px) * .484));aspect-ratio:9/18.6;margin:0;padding:9px;border-radius:42px;background:#1d2226;box-shadow:0 0 0 1px #3a4148 inset,0 24px 50px rgba(43,52,58,.22),0 6px 14px rgba(43,52,58,.12)}
 .bk-cel::before{content:"";position:absolute;top:17px;left:50%;width:76px;height:20px;margin-left:-38px;border-radius:99px;background:#0d1012;z-index:3}
 .bk-cel::after{content:"";position:absolute;right:-3px;top:110px;width:3px;height:58px;border-radius:0 3px 3px 0;background:#2b3238}
 .bk-cel-tela{height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:34px;background:#0b0d0b;padding:44px 8px 14px;display:flex;flex-direction:column;gap:7px;scrollbar-width:none}
 .bk-cel-tela::-webkit-scrollbar{display:none}
 .bk-cel-tela img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;flex:none;-webkit-user-drag:none;user-select:none}
+/* book: botão chamativo abre o celular sozinho, com o fundo desfocado */
+.bk-abrir{display:flex;justify-content:center;margin:14px 0 6px}
+.bk-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:rgba(31,38,44,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:bkModal .25s ease-out both}
+.bk-modal[hidden]{display:none}
+.bk-modal .bk-cel{animation:bkSobe .35s cubic-bezier(.2,.8,.2,1) both}
+.bk-fechar{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:999px;border:0;background:#fff;color:var(--navy-dark);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bk-fechar svg{width:18px;height:18px}
+body.bk-aberto{overflow:hidden}
+@keyframes bkModal{from{opacity:0}to{opacity:1}}
+@keyframes bkSobe{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bk-modal,.bk-modal .bk-cel{animation:none}}

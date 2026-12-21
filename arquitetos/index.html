@@ -136,12 +136,16 @@ permalink: /arquitetos/
         {%- endfor %}
       </ul>
       <p class="sub-t">o book do jeito que foi entregue · {{ aq.book_paginas }} páginas</p>
+      <p class="bk-abrir"><button type="button" class="pill pill-dark pill-big cta-anim" data-bkabrir>{% include icone.html nome="livro" %} ver o book por dentro</button></p>
+      <div class="bk-modal" data-bkmodal hidden role="dialog" aria-modal="true" aria-label="book de vendas">
+      <button type="button" class="bk-fechar" data-bkfechar aria-label="fechar">{% include icone.html nome="fechar" %}</button>
       <div class="bk-cel" data-bkcel aria-label="o book de vendas rolando na tela do celular">
         <div class="bk-cel-tela" data-bkcel-tela>
           {%- for im in aq.book_mock.first.imagens %}
           <img src="{{ im.imagem | relative_url }}" alt="{{ im.legenda | escape }}" {% unless forloop.index < 5 %}loading="lazy" {% endunless %}decoding="async" draggable="false">
           {%- endfor %}
         </div>
+      </div>
       </div>
       <p class="sub-t">antes e depois: print × imagem final</p>
       {% include comparar.html lista=aq.book_comparacoes %}

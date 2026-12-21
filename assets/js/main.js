@@ -502,6 +502,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
+  /* ---------- Book: o botão abre o celular por cima, com o fundo desfocado ---------- */
+  $$('[data-bkabrir]').forEach((bt) => {
+    const m = bt.closest('section').querySelector('[data-bkmodal]');
+    if (!m) return;
+    document.body.appendChild(m);
+    const tela = m.querySelector('[data-bkcel-tela]');
+    const fechar = () => { m.hidden = true; document.body.classList.remove('bk-aberto'); bt.focus(); };
+    bt.addEventListener('click', () => { if (tela) tela.scrollTop = 0; m.hidden = false; document.body.classList.add('bk-aberto'); m.querySelector('[data-bkfechar]').focus(); });
+    m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('[data-bkfechar]')) fechar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) fechar(); });
+  });
+
   /* ---------- Book no celular: as páginas rolam sozinhas; dá pra rolar com o dedo ---------- */
   $$('[data-bkcel]').forEach((cel) => {
     const tela = cel.querySelector('[data-bkcel-tela]');
