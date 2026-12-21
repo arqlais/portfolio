@@ -1814,3 +1814,9 @@ body.bk-aberto{overflow:hidden}
   .como-inicio .tl-i > div > span{display:none}
   .como-inicio .tl-i > div{align-self:center}
 }
+/* book: celular no formato de iPhone (moldura fina, cantos bem redondos, ilha no topo, botões dos lados) */
+.bk-cel{--w:min(300px,78vw);width:var(--w);aspect-ratio:71.5/147;padding:calc(var(--w) * .035);border-radius:calc(var(--w) * .17);background:#111315;box-shadow:0 0 0 2px #8e9399,0 0 0 3px #5d6268,0 28px 60px rgba(43,52,58,.28)}
+.bk-modal .bk-cel{--w:min(78vw,440px,calc((100dvh - 110px) * .486));width:var(--w)}
+.bk-cel::before{top:calc(var(--w) * .062);width:calc(var(--w) * .3);height:calc(var(--w) * .085);margin-left:calc(var(--w) * -.15);background:#000}
+.bk-cel::after{right:-5px;top:calc(var(--w) * .58);width:3px;height:calc(var(--w) * .27);border-radius:0 3px 3px 0;background:#6f747a}
+.bk-cel-tela{border-radius:calc(var(--w) * .14);padding-top:calc(var(--w) * .2)}
