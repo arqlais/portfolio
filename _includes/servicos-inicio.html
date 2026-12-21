@@ -1,5 +1,5 @@
 {%- comment -%}
-  Página inicial: o detalhamento em destaque (com a animação de um detalhamento sendo feito) e os outros serviços em cartões.
+  Página inicial: o detalhamento em destaque (com a prancha real se montando) e os outros serviços em cartões.
   Cada cartão diz pra quem é: profissionais, estudantes ou os dois. Textos e imagens em _data/inicio.yml (servicos_*).
 {%- endcomment -%}
 {%- assign i = site.data.inicio -%}
@@ -12,7 +12,7 @@
     <p>{{ i.servicos_texto | escape }}</p>
   </div>
   <article class="svx-dest">
-    {% include detalhe-anim.html %}
+    {% include nivel.html mini="sim" %}
     <div class="svx-dest-txt">
       <span class="svx-pub">{% for q in d.para %}<i class="q-{{ q }}">{{ pub[q] }}</i>{% endfor %}</span>
       <h3>{{ d.titulo | escape }}</h3>
