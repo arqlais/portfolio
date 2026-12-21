@@ -77,6 +77,7 @@
     fields: [
       { type: 'duas', campos: [texto('nome', 'nome (em minúsculo)'), texto('credito', 'descrição curta')] },
       { type: 'duas', campos: [texto('arquiteto', 'arquiteto (sobrenome abreviado, ex.: Natasha V.)'), { type: 'image', name: 'capa', label: 'capa (opcional)', pasta, proporcao: '4/3', curto: true }] },
+      texto('aba', 'nome da aba (só no notebook, opcional)'),
       textoLongo('fiz', 'o que eu fiz'),
       { type: 'list', name: 'softwares', label: 'softwares', singular: 'software', layout: 'chips' },
       { type: 'list', name: 'imagens', label: 'imagens (a primeira é a capa se não tiver capa)', singular: 'imagem', layout: 'grade', fotoEmMassa: 'imagem',
@@ -357,7 +358,7 @@
         { titulo: 'blocos', campos: [
           { type: 'list', name: 'secoes', label: '', singular: 'bloco', resumo: (x) => x.chamada,
             fields: [
-              { type: 'opcoes', name: 'tipo', label: 'tipo', opcoes: [['mapas', 'mapas (círculos)'], ['pranchas', 'pranchas'], ['diagramas', 'diagramas'], ['slides', 'slides'], ['galeria', 'galeria']] },
+              { type: 'opcoes', name: 'tipo', label: 'tipo', opcoes: [['mapas', 'mapas (círculos)'], ['pranchas', 'pranchas'], ['diagramas', 'diagramas'], ['slides', 'slides'], ['notebook', 'notebook (slides e portfólios em abas)'], ['galeria', 'galeria']] },
               { type: 'duas', campos: [texto('chamada', 'chamada'), titulo()] },
               textoLongo('texto', 'texto'),
               { type: 'duas', campos: [texto('curto', 'nome curto (início)'), texto('frase', 'frase curta (início)')] },

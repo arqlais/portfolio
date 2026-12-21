@@ -1363,3 +1363,25 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .hero-circulo img{border-radius:50%}
 .hero-circulo::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px dashed rgba(62,77,89,.42);pointer-events:none}
 .hero-circulo{position:relative}
+/* notebook: apresentações e portfólios em abas, a tela desce sozinha */
+.nb{max-width:900px;margin:8px auto 0;position:relative}
+.nb-tela{background:#2f3a44;border-radius:18px 18px 6px 6px;padding:10px 10px 12px;box-shadow:0 24px 50px rgba(43,52,58,.16)}
+.nb-abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 2px 8px;scroll-behavior:smooth}
+.nb-abas::-webkit-scrollbar{display:none}
+.nb-aba{flex:0 0 auto;border:0;cursor:pointer;font:500 11.5px/1 "Poppins",system-ui,sans-serif;color:rgba(255,255,255,.55);background:rgba(255,255,255,.06);padding:8px 14px;border-radius:9px;transition:background .3s,color .3s;white-space:nowrap}
+.nb-aba b{font-weight:500}
+.nb-aba:hover{color:#fff}
+.nb-aba.on{background:#f6e9e6;color:var(--navy-dark)}
+.nb-vista{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:0;padding:0;margin:0;border-radius:6px;background:#fff;cursor:zoom-in}
+.nb-pag{position:absolute;inset:0 0 auto 0;display:flex;flex-direction:column;opacity:0;transition:opacity .5s ease;will-change:transform}
+.nb-pag.on{opacity:1}
+.nb-pag img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.nb-vista .wm{position:absolute;right:10px;bottom:8px;font:400 9px/1 "Poppins",sans-serif;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none;font-style:normal}
+.nb-base{position:relative;height:14px;margin:0 -5%;background:linear-gradient(#e7e1dc,#cfc7c1);border-radius:2px 2px 14px 14px;box-shadow:0 10px 20px rgba(43,52,58,.12)}
+.nb-base span{position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);background:#c2b9b2;border-radius:0 0 8px 8px}
+.nb-leg{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 0;text-align:center}
+.nb-leg b{font-size:15px;font-weight:600;color:var(--navy-dark)}
+.nb-leg span{font-size:13px;color:rgba(62,77,89,.6)}
+.nb-abrir{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:500 13px/1 "Poppins",sans-serif;color:var(--rose-dark);padding:4px 0}
+.nb-abrir svg{width:14px;height:14px}
+@media (max-width:759px){.nb-tela{padding:7px 7px 9px;border-radius:14px 14px 5px 5px}.nb-aba{font-size:10.5px;padding:7px 11px}.nb-base{height:10px}}

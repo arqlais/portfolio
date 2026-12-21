@@ -371,6 +371,59 @@ document.addEventListener('DOMContentLoaded', () => {
     ob.observe(tl);
   });
 
+  /* ---------- Notebook: a tela desce pelas páginas de cada trabalho e depois troca de aba ---------- */
+  $$('[data-nb]').forEach((nb) => {
+    const abas = $$('.nb-aba', nb), pags = $$('.nb-pag', nb), fichas = $$('.nb-ficha', nb);
+    const vista = nb.querySelector('.nb-vista');
+    const nome = nb.querySelector('[data-nb-nome]'), cred = nb.querySelector('[data-nb-cred]');
+    if (!pags.length) return;
+    let i = 0, t = null, visivel = false, sobre = false;
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const descer = () => {
+      const pg = pags[i];
+      const falta = Math.max(0, pg.scrollHeight - vista.clientHeight);
+      const n = Math.max(1, pg.children.length - 1);
+      pg.style.transition = 'none';
+      pg.style.transform = 'translateY(0)';
+      void pg.offsetHeight;
+      const dur = quieto ? 0 : n * 1.9;
+      pg.style.transition = `transform ${dur}s cubic-bezier(.45,0,.3,1)`;
+      pg.style.transform = `translateY(${-falta}px)`;
+      return (dur * 1000) + 1600;
+    };
+    const mostrar = (k) => {
+      i = (k + pags.length) % pags.length;
+      abas.forEach((a, j) => { a.classList.toggle('on', j === i); a.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      pags.forEach((pg, j) => pg.classList.toggle('on', j === i));
+      const f = fichas[i];
+      if (f) { nome.textContent = f.querySelector('template').content.querySelector('.pj-info').dataset.nome; cred.textContent = f.dataset.cred || ''; }
+      const a = abas[i];
+      if (a) a.parentNode.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
+    };
+    const ciclo = () => {
+      clearTimeout(t);
+      if (!visivel) return;
+      const espera = descer();
+      t = setTimeout(function seguir() {
+        if (sobre || document.hidden) { t = setTimeout(seguir, 800); return; }
+        mostrar(i + 1);
+        setTimeout(ciclo, 500);
+      }, espera + 600);
+    };
+    abas.forEach((a, j) => a.addEventListener('click', () => { mostrar(j); clearTimeout(t); setTimeout(ciclo, 300); }));
+    vista.addEventListener('click', () => { if (fichas[i]) fichas[i].click(); });
+    const abrir = nb.querySelector('[data-nb-abrir]');
+    if (abrir) abrir.addEventListener('click', () => { if (fichas[i]) fichas[i].click(); });
+    vista.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
+    vista.addEventListener('pointerleave', () => { sobre = false; });
+    new IntersectionObserver(([e]) => {
+      const antes = visivel;
+      visivel = e.isIntersecting;
+      if (visivel && !antes) ciclo();
+      if (!visivel) clearTimeout(t);
+    }, { threshold: 0.4 }).observe(nb);
+  });
+
   /* ---------- Ampliar imagem (book, comparações, recentes e zoom da ficha) ---------- */
   const lb = document.querySelector('.lightbox');
   let abrirZoom = () => {};

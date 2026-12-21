@@ -60,6 +60,7 @@
       <div class="idx" data-idx-list="est" hidden>
         {%- for s in est.secoes %}
         {%- capture tf %}{% for p in s.projetos limit:3 %}{{ p.capa | default: p.imagens.first.imagem }}|{% endfor %}{% endcapture %}
+        {%- if s.projetos.size == 0 %}{% capture tf %}{% for c in s.comparacoes limit:3 %}{{ c.imagem_ia }}|{% endfor %}{% endcapture %}{% endif %}
         {%- if s.tipo == 'mapas' %}{% assign red = 'sim' %}{% else %}{% assign red = '' %}{% endif %}
         {% include indice-linha.html titulo=s.curto info=s.frase link="/estudantes/#" link2=s.id fotos=tf redondo=red %}
         {%- endfor %}
