@@ -1914,3 +1914,31 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
   .avals:has(.avals-rail.troca) .aval-dest{align-items:center;text-align:center}
   .avals:has(.avals-rail.troca) .aval-dest-l{justify-content:center}
 }
+/* prancha: no zoom, o resto desfoca e só a parte escolhida fica nítida */
+.nv-base{transition:opacity .6s ease,filter .6s ease}
+.nv.perto .nv-base{filter:blur(3px) grayscale(.3);opacity:.28}
+.nv.montada .nv-parte.alvo,.nv.perto .nv-parte.alvo{opacity:1;transform:none;transition:opacity .5s ease}
+/* arquitetos: prancha no mesmo formato do início, sem a assinatura por cima */
+.nv-lado .nv-tela .wm{display:none!important}
+@media (min-width:1024px){#detalhamento .nv-lado{margin-top:40px}}
+/* avaliações: faixas que passam devagar, sem parar (todas aparecem) */
+.avals-faixas{display:grid;gap:16px;margin:16px -20px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.aval-faixa{overflow:hidden;padding:4px 0 14px}
+.aval-trilha{display:flex;gap:16px;width:max-content;animation:aval-passa var(--dur,40s) linear infinite}
+.aval-faixa.volta .aval-trilha{animation-direction:reverse}
+.avals-faixas:hover .aval-trilha{animation-play-state:paused}
+@keyframes aval-passa{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+.aval-trilha .aval{flex:0 0 300px!important;width:300px!important;max-width:none!important;height:208px;margin:0!important;display:flex;flex-direction:column;opacity:1!important;transform:none!important;animation:none!important}
+.aval-trilha .aval-balao{flex:1 1 auto;min-height:0;padding:16px 18px 14px!important}
+.aval-trilha .aval-balao blockquote{font-size:13.5px!important;line-height:1.6!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 auto}
+.aval-trilha .aval-stars{display:none}
+.aval-trilha .aval-feito{margin-top:6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aval-trilha figcaption{margin-top:12px;flex:none}
+.aval-trilha .aval[style*="--cor: 0"] .aval-ini{background:var(--navy-dark)!important;color:#fff!important}
+.aval-trilha .aval[style*="--cor: 1"] .aval-ini{background:var(--rose-tint)!important;color:var(--rose-dark)!important}
+.aval-trilha .aval[style*="--cor: 2"] .aval-ini{background:var(--rose-dark)!important;color:#fff!important}
+@media (max-width:759px){.aval-trilha .aval{flex-basis:258px!important;width:258px!important;height:200px}}
+@media (min-width:768px){.avals:has(.avals-faixas) > .eyebrow{display:block;text-align:center}.avals:has(.avals-faixas) .aval-dest{align-items:center;text-align:center}.avals:has(.avals-faixas) .aval-dest-l{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.aval-faixa{overflow-x:auto}.aval-trilha{animation:none}}
+.aval-trilha .aval-balao blockquote{flex:0 0 auto!important;max-height:calc(1.6em * 4);margin:0!important}
+.aval-trilha .aval-feito{margin-top:auto!important;padding-top:6px}
