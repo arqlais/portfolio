@@ -1220,3 +1220,10 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 /* celular: papéis alinhados à esquerda, ícones na mesma coluna */
 .intro-roles{align-items:flex-start!important}
 .intro-roles li{justify-content:flex-start;text-align:left}
+/* frase do início: curta no celular, mais completa no computador */
+.intro-txt .so-pc{display:none}
+@media (min-width:1024px){
+  .intro-txt:has(.so-pc) .so-cel{display:none}
+  .intro-txt .so-pc{display:inline}
+  .intro-txt{max-width:46ch!important}
+}

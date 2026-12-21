@@ -119,6 +119,7 @@
           { type: 'list', name: 'papeis', label: 'linhas ao lado da foto', singular: 'linha', resumo: (r) => r.texto,
             fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('texto', 'texto')], novo: () => ({ icone: 'lapis', texto: '' }) },
           { type: 'markdown', name: 'texto', label: 'frase embaixo da foto', hint: 'use **palavra** para negrito.' },
+          { type: 'markdown', name: 'texto_pc', label: 'frase mais completa (só no computador)', hint: 'aparece no lugar da frase acima em telas grandes. vazio = usa a mesma frase.' },
         ] },
         { titulo: 'faixa rolante', campos: [
           { type: 'list', name: 'faixa_rolante', label: 'palavras que passam na faixa', singular: 'palavra', layout: 'chips' },
