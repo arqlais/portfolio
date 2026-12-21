@@ -689,25 +689,37 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
     /* destaques: o que mais aparece nas avaliações (no texto e nas opções que o cliente marcou) */
     const TEMAS = [
-      ['ótimo atendimento', /atend|atencios|atenc|gentil|educad|simpat|querid|acolh/],
-      ['entrega no prazo', /prazo|rapid|agil|pontual|antes do tempo|super rapido/],
-      ['qualidade impecável', /qualidade|perfeit|impec|lind|incrivel|maravilh|excelente|espetac|\btop\b/],
-      ['comunicação fácil', /comunica|pacien|disponi|respond|ajuste|escut|entendeu/],
-      ['criatividade', /criativ|ideia|sugest/],
-      ['cuidado com os detalhes', /detalh|caprich|cuidado/],
-      ['profissionalismo', /profission|competen|seguranc|confian/],
+      ['ótimo atendimento', /atend|atencios|atenc|gentil|educad|simpat|querid|acolh|carinh/, 'atendimento'],
+      ['entrega no prazo', /prazo|rapid|agil|pontual|antes do tempo|super rapido|veloc/, 'prazo'],
+      ['qualidade impecável', /qualidade|perfeit|impec|lind|incrivel|maravilh|excelente|espetac|\btop\b|realis/, 'qualidade'],
+      ['comunicação fácil', /comunica|pacien|disponi|respond|ajuste|escut|entendeu|clara|clareza/, 'comunicação'],
+      ['criatividade', /criativ|ideia|sugest|inova/, 'criatividade'],
+      ['cuidado com os detalhes', /detalh|caprich|cuidado|minuc/, 'detalhes'],
+      ['profissionalismo', /profission|competen|seguranc|confian|organiz|responsab/],
+      ['superou as expectativas', /expectativ|surpreend|superou|alem do/],
       ['indicam pra outras pessoas', /recomend|indic/],
+      ['voltariam a contratar', /voltar|de novo|novamente|proxim(o|a) projeto|sempre que/],
     ];
     const tira = (t) => String(t || '').toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    /* cada avaliação conta uma vez por tema: pelo que o cliente escreveu e pelas opções que ele marcou ("destaques: …") */
+    function temasDe(a) {
+      const bruto = String(a.texto || '');
+      const m = bruto.match(/destaques:\s*([\s\S]*)$/i);
+      const marcados = m ? m[1].split(/[,;\n]/).map((x) => tira(x).trim()).filter(Boolean) : [];
+      const texto = tira(bruto.replace(/\s*destaques:[\s\S]*$/i, ''));
+      return TEMAS.filter(([, re, tag]) => re.test(texto) || (tag && marcados.some((x) => x.includes(tira(tag)))));
+    }
     function destaques(lista) {
-      const conta = TEMAS.map(([nome, re]) => ({ nome, n: lista.filter((a) => re.test(tira(a.texto))).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+      const conta = TEMAS.map((t) => ({ nome: t[0], n: lista.filter((a) => temasDe(a).includes(t)).length })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
       if (conta.length < 2) return;
+      // número par, pra fechar as linhas certinho no celular
+      const mostra = conta.slice(0, conta.length >= 6 ? 6 : conta.length >= 4 ? 4 : 2);
       const caixa = document.createElement('div');
       caixa.className = 'aval-dest';
       caixa.innerHTML = '<span class="aval-dest-t">o que mais aparece nas avaliações</span><div class="aval-dest-l"></div>';
       avBox.appendChild(caixa);
       const l = caixa.querySelector('.aval-dest-l');
-      l.innerHTML = conta.slice(0, 4).map((x) => `<span class="ad"><b>${esc(x.nome)}</b></span>`).join('');
+      l.innerHTML = mostra.map((x) => `<span class="ad"><b>${esc(x.nome)}</b></span>`).join('');
       const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { caixa.classList.add('on'); ob.disconnect(); } }, { threshold: 0.3 });
       ob.observe(caixa);
     }
