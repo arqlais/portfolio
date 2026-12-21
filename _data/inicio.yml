@@ -130,7 +130,7 @@ servicos_lista:
   - {titulo: "pranchas", texto: "diagramação que a banca entende", para: "estudantes", imagem: "/assets/img/estudantes/aurora-prancha-1.webp", link: "/estudantes/#pranchas"}
   - {titulo: "diagramas", texto: "o projeto entendido num olhar", para: "estudantes", imagem: "/assets/img/estudantes/diag-estrutural.webp", link: "/estudantes/#diagramas"}
   - {titulo: "apresentações e portfólios", texto: "da banca ao estágio e ao mestrado", para: "todos", imagem: "/assets/img/estudantes/slides-poty-02.webp", link: "/estudantes/#slides"}
-servicos_para:
-  profissionais: "profissionais"
-  estudantes: "estudantes"
-  todos: "pra todos"
+servicos_grupos:
+  - {para: "profissionais", titulo: "pra profissionais", texto: "arquitetos, designers, escritórios e construtoras", icone: "predio"}
+  - {para: "todos", titulo: "pra todos", texto: "serve pra quem projeta e pra quem estuda", icone: "cubo"}
+  - {para: "estudantes", titulo: "pra estudantes", texto: "TCC, TFG e trabalhos da faculdade", icone: "capelo"}

@@ -1527,83 +1527,50 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .rail.diag .card-img{aspect-ratio:3/2!important;height:auto!important}
 .rail.diag .card-img.ad img{padding:4% 4% 58px}
 @media (max-width:559px){.rail.diag .card-img.ad img{padding:4% 4% 48px}.ad-tg{bottom:9px}}
-/* início: o que dá pra fazer juntos */
-.svx .sec-head{margin-bottom:14px}
-.svx-tag{display:inline-flex;align-items:center;gap:5px;font:600 10px/1 "Poppins",sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:99px;white-space:nowrap;width:max-content}
-.svx-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.p-profissionais{background:#e7edf1;color:var(--navy-dark)}
-.p-estudantes{background:var(--rose-tint);color:#94766e}
-.p-todos{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px #dcd4cd}
-.svx-leg{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
-.svx-leg li{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
-.svx-dest{display:grid;gap:18px;background:var(--bg);border-radius:24px;padding:12px;margin-bottom:14px}
-.svx-dest-img{position:relative;display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#fff}
-.svx-dest-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3%;box-sizing:border-box;background:#fff;opacity:0;transition:opacity .5s ease}
-.svx-dest-img img.on{opacity:1}
-.svx-dest-txt{display:flex;flex-direction:column;gap:10px;padding:4px 8px 8px}
-.svx-dest-txt h3{margin:2px 0 0;font-size:22px;font-weight:600;color:var(--navy-dark);line-height:1.2}
-.svx-dest-txt p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
-.svx-temas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
-.svx-temas button{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;background:#fff;border-radius:12px;padding:10px 11px;font:500 12.5px/1.2 "Poppins",sans-serif;color:var(--navy-dark);text-align:left;transition:background .3s,color .3s,box-shadow .3s}
-.svx-temas button svg{flex:0 0 auto;width:18px;height:18px;color:var(--rose-dark);transition:color .3s}
-.svx-temas button.on{background:var(--navy-dark);color:#fff;box-shadow:0 6px 16px rgba(43,52,58,.16)}
-.svx-temas button.on svg{color:var(--rose-soft)}
-.svx-link{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font:500 13px/1 "Poppins",sans-serif;color:var(--rose-dark);text-decoration:none;width:max-content}
-.svx-link svg{width:14px;height:14px}
-.svx-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.svx-card{display:flex;flex-direction:column;height:100%;background:var(--bg);border-radius:18px;padding:8px;text-decoration:none;color:inherit;transition:transform .35s var(--ease),box-shadow .35s}
-.svx-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(43,52,58,.08)}
-.svx-img{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}
-.svx-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
-.svx-card:hover .svx-img img{transform:scale(1.04)}
-.svx-txt{display:flex;flex-direction:column;gap:5px;padding:10px 4px 4px}
-.svx-txt b{font-size:14px;font-weight:600;color:var(--navy-dark);line-height:1.25}
-.svx-txt small{font-size:12px;line-height:1.4;color:var(--muted)}
-@media (max-width:559px){.svx-txt .svx-tag{font-size:8.5px;padding:4px 7px}.svx-leg{gap:8px 16px}.svx-leg li span{font-size:11.5px}}
+/* início: o que dá pra fazer juntos (serviços agrupados por público) */
+.wrap:has(> .intro) > .svx{grid-column:1/-1}
+@media (min-width:1024px){.wrap:has(> .intro) > .svx{margin-top:72px}}
+.svx .sec-head{margin-bottom:18px}
+.svx-cols{display:grid;gap:12px}
+.svx-col{background:var(--white);border-radius:24px;padding:18px 16px 10px;display:flex;flex-direction:column;gap:12px}
+.svx-col-h{display:flex;align-items:center;gap:12px}
+.svx-ic{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+.svx-ic svg{width:19px;height:19px}
+.p-profissionais .svx-ic{background:var(--navy-dark);color:#fff}
+.p-todos .svx-ic{background:#e7edf1;color:var(--navy-dark)}
+.p-estudantes .svx-ic{background:var(--rose-tint);color:#94766e}
+.svx-col-h b{display:block;font-size:16px;font-weight:600;color:var(--navy-dark);line-height:1.2}
+.svx-col-h small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.svx-dest{display:grid;grid-template-columns:76px 1fr;gap:4px 12px;align-items:center;background:var(--bg);border-radius:16px;padding:8px;text-decoration:none;color:inherit}
+.svx-dest-img{grid-row:1 / span 2;width:76px;aspect-ratio:1;border-radius:11px;overflow:hidden;background:#fff}
+.svx-dest-img img{width:100%;height:100%;object-fit:cover;display:block}
+.svx-dest-t b{display:block;font-size:14px;font-weight:600;color:var(--navy-dark);line-height:1.25}
+.svx-dest-t small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.svx-sim{display:flex;gap:4px;flex-wrap:wrap}
+.svx-sim i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#fff;color:var(--rose-dark)}
+.svx-sim svg{width:14px;height:14px}
+.svx-lista{list-style:none;margin:0;padding:0}
+.svx-lista li + li{border-top:1px solid var(--line)}
+.svx-lista a{display:flex;align-items:center;gap:12px;padding:9px 2px;text-decoration:none;color:var(--navy-dark);font-size:14px;font-weight:500}
+.svx-lista img{flex:0 0 auto;width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--bg)}
+.svx-lista span{flex:1;min-width:0}
+.svx-lista svg{flex:0 0 auto;width:15px;height:15px;color:var(--rose-dark);opacity:.55;transition:transform .3s var(--ease),opacity .3s}
+.svx-lista a:hover svg,.svx-dest:hover + .svx-lista a svg{opacity:1}
+.svx-lista a:hover svg{transform:translateX(3px)}
 @media (min-width:760px){
-  .svx-dest{grid-template-columns:1.25fr 1fr;align-items:center;padding:14px;gap:28px}
-  .svx-dest-txt{padding:10px 18px 10px 0}
-  .svx-dest-txt h3{font-size:28px}
-  .svx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .svx-txt b{font-size:15px}
+  .svx-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+  .svx-col{padding:22px 20px 12px}
 }
 /* entra uma vez quando a pessoa chega */
-.svx-grid li{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s var(--ease)}
-.svx.visto .svx-grid li{opacity:1;transform:none}
-.svx.visto .svx-grid li:nth-child(2){transition-delay:.06s}.svx.visto .svx-grid li:nth-child(3){transition-delay:.12s}.svx.visto .svx-grid li:nth-child(4){transition-delay:.18s}.svx.visto .svx-grid li:nth-child(5){transition-delay:.24s}.svx.visto .svx-grid li:nth-child(6){transition-delay:.3s}.svx.visto .svx-grid li:nth-child(7){transition-delay:.36s}.svx.visto .svx-grid li:nth-child(8){transition-delay:.42s}.svx.visto .svx-grid li:nth-child(9){transition-delay:.48s}
-@media (prefers-reduced-motion:reduce){.svx-grid li{opacity:1;transform:none;transition:none}}
-@media (min-width:1024px){.wrap:has(> .intro) > .svx{grid-column:1/-1;margin-top:72px}}
-
-.svx-img{aspect-ratio:16/10!important}
-.svx-img img[src*="slides-"]{object-position:left center}
-.detalh-temas{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 18px}
-@media (min-width:760px){.detalh-temas{display:flex!important;flex-wrap:wrap;gap:8px}.detalh-temas button{background:var(--white)}}
-.detalh-temas button:hover{background:var(--navy-dark);color:#fff}
-.detalh-temas button:hover svg{color:var(--rose-soft)}
-
-/* início: serviços em versão resumida */
-.svx-leg{margin:0 0 14px;gap:6px 16px}
-.svx-leg li{font-size:11.5px}
-.svx-leg .svx-tag{font-size:8.5px;padding:4px 7px}
-.svx-dest{gap:12px;padding:10px;border-radius:20px;margin-bottom:10px}
-.svx-dest-img{aspect-ratio:16/10}
-.svx-dest-txt{gap:7px;padding:2px 4px 4px}
-.svx-dest-txt h3{font-size:19px}
-.svx-dest-txt p{font-size:13px}
-.svx-temas{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:2px}
-.svx-temas button{padding:7px 10px;font-size:11.5px;border-radius:99px;gap:6px}
-.svx-temas button svg{width:15px;height:15px}
-.svx-grid{grid-template-columns:1fr!important;gap:6px!important}
-.svx-card{flex-direction:row;align-items:center;gap:12px;padding:6px;border-radius:14px;background:var(--bg)}
-.svx-card:hover{transform:none;box-shadow:0 6px 16px rgba(43,52,58,.07)}
-.svx-img{flex:0 0 74px;width:74px;aspect-ratio:4/3!important;border-radius:9px}
-.svx-txt{flex:1;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:0 6px 0 0}
-.svx-txt b{font-size:13.5px}
-.svx-txt .svx-tag{font-size:8.5px;padding:4px 7px;flex:0 0 auto}
-@media (min-width:760px){
-  .svx-dest{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:12px}
-  .svx-dest-txt h3{font-size:24px}
-  .svx-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
-  .svx-txt b{font-size:14px}
-}
-@media (min-width:760px){.svx-dest{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important}.svx-dest-img{aspect-ratio:16/9}}
+.svx-col{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s var(--ease)}
+.svx.visto .svx-col{opacity:1;transform:none}
+.svx.visto .svx-col:nth-child(2){transition-delay:.1s}
+.svx.visto .svx-col:nth-child(3){transition-delay:.2s}
+@media (prefers-reduced-motion:reduce){.svx-col{opacity:1;transform:none;transition:none}}
+/* arquitetos: símbolos das especialidades no detalhamento */
+.svx-temas{display:flex;flex-wrap:wrap;gap:8px}
+.svx-temas button{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--white);border-radius:99px;padding:9px 13px;font:500 12.5px/1.2 "Poppins",sans-serif;color:var(--navy-dark);text-align:left;transition:background .3s,color .3s}
+.svx-temas button svg{flex:0 0 auto;width:16px;height:16px;color:var(--rose-dark);transition:color .3s}
+.svx-temas button:hover{background:var(--navy-dark);color:#fff}
+.svx-temas button:hover svg{color:var(--rose-soft)}
+.detalh-temas{margin:0 0 18px}
