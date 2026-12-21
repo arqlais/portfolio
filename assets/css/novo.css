@@ -1777,3 +1777,9 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .tl-anim .tl-i.feito .tl-ic{box-shadow:0 0 0 1.5px #dcbcb5,0 8px 20px rgba(202,159,159,.18)}
 .tl-trilho i{background:repeating-linear-gradient(to bottom,#dcbcb5 0 6px,transparent 6px 12px)}
 .tl-trilho.deitado i{background:repeating-linear-gradient(to right,#dcbcb5 0 6px,transparent 6px 12px)}
+/* book de vendas: o book rolando dentro do notebook */
+.bk-mock{max-width:860px;margin:4px auto 0}
+.bk-mock .nb-lado{display:none}
+.bk-mock .nb{display:block}
+.bk-mock .nb-vista{aspect-ratio:16/9}
+.book-pdf{display:flex;justify-content:center;margin:18px 0 4px}
