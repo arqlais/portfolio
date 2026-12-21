@@ -421,68 +421,51 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card) card.click();
   }));
 
-  /* ---------- Nível de detalhe: o número dá zoom naquela parte da prancha; ao chegar, passa uma vez por todos ---------- */
+  /* ---------- Nível de detalhe: as partes da prancha real aparecem uma a uma; o número dá zoom naquela parte ---------- */
   $$('[data-nv]').forEach((nv) => {
     const zoom = nv.querySelector('.nv-zoom');
     const tudo = nv.querySelector('[data-nv-tudo]');
-    const itens = $$('.nv-lista button', nv), pins = $$('.nv-pin', nv);
+    const leg = nv.querySelector('.nv-leg');
+    const pins = $$('.nv-pin', nv), partes = $$('.nv-parte', nv), itens = $$('.nv-lista button', nv);
+    const nomes = itens.length ? itens.map((b) => b.querySelector('b').textContent) : pins.map((b) => b.getAttribute('aria-label'));
     let tour = null, mexeu = false;
-    const ver = (k) => {
+    const marcar = (k) => {
       itens.forEach((b, n) => b.classList.toggle('on', n === k));
       pins.forEach((b, n) => b.classList.toggle('on', n === k));
+      if (leg) { leg.textContent = k >= 0 ? `${k + 1} · ${nomes[k]}` : ''; leg.classList.toggle('on', k >= 0); }
+    };
+    const ver = (k) => {
+      marcar(k);
       nv.classList.toggle('perto', k >= 0);
       if (tudo) tudo.hidden = k < 0;
       if (k < 0) { zoom.style.transform = ''; return; }
-      const d = itens[k].dataset;
+      const d = pins[k].dataset;
       const x = +d.x, y = +d.y, w = +d.w, h = +d.h;
       const s = Math.min(0.9 / w, 0.9 / h, 2.2);
       let tx = 0.5 - s * (x + w / 2), ty = 0.5 - s * (y + h / 2);
       tx = Math.min(0, Math.max(1 - s, tx)); ty = Math.min(0, Math.max(1 - s, ty));
       zoom.style.transform = `translate(${(tx * 100).toFixed(2)}%, ${(ty * 100).toFixed(2)}%) scale(${s.toFixed(3)})`;
     };
-    const parar = () => { mexeu = true; clearTimeout(tour); };
-    itens.forEach((b, n) => b.addEventListener('click', () => { parar(); ver(b.classList.contains('on') ? -1 : n); }));
-    pins.forEach((b, n) => b.addEventListener('click', () => { parar(); ver(n); }));
-    if (tudo) tudo.addEventListener('click', () => { parar(); ver(-1); });
+    const fimMontagem = () => { nv.classList.add('montada'); nv.classList.remove('montando'); marcar(-1); };
+    const parar = () => { mexeu = true; clearTimeout(tour); fimMontagem(); };
+    itens.forEach((b, n) => b.addEventListener('click', () => { parar(); ver(b.classList.contains('on') && nv.classList.contains('perto') ? -1 : n); }));
+    pins.forEach((b, n) => b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); parar(); ver(n); }));
+    if (tudo) tudo.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); parar(); ver(-1); });
+    nv.classList.add('montando');
     const ob = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       ob.disconnect();
       let n = 0;
       const passo = () => {
         if (mexeu) return;
-        if (n < itens.length) { ver(n); n += 1; tour = setTimeout(passo, 2600); } else ver(-1);
+        if (n < partes.length) {
+          partes[n].classList.add('on'); pins[n].classList.add('visto'); marcar(n);
+          n += 1; tour = setTimeout(passo, 1200);
+        } else fimMontagem();
       };
-      tour = setTimeout(passo, 900);
-    }, { threshold: 0.55 });
+      tour = setTimeout(passo, 500);
+    }, { threshold: 0.5 });
     ob.observe(nv.querySelector('.nv-tela'));
-  });
-
-  /* ---------- Animação do detalhamento: o armário vai sendo desenhado em 5 passos, uma vez quando a pessoa chega ---------- */
-  $$('[data-da]').forEach((da) => {
-    const passos = $$('.da-passos li', da);
-    const deNovo = da.querySelector('[data-da-de-novo]');
-    let t = null;
-    const rodar = () => {
-      clearTimeout(t);
-      da.classList.add('sem-trans');
-      for (let n = 1; n <= 5; n += 1) da.classList.remove('s' + n);
-      passos.forEach((p) => p.classList.remove('on'));
-      if (deNovo) deNovo.hidden = true;
-      void da.offsetHeight;
-      da.classList.remove('sem-trans');
-      let n = 0;
-      const passo = () => {
-        n += 1;
-        da.classList.add('s' + n);
-        passos.forEach((p, m) => p.classList.toggle('on', m === n - 1));
-        if (n < 5) t = setTimeout(passo, 1300);
-        else t = setTimeout(() => { passos.forEach((p) => p.classList.add('on')); if (deNovo) deNovo.hidden = false; }, 1400);
-      };
-      t = setTimeout(passo, 300);
-    };
-    if (deNovo) deNovo.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); rodar(); });
-    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); rodar(); } }, { threshold: 0.5 });
-    ob.observe(da);
   });
 
   /* ---------- Apresentações e portfólios: duas listas, um botão troca entre elas ---------- */
