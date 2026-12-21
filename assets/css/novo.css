@@ -1795,3 +1795,13 @@ body.bk-aberto{overflow:hidden}
 @keyframes bkModal{from{opacity:0}to{opacity:1}}
 @keyframes bkSobe{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bk-modal,.bk-modal .bk-cel{animation:none}}
+/* setas sempre redondas */
+.rail-foot .rail-btn,.rail-foot.tem-mais .rail-btn{width:40px!important;height:40px!important;flex:0 0 40px!important;aspect-ratio:1}
+/* início no celular: mesma ordem do computador (como funciona antes do que dá pra fazer juntos) */
+@media (max-width:1023px){
+  .wrap:has(> .intro){display:flex;flex-direction:column}
+  .wrap:has(> .intro) > *{min-width:0}
+  .wrap:has(> .intro) > .svx{order:2}
+  .wrap:has(> .intro) > .avals,.wrap:has(> .intro) > .cta,.wrap:has(> .intro) > .cta-wrap{order:3}
+}
+@media (max-width:1023px){.wrap:has(> .intro) > .como-inicio{margin-bottom:0}.wrap:has(> .intro) > .svx{margin-top:36px}}

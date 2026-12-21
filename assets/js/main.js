@@ -482,11 +482,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mexeu) return;
         if (n < partes.length) {
           partes[n].classList.add('on'); pins[n].classList.add('visto'); marcar(n);
-          n += 1; tour = setTimeout(passo, 1200);
+          n += 1; tour = setTimeout(passo, 520);
         } else fimMontagem();
       };
-      tour = setTimeout(passo, 500);
-    }, { threshold: 0.5 });
+      tour = setTimeout(passo, 150);
+    }, { threshold: 0.25 });
     ob.observe(nv.querySelector('.nv-tela'));
   });
 
