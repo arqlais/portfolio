@@ -1763,3 +1763,13 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
   .nv-lado .nv-lista button{padding:7px 10px}
   .nv-lado .nv-lista small{font-size:12px}
 }
+/* início (computador): a prancha fica numa moldura clara, separada do texto; assinatura legível */
+@media (min-width:1024px){
+  .nv-lado .nv-tela{box-shadow:0 0 0 1px #e6ddd6,0 18px 40px -22px rgba(43,52,58,.35);border-radius:14px}
+  .nv-lado .nv-corpo{gap:44px}
+  .nv-lado .nv-dir{padding-left:8px;border-left:1px solid #efe8e2;padding-left:36px}
+}
+.nv-tela .wm{color:rgba(62,77,89,.6)!important;background:rgba(255,255,255,.85);padding:3px 7px;border-radius:99px;text-shadow:none!important;font-size:9.5px!important}
+/* "pra quem é": rosa, pra não ficar apagado */
+.svx-card .svx-pub i{color:var(--rose-dark)!important}
+.nv-tela .wm{z-index:3}

@@ -26,7 +26,7 @@
         <button type="button" class="nv-pin" data-i="{{ forloop.index0 }}" data-x="{{ p.x }}" data-y="{{ p.y }}" data-w="{{ p.w }}" data-h="{{ p.h }}" style="left:{{ p.px | times: 100 }}%;top:{{ p.py | times: 100 }}%" aria-label="{{ p.titulo | escape }}">{{ forloop.index }}</button>
         {%- endfor %}
       </div>
-      {%- unless include.lado %}<i class="wm">lais3d.com.br · @lais_3d</i>{% endunless %}
+      <i class="wm">lais3d.com.br · @lais_3d</i>
       <span class="nv-leg" aria-live="polite"></span>
       <button type="button" class="nv-tudo" data-nv-tudo hidden>{% include icone.html nome="fechar" %}prancha inteira</button>
     </div>
