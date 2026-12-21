@@ -1334,19 +1334,17 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .tl-trilho i{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--rose-dark) 0 6px,transparent 6px 12px);clip-path:inset(0 0 var(--cheio,100%) 0);transition:clip-path .75s cubic-bezier(.45,0,.25,1)}
 .tl-trilho.deitado i{background:repeating-linear-gradient(to right,var(--rose-dark) 0 6px,transparent 6px 12px);clip-path:inset(0 var(--cheio,100%) 0 0)}
 .tl-anim .tl-i{position:relative;z-index:1}
-.tl-anim .tl-ic{background:var(--white);color:rgba(62,77,89,.4);transition:background .5s ease,color .5s ease,transform .5s var(--ease),box-shadow .5s ease}
-.tl-anim .tl-i:last-child .tl-ic{background:var(--white);color:rgba(62,77,89,.4)}
-.tl-anim .tl-i.feito .tl-ic{background:#f6e9e6;color:var(--rose-dark);transform:scale(1.06);box-shadow:0 0 0 1px rgba(202,159,159,.35),0 8px 20px rgba(202,159,159,.18)}
-.tl-anim .tl-i.feito:last-child .tl-ic{background:var(--navy-dark);color:#fff;box-shadow:0 0 0 6px rgba(62,77,89,.07),0 8px 20px rgba(43,52,58,.2)}
-.tl-anim .tl-i b,.tl-anim .tl-i span{transition:opacity .5s ease}
-.tl-anim .tl-i:not(.feito) b,.tl-anim .tl-i:not(.feito) span{opacity:.5}
+.tl-anim .tl-ic{position:relative;z-index:2;background:#fff;color:#9aa4ad;box-shadow:0 0 0 1px #e6e0d9,0 6px 16px rgba(43,52,58,.06);transition:background .5s ease,color .5s ease,transform .5s var(--ease),box-shadow .5s ease}
+.tl-anim .tl-i:last-child .tl-ic{background:#fff;color:#9aa4ad}
+.tl-anim .tl-i.feito .tl-ic{background:#f6e9e6;color:var(--rose-dark);transform:scale(1.06);box-shadow:0 0 0 1px #e8d3cf,0 8px 20px rgba(202,159,159,.18)}
+.tl-anim .tl-i.feito:last-child .tl-ic{background:var(--navy-dark);color:#fff;box-shadow:0 0 0 6px #e9e6e2,0 8px 20px rgba(43,52,58,.2)}
 @media (min-width:760px){
   .tl-anim{gap:24px!important;align-items:start!important}
   .sec-como .sec-head,.como-inicio .sec-head{display:block!important}
-  .tl-anim .tl-i{justify-items:start;text-align:left}
-  .tl-anim .tl-ic{margin:0!important;width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important}
-  .tl-anim .tl-i b{padding-top:14px}
-  .tl-anim .tl-i span{max-width:30ch;margin:4px 0 0}
+  .tl-anim .tl-i{justify-items:center;text-align:center}
+  .tl-anim .tl-ic{margin:0 auto!important;width:48px!important;height:48px!important;min-width:48px;border-radius:50%!important}
+  .tl-anim .tl-i b{padding-top:16px}
+  .tl-anim .tl-i span{max-width:28ch;margin:4px auto 0}
 }
 
 /* serviço da avaliação: minúsculo em itálico (estilo B) */
@@ -1398,9 +1396,11 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 /* destaques das avaliações: o que os clientes mais citam, trocando com calma */
 .aval-dest{margin:26px 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left}
 .aval-dest-t{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dark)}
-.aval-dest-l{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px;min-height:44px;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s var(--ease)}
-.aval-dest-l.on{opacity:1;transform:none}
-.ad{display:inline-flex;align-items:baseline;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(202,159,159,.28)}
+.aval-dest-l{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px}
+.aval-dest .ad{opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s var(--ease)}
+.aval-dest.on .ad{opacity:1;transform:none}
+.aval-dest.on .ad:nth-child(2){transition-delay:.12s}.aval-dest.on .ad:nth-child(3){transition-delay:.24s}.aval-dest.on .ad:nth-child(4){transition-delay:.36s}
+.ad{display:inline-flex;align-items:baseline;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #ecdcd8}
 .ad b{font:500 13px/1.2 "Poppins",system-ui,sans-serif;color:var(--navy-dark)}
 .ad small{font-size:11px;color:rgba(62,77,89,.55)}
 @media (max-width:759px){.ad{padding:8px 13px}.ad b{font-size:12.5px}}
@@ -1417,3 +1417,63 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 #slides .rail.doc{scroll-snap-type:x proximity!important;gap:16px!important}
 #slides .rail.doc .card{flex:0 0 82%!important;width:82%!important;max-width:420px!important;scroll-snap-align:start}
 @media (min-width:760px){#slides .rail.doc .card{flex:0 0 calc((100% - 32px)/3)!important;width:calc((100% - 32px)/3)!important;max-width:none!important}#slides .rail.doc .card figcaption b{font-size:15px}}
+/* notebook realista: tampa em alumínio, borda preta fina, câmera e base com dobradiça */
+.nb{max-width:none;margin:6px 0 0;display:grid;gap:22px}
+@media (min-width:1024px){.nb{grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center}}
+.nb-pc{position:relative;padding:0 4% 18px}
+.nb-tela{position:relative;background:#16191c;border-radius:16px 16px 4px 4px;padding:3.2% 3.2% 3.6%;box-shadow:0 0 0 1.5px #b9bec4,0 0 0 3px #e4e6e9,0 30px 60px -20px rgba(43,52,58,.35)}
+.nb-tela::before{content:"";position:absolute;top:1.3%;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2d3338;box-shadow:inset 0 0 0 1.5px #0d0f11}
+.nb-vista{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;border:0;padding:0;margin:0;border-radius:3px;background:#fff;cursor:zoom-in}
+.nb-vista::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 38%)}
+.nb-base{position:relative;height:0;padding-top:3.4%;margin:0 -4.5%;background:linear-gradient(180deg,#f1f2f4 0,#dcdfe3 45%,#b9bec4 100%);border-radius:2px 2px 50% 50%/2px 2px 100% 100%;box-shadow:0 18px 30px -12px rgba(43,52,58,.35)}
+.nb-base::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#a9aeb4,#d7dade 20%,#d7dade 80%,#a9aeb4);border-radius:2px}
+.nb-base span{position:absolute;left:50%;top:0;width:15%;height:45%;transform:translateX(-50%);background:linear-gradient(#c3c7cc,#d9dce0);border-radius:0 0 10px 10px}
+.nb-lado{display:flex;flex-direction:column;gap:12px}
+.nb-lista{display:grid;gap:8px}
+.nb-aba{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;text-align:left;border:0;cursor:pointer;padding:8px;border-radius:16px;background:transparent;transition:background .3s,box-shadow .3s}
+.nb-aba img{width:76px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;opacity:.75;transition:opacity .3s}
+.nb-aba b{display:block;font-size:13.5px;font-weight:600;color:var(--navy-dark);line-height:1.25}
+.nb-aba small{display:block;font-size:11.5px;color:rgba(62,77,89,.55);margin-top:2px}
+.nb-aba:hover{background:rgba(255,255,255,.55)}
+.nb-aba.on{background:var(--white);box-shadow:0 6px 18px rgba(62,77,89,.07)}
+.nb-aba.on img{opacity:1}
+.nb-abrir{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:500 13px/1 "Poppins",sans-serif;color:var(--rose-dark);padding:6px 8px}
+.nb-abrir svg{width:14px;height:14px}
+@media (max-width:1023px){.nb-lista{grid-template-columns:1fr 1fr}.nb-abrir{align-self:center}}
+@media (max-width:559px){.nb-lista{grid-template-columns:1fr}.nb-aba{grid-template-columns:64px 1fr;padding:6px}.nb-aba img{width:64px}.nb-tela{border-radius:12px 12px 3px 3px}}
+.nb-aba{white-space:normal!important}
+.nb-aba span,.nb-lado{min-width:0}
+.nb-leg[hidden]{display:none!important}
+
+/* avaliações: até 3 ficam grandes, lado a lado, na margem; mais que isso, passam sozinhas */
+.avals-rail.poucas{display:grid!important;grid-template-columns:1fr;gap:18px;overflow:visible;margin:12px 0 0;padding:4px 0 8px}
+.avals-rail.poucas .aval{width:auto!important;max-width:none!important;flex:none!important}
+.avals-rail.poucas .aval-balao{padding:24px 26px 20px}
+.avals-rail.poucas .aval-balao blockquote{font-size:15px;line-height:1.65}
+@media (min-width:760px){.avals-rail.poucas.n2{grid-template-columns:1fr 1fr;gap:24px}.avals-rail.poucas.n3{grid-template-columns:repeat(3,1fr);gap:24px}}
+.avals-rail.gira{scroll-snap-type:none!important}
+/* início: o texto ocupa exatamente a largura da linha de ícones (de "arquitetura" a "designer e freelancer") */
+@media (min-width:1024px){
+  .intro-roles{width:max-content;max-width:100%}
+  .intro-txt{max-width:var(--linha,46ch)!important;text-align:justify;text-wrap:pretty;hyphens:none}
+}
+
+/* diagramas: como chegou x como ficou */
+.rail.adr{gap:18px}
+.rail.adr .card.adc{flex:0 0 88%;max-width:none;cursor:pointer;background:none;margin:0}
+@media (min-width:760px){.rail.adr .card.adc{flex:0 0 min(620px,62%)}}
+.adc-par{position:relative;padding:0 0 18% 0}
+.adc-depois{display:block;position:relative;aspect-ratio:1.49;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 34px -18px rgba(43,52,58,.28)}
+.adc-depois img{width:100%;height:100%;object-fit:contain;display:block}
+.adc-antes{position:absolute;left:4%;bottom:0;width:36%;aspect-ratio:1;padding:6px 6px 22px;background:#fff;border-radius:6px;box-shadow:0 12px 28px -10px rgba(43,52,58,.35);transform:rotate(-4deg) translateY(10px);opacity:0;transition:transform .8s var(--ease),opacity .8s ease}
+.adc-antes img{width:100%;height:100%;object-fit:cover;display:block;border-radius:3px;background:#f3f0ec}
+.adr.visto .adc-antes{opacity:1;transform:rotate(-4deg)}
+.adc-par em{position:absolute;font:500 10.5px/1 "Poppins",system-ui,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase}
+.adc-depois em{top:10px;right:10px;padding:6px 10px;border-radius:99px;background:var(--navy-dark);color:#fff}
+.adc-antes em{left:0;right:0;bottom:6px;text-align:center;color:var(--rose-dark)}
+.adc figcaption{margin:14px 0 0;padding-left:42%;min-height:40px}
+.adc figcaption b{display:block;font-size:15px;font-weight:600;color:var(--navy-dark)}
+.adc figcaption span{display:block;font-size:12.5px;color:rgba(62,77,89,.6);margin-top:2px}
+.adc:hover .adc-antes{transform:rotate(-1deg) translateY(-4px)}
+.adc figcaption b,.adc figcaption span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+@media (max-width:759px){.adc-antes{width:40%}.adc figcaption{padding-left:46%}.adc figcaption b{font-size:14px}.adc figcaption span{font-size:12px}}
