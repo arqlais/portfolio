@@ -5,10 +5,19 @@ window.addEventListener('pagehide', () => { try { sessionStorage.setItem(chaveRo
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { try { sessionStorage.setItem(chaveRolagem, String(window.scrollY)); } catch (_) {} } });
 let tRol; window.addEventListener('scroll', () => { clearTimeout(tRol); tRol = setTimeout(() => { try { sessionStorage.setItem(chaveRolagem, String(window.scrollY)); } catch (_) {} }, 200); }, { passive: true });
 window.addEventListener('load', () => {
+  // só volta pra onde estava ao recarregar ou ao voltar pelo navegador; entrando por um link, abre no topo
+  let tipo = 'navigate'; try { tipo = (performance.getEntriesByType('navigation')[0] || {}).type || 'navigate'; } catch (_) {}
+  if (tipo !== 'reload' && tipo !== 'back_forward') return;
   let y = 0; try { y = parseInt(sessionStorage.getItem(chaveRolagem) || '0', 10); } catch (_) {}
   if (y > 0 && !location.hash) { window.scrollTo(0, y); setTimeout(() => window.scrollTo(0, y), 250); }
 });
 document.addEventListener('DOMContentLoaded', () => {
+  /* ---------- Início: texto com a mesma largura da linha de ícones ---------- */
+  const roles = document.querySelector('.intro-roles'), itxt = document.querySelector('.intro-txt');
+  if (roles && itxt) {
+    const casa = () => { const r = roles.getBoundingClientRect(); itxt.style.setProperty('--linha', Math.round(r.width) + 'px'); };
+    casa(); window.addEventListener('resize', casa); if (document.fonts) document.fonts.ready.then(casa);
+  }
   /* ---------- Troca de página suave (quando o navegador não faz sozinho) ---------- */
   const nativo = 'onpagereveal' in window;
   if (!nativo) {
@@ -347,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const deitado = Math.abs(a1.x - a0.x) > Math.abs(a1.y - a0.y);
       trilho.classList.toggle('deitado', deitado);
       trilho.style.left = `${a0.x}px`; trilho.style.top = `${a0.y}px`;
-      const fimX = deitado ? tl.getBoundingClientRect().width : a1.x;
+      const fimX = a1.x;
       trilho.style.width = deitado ? `${fimX - a0.x}px` : '';
       trilho.style.height = deitado ? '' : `${a1.y - a0.y}px`;
       const total = deitado ? fimX - a0.x : a1.y - a0.y;
@@ -371,6 +380,12 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(passo, 250);
     }, { threshold: 0.5 });
     ob.observe(tl);
+  });
+
+  /* ---------- Diagramas: o "como chegou" entra uma vez, quando a pessoa chega ---------- */
+  $$('[data-adr]').forEach((r) => {
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { r.classList.add('visto'); ob.disconnect(); } }, { threshold: 0.2 });
+    ob.observe(r);
   });
 
   /* ---------- Apresentações e portfólios: duas listas, um botão troca entre elas ---------- */
@@ -412,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const f = fichas[i];
       if (f) { nome.textContent = f.querySelector('template').content.querySelector('.pj-info').dataset.nome; cred.textContent = f.dataset.cred || ''; }
       const a = abas[i];
-      if (a) a.parentNode.scrollTo({ left: a.offsetLeft - 12, behavior: 'smooth' });
+
     };
     const ciclo = () => {
       clearTimeout(t);
@@ -557,12 +572,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </figcaption>
           </figure>`).join('');
         avBox.hidden = false;
+        arruma(avBox.querySelector('[data-avals-lista]'), lista.length);
         destaques(lista);
       })
       .catch(() => {});
     /* destaques: o que mais aparece nas avaliações (no texto e nas opções que o cliente marcou) */
     const TEMAS = [
-      ['atendimento atencioso', /atend|atencios|atenc|gentil|educad|simpat|querid|acolh/],
+      ['ótimo atendimento', /atend|atencios|atenc|gentil|educad|simpat|querid|acolh/],
       ['entrega no prazo', /prazo|rapid|agil|pontual|antes do tempo|super rapido/],
       ['qualidade impecável', /qualidade|perfeit|impec|lind|incrivel|maravilh|excelente|espetac|\btop\b/],
       ['comunicação fácil', /comunica|pacien|disponi|respond|ajuste|escut|entendeu/],
@@ -580,22 +596,31 @@ document.addEventListener('DOMContentLoaded', () => {
       caixa.innerHTML = '<span class="aval-dest-t">o que mais aparece nas avaliações</span><div class="aval-dest-l"></div>';
       avBox.appendChild(caixa);
       const l = caixa.querySelector('.aval-dest-l');
-      const POR = 4;
-      let ini = 0;
-      const pinta = () => {
-        const parte = conta.length > POR ? Array.from({ length: POR }, (_, j) => conta[(ini + j) % conta.length]) : conta;
-        l.classList.remove('on');
-        setTimeout(() => {
-          l.innerHTML = parte.map((x) => `<span class="ad"><b>${esc(x.nome)}</b><small>${x.n} ${x.n === 1 ? 'avaliação' : 'avaliações'}</small></span>`).join('');
-          l.classList.add('on');
-        }, 260);
+      l.innerHTML = conta.slice(0, 4).map((x) => `<span class="ad"><b>${esc(x.nome)}</b><small>${x.n} ${x.n === 1 ? 'avaliação' : 'avaliações'}</small></span>`).join('');
+      const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { caixa.classList.add('on'); ob.disconnect(); } }, { threshold: 0.3 });
+      ob.observe(caixa);
+    }
+    /* até 3: grandes e parados; 4 ou mais: passam sozinhos, devagar, sem parar */
+    function arruma(rail, n) {
+      if (n <= 3) { rail.classList.add('poucas', 'n' + n); return; }
+      rail.classList.add('gira');
+      const orig = Array.from(rail.children);
+      orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });
+      let pos = 0, ult = 0, visivel = false, mexendo = 0;
+      const volta = () => rail.children[orig.length].offsetLeft - rail.children[0].offsetLeft;
+      new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { threshold: 0.05 }).observe(rail);
+      ['touchstart', 'pointerdown', 'wheel'].forEach((ev) => rail.addEventListener(ev, () => { mexendo = Date.now() + 2500; }, { passive: true }));
+      const anda = (t) => {
+        const dt = ult ? Math.min(64, t - ult) : 0; ult = t;
+        if (visivel && !document.hidden && Date.now() >= mexendo) {
+          pos += dt * 0.025;
+          const v = volta();
+          if (v > 0 && pos >= v) pos -= v;
+          rail.scrollLeft = pos;
+        } else { pos = rail.scrollLeft; }
+        requestAnimationFrame(anda);
       };
-      pinta();
-      if (conta.length > POR) {
-        let visivel = false;
-        new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { threshold: 0.3 }).observe(caixa);
-        setInterval(() => { if (!visivel || document.hidden) return; ini = (ini + POR) % conta.length; pinta(); }, 4200);
-      }
+      requestAnimationFrame(anda);
     }
   }
 

@@ -193,7 +193,7 @@ secoes:
   tipo: diagramas
   chamada: diagramas
   titulo: ideias que se *explicam*
-  texto: 'evolução da forma, estrutura e implantação. você me manda o que tem, um esboço ou só a ideia, e eu transformo em diagrama.'
+  texto: 'evolução da forma, estrutura e implantação. você me manda o que tem, um esboço, um print ou só a ideia, e eu transformo em diagrama. veja como chegou e como ficou.'
   botao: quero diagramas pro meu TCC
   fiz: 'diagramas: ilustração, cores e diagramação'
   softwares:
@@ -203,6 +203,43 @@ secoes:
   curto: diagramas
   frase: o projeto entendido num olhar
   icone: cubo
+  antes_depois:
+  - nome: carta solar
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-sol-antes.webp
+    depois: /assets/img/estudantes/ad-sol-depois.webp
+  - nome: conceito
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-conceito-antes.webp
+    depois: /assets/img/estudantes/ad-conceito-depois.webp
+  - nome: evolução da forma
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-evolucao-antes.webp
+    depois: /assets/img/estudantes/ad-evolucao-depois.webp
+  - nome: brise
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-brise-antes.webp
+    depois: /assets/img/estudantes/ad-brise-depois.webp
+  - nome: fluxos do térreo
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-fluxos-antes.webp
+    depois: /assets/img/estudantes/ad-fluxos-depois.webp
+  - nome: estrutura
+    credito: Centro de Dança · Mariana M.
+    antes: /assets/img/estudantes/ad-estrutura-antes.webp
+    depois: /assets/img/estudantes/ad-estrutura-depois.webp
+  - nome: corte bioclimático
+    credito: Chalé Bali · Mariana M.
+    antes: /assets/img/estudantes/ad-corte-antes.webp
+    depois: /assets/img/estudantes/ad-corte-depois.webp
+  - nome: planta setorizada
+    credito: Chalé Bali · Mariana M.
+    antes: /assets/img/estudantes/ad-planta-antes.webp
+    depois: /assets/img/estudantes/ad-planta-depois.webp
+  - nome: tipologia
+    credito: Parque Hodiernus · Mariana M.
+    antes: /assets/img/estudantes/ad-tipologia-antes.webp
+    depois: /assets/img/estudantes/ad-tipologia-depois.webp
   projetos:
   - nome: evolução da forma
     credito: do terreno ao volume, passo a passo
@@ -285,6 +322,26 @@ secoes:
     - imagem: /assets/img/estudantes/slides-bomretiro-10.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-11.webp
+      legenda: ''
+  - nome: Portfólio da Mariana M.
+    credito: mestrado no exterior
+    grupo: portfolio
+    fiz: diagramação do portfólio e diagramas
+    softwares:
+    - Canva
+    - Illustrator
+    imagens:
+    - imagem: /assets/img/estudantes/portfolio-mariana-01.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-mariana-02.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-mariana-03.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-mariana-04.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-mariana-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-mariana-06.webp
       legenda: ''
   - nome: Portfólio da Giulia S.
     credito: estudante de arquitetura
