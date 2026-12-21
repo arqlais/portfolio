@@ -715,7 +715,7 @@ document.addEventListener('DOMContentLoaded', () => {
         avBox.hidden = false;
         const obAv = new IntersectionObserver(([e]) => { if (e.isIntersecting) { avBox.classList.add('visto'); obAv.disconnect(); } }, { threshold: 0.2 });
         obAv.observe(avBox);
-        arruma(avBox.querySelector('[data-avals-lista]'), lista.length);
+        arruma(avBox.querySelector('[data-avals-lista]'), lista.length, lista);
         destaques(lista);
       })
       .catch(() => {});
@@ -756,30 +756,36 @@ document.addEventListener('DOMContentLoaded', () => {
       ob.observe(caixa);
     }
     /* até 3: grandes e parados; 4 ou mais: passam sozinhos, devagar, sem parar */
-    function arruma(rail, n) {
+    function arruma(rail, n, lista) {
       /* no celular sempre passam sozinhas, lado a lado; no computador, até 3 ficam paradas */
-      if (n <= 3 && window.innerWidth >= 760) { rail.classList.add('poucas', 'n' + n); return; }
+      
       if (n === 1) { rail.classList.add('poucas', 'n1'); return; }
-      /* uma por vez, em destaque: troca suave a cada 7s, com pontinhos para escolher */
+      /* compacto e parado: nota + iniciais em cima, uma avaliação curta por vez; só muda quando a pessoa passa */
       rail.classList.add('fade');
       const cards = Array.from(rail.children);
-      const pontos = document.createElement('div');
-      pontos.className = 'aval-pontos';
-      pontos.innerHTML = cards.map((_, i) => `<button type="button" aria-label="avaliação ${i + 1}"></button>`).join('');
-      rail.after(pontos);
-      let i = 0, timer = 0, visto = false;
+      const media = (lista.reduce((t, a) => t + (a.estrelas || 5), 0) / lista.length).toFixed(1).replace('.', ',');
+      const resumo = document.createElement('div');
+      resumo.className = 'aval-resumo';
+      resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">${lista.length} clientes</span><span class="aval-resumo-ini">${lista.slice(0, 5).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
+      rail.before(resumo);
+      const nav = document.createElement('div');
+      nav.className = 'aval-nav';
+      nav.innerHTML = '<button type="button" aria-label="avaliação anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span></span><button type="button" aria-label="próxima avaliação"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
+      rail.after(nav);
+      const cont = nav.querySelector('span');
+      let i = 0;
       const vai = (k) => {
         i = (k + cards.length) % cards.length;
         cards.forEach((c, j) => c.classList.toggle('on', j === i));
-        Array.from(pontos.children).forEach((b, j) => b.classList.toggle('on', j === i));
+        cont.textContent = `${i + 1} de ${cards.length}`;
       };
-      const roda = () => { clearInterval(timer); timer = setInterval(() => { if (visto && !document.hidden) vai(i + 1); }, 7000); };
-      Array.from(pontos.children).forEach((b, j) => b.addEventListener('click', () => { vai(j); roda(); }));
+      const [ant, prox] = nav.querySelectorAll('button');
+      ant.addEventListener('click', () => vai(i - 1));
+      prox.addEventListener('click', () => vai(i + 1));
       let x0 = null;
       rail.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-      rail.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { vai(i + (dx < 0 ? 1 : -1)); roda(); } });
-      new IntersectionObserver(([e]) => { visto = e.isIntersecting; }, { threshold: 0.2 }).observe(rail);
-      vai(0); roda();
+      rail.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) vai(i + (dx < 0 ? 1 : -1)); });
+      vai(0);
       return;
       const orig = Array.from(rail.children);
       orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });

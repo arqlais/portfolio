@@ -1854,3 +1854,27 @@ body.bk-aberto{overflow:hidden}
   .avals:has(.avals-rail.fade) .aval-dest{align-items:center;text-align:center}
   .avals:has(.avals-rail.fade) .aval-dest-l{justify-content:center}
 }
+/* avaliações compactas: sem girar sozinho */
+.avals-rail.fade .aval{max-width:560px!important;transform:none!important;transition:opacity .5s ease!important}
+.avals-rail.fade .aval-balao{padding:16px 20px 14px!important}
+.avals-rail.fade .aval-balao blockquote{font-size:14px!important;line-height:1.6!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.avals-rail.fade .aval-stars{display:none}
+.avals-rail.fade .aval-feito{margin-top:8px!important}
+.avals-rail.fade figcaption{margin-top:12px}
+.aval-resumo{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
+.aval-resumo>b{font-size:26px;font-weight:600;color:var(--navy-dark);line-height:1}
+.aval-resumo-e{display:flex;gap:2px;color:var(--rose-dark)}
+.aval-resumo-e svg{width:13px;height:13px;fill:currentColor}
+.aval-resumo-n{font-size:12.5px;color:rgba(62,77,89,.6)}
+.aval-resumo-ini{display:flex;margin-left:4px}
+.aval-resumo-ini i{width:24px;height:24px;margin-left:-6px;border-radius:50%;display:grid;place-items:center;font:600 10.5px/1 "Poppins",system-ui,sans-serif;font-style:normal;color:#fff;background:var(--navy-dark);box-shadow:0 0 0 2px var(--bg,#f4f0ec)}
+.aval-resumo-ini i:nth-child(even){background:var(--rose-dark)}
+.aval-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 0;font-size:12px;color:rgba(62,77,89,.6)}
+.aval-nav button{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:1px solid rgba(62,77,89,.18);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--navy-dark)}
+.aval-nav button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.aval-nav span{min-width:48px;text-align:center}
+.aval-pontos{display:none!important}
+.avals:has(.avals-rail.fade) > .eyebrow{display:block;text-align:center}
+.aval-resumo-ini i{width:26px;height:26px;margin-left:-4px}
+.aval-resumo-ini i:first-child{margin-left:0}
+@media (max-width:767px){.aval-resumo-ini{display:none}}
