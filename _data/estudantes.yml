@@ -215,14 +215,15 @@ secoes:
     - imagem: /assets/img/estudantes/diag-estrutural.webp
       legenda: ''
 - id: slides
-  tipo: slides
-  chamada: slides de apresentação
-  titulo: uma apresentação pra *banca*
-  texto: estudo da identidade do projeto e diagramação completa da apresentação a partir dela.
+  tipo: notebook
+  chamada: apresentações e portfólios
+  titulo: da apresentação do *TCC* ao portfólio
+  texto: slides pra banca e portfólios pra estágio, emprego ou mestrado, cada um com uma identidade só dele.
   capa: /assets/img/estudantes/slides-poty-02.webp
-  botao: quero meus slides assim
+  botao: quero minha apresentação ou portfólio
   projetos:
   - nome: Arena Poty
+    aba: TCC · Arena Poty
     credito: Teresina, PI · Cláudio C.
     imagens:
     - imagem: /assets/img/estudantes/slides-poty-03.webp
@@ -235,6 +236,7 @@ secoes:
       legenda: ''
     capa: /assets/img/estudantes/slides-poty-03.webp
   - nome: Centro de Reabilitação do Idoso
+    aba: TCC · Centro do Idoso
     credito: Mooca, SP · Rafaela M.
     imagens:
     - imagem: /assets/img/estudantes/slides-idoso-02.webp
@@ -247,6 +249,7 @@ secoes:
       legenda: ''
     capa: /assets/img/estudantes/slides-idoso-02.webp
   - nome: Vértice Canoas
+    aba: TCC · Vértice Canoas
     credito: RS · Bárbara F.
     imagens:
     - imagem: /assets/img/estudantes/slides-vertice-04.webp
@@ -259,6 +262,7 @@ secoes:
       legenda: ''
     capa: /assets/img/estudantes/slides-vertice-04.webp
   - nome: Estação Bom Retiro
+    aba: TCC · Estação Bom Retiro
     credito: SP · Kevin R.
     imagens:
     - imagem: /assets/img/estudantes/slides-bomretiro-03.webp
@@ -270,21 +274,8 @@ secoes:
     - imagem: /assets/img/estudantes/slides-bomretiro-04.webp
       legenda: ''
     capa: /assets/img/estudantes/slides-bomretiro-03.webp
-  fiz: estudo da identidade visual do projeto (cores, fontes, ícones e grid) e diagramação completa dos slides de acordo com ela
-  softwares:
-  - Canva
-  curto: slides
-  frase: apresentação com começo, meio e fim
-  icone: tela
-- id: portfolios
-  tipo: slides
-  chamada: portfólio
-  titulo: seu portfólio *pronto* pro estágio
-  texto: diagramação de portfólio pra vaga de estágio ou emprego.
-  capa: /assets/img/estudantes/portfolio-giulia-01.webp
-  botao: quero meu portfólio
-  projetos:
   - nome: portfólio de interiores
+    aba: portfólio · interiores
     credito: Giulia S.
     imagens:
     - imagem: /assets/img/estudantes/portfolio-giulia-02.webp
@@ -296,7 +287,11 @@ secoes:
     - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
       legenda: ''
     capa: /assets/img/estudantes/portfolio-giulia-02.webp
+    fiz: diagramação do portfólio
+    softwares:
+    - Canva
   - nome: portfólio de arquitetura
+    aba: portfólio · arquitetura
     credito: Kevin R.
     imagens:
     - imagem: /assets/img/estudantes/portfolio-kevin-02.webp
@@ -308,22 +303,28 @@ secoes:
     - imagem: /assets/img/estudantes/portfolio-kevin-04.webp
       legenda: ''
     capa: /assets/img/estudantes/portfolio-kevin-02.webp
-  fiz: diagramação do portfólio
+    fiz: diagramação do portfólio
+    softwares:
+    - Canva
+  fiz: estudo da identidade visual (cores, fontes, ícones e grid) e diagramação completa a partir dela
   softwares:
   - Canva
-  curto: portfólio
-  frase: pronto pra vaga de estágio
-  icone: livro
+  curto: slides e portfólio
+  frase: da banca ao portfólio
+  icone: tela
 - id: modelagem
   tipo: galeria
   chamada: modelagem 3D
-  titulo: o projeto em *três* dimensões
-  texto: edifício, implantação e paisagismo no SketchUp.
+  titulo: seu projeto modelado do *zero*
+  texto: modelo o seu projeto do zero no SketchUp, a partir das suas plantas e croquis. edifício, implantação e paisagismo, tudo feito por mim.
   capa: /assets/img/estudantes/modelagem-01.webp
   botao: quero meu projeto modelado
   projetos:
   - nome: conjunto com edifício histórico
-    credito: modelagem no SketchUp
+    credito: Rodrigo A.
+    fiz: modelagem 3D do zero, do terreno ao paisagismo
+    softwares:
+    - SketchUp
     imagens:
     - imagem: /assets/img/estudantes/modelagem-01.webp
       legenda: vista aérea
@@ -349,31 +350,8 @@ secoes:
     fiz: modelagem 3D e imagens das pranchas
     softwares:
     - SketchUp
-  fiz: modelagem 3D
-  softwares:
-  - SketchUp
-  curto: modelagem 3D
-  frase: seu projeto em 3D, do terreno ao detalhe
-  icone: cubo
-- id: renders-tcc
-  tipo: galeria
-  chamada: renders pro TCC
-  titulo: o projeto ganha *vida*
-  texto: do print do SketchUp ao render com IA. arraste pra comparar.
-  capa: /assets/img/compare/poty-fachada-ia.webp
-  botao: quero renders pro meu TCC
-  comparacoes:
-  - ambiente: fachada
-    credito: Arena Poty
-    imagem_print: /assets/img/compare/poty-fachada-print.webp
-    imagem_ia: /assets/img/compare/poty-fachada-ia.webp
-  - ambiente: quadras e pergolado
-    credito: Arena Poty
-    imagem_print: /assets/img/compare/poty-quadras-print.webp
-    imagem_ia: /assets/img/compare/poty-quadras-ia.webp
-  projetos:
   - nome: centro paralímpico
-    credito: Bernardo G. · modelagem 3D
+    credito: Bernardo G.
     imagens:
     - imagem: /assets/img/projetos/paralimpico-01.webp
       legenda: ''
@@ -383,20 +361,31 @@ secoes:
       legenda: ''
     - imagem: /assets/img/projetos/paralimpico-04.webp
       legenda: ''
-    fiz: modelagem 3D completa do projeto
+    fiz: modelagem 3D completa do projeto, do zero
     softwares:
     - SketchUp
-  - nome: Arena Poty
-    credito: Cláudio C. · imagens com IA
-    imagens:
-    - imagem: /assets/img/compare/poty-fachada-ia.webp
-      legenda: ''
-    - imagem: /assets/img/compare/poty-quadras-ia.webp
-      legenda: ''
-    fiz: imagens com IA (método próprio) a partir do modelo do aluno, feito no ArchiCAD
-    softwares:
-    - ArchiCAD (aluno)
-    - IA (método próprio)
+  fiz: modelagem 3D do zero
+  softwares:
+  - SketchUp
+  curto: modelagem 3D
+  frase: seu projeto em 3D, do terreno ao detalhe
+  icone: cubo
+- id: renders-tcc
+  tipo: galeria
+  chamada: renders pro TCC
+  titulo: o projeto ganha *vida*
+  texto: do print do modelo ao render com IA. arraste pra comparar.
+  capa: /assets/img/compare/poty-fachada-ia.webp
+  botao: quero renders pro meu TCC
+  comparacoes:
+  - ambiente: fachada
+    credito: Arena Poty · Cláudio C.
+    imagem_print: /assets/img/compare/poty-fachada-print.webp
+    imagem_ia: /assets/img/compare/poty-fachada-ia.webp
+  - ambiente: quadras e pergolado
+    credito: Arena Poty · Cláudio C.
+    imagem_print: /assets/img/compare/poty-quadras-print.webp
+    imagem_ia: /assets/img/compare/poty-quadras-ia.webp
   fiz: render com IA, com método próprio, a partir do modelo 3D
   softwares:
   - SketchUp
