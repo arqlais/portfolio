@@ -1829,3 +1829,28 @@ body.bk-aberto{overflow:hidden}
 .tl-trilho{width:1px;margin-left:-.5px}
 .tl-trilho.deitado{height:1px;width:auto;margin-top:-.5px}
 .tl-anim .tl-i.feito .tl-ic{box-shadow:0 0 0 1px #dcbcb5,0 8px 20px rgba(202,159,159,.18)}
+/* degradê completo nas bordas de tudo que desliza (sem corte seco) */
+.rail.mais-dir{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 88%,transparent 100%)!important}
+.rail.mais-esq{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 100%)!important}
+.rail.mais-esq.mais-dir,.rail.round,.cmp-rail,.guide-row,.steps,.nb-abas,.pj-thumbs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)!important}
+@media (min-width:760px){#pranchas .rail{-webkit-mask-image:none!important;mask-image:none!important}}
+@media (min-width:1024px){.sec-split .split-rail .rail.mais-dir,.sec-split .split-rail .rail.mais-esq{-webkit-mask-image:none!important;mask-image:none!important}}
+/* quem já contratou: uma avaliação por vez, em destaque, trocando suave */
+.avals-rail.fade{display:grid!important;overflow:visible!important;margin:14px 0 0!important;padding:4px 0 0!important;-webkit-mask-image:none!important;mask-image:none!important}
+.avals-rail.fade .aval{grid-area:1/1;width:auto!important;max-width:720px!important;flex:none!important;margin:0 auto!important;opacity:0!important;transform:translateY(10px)!important;transition:opacity .9s ease,transform .9s var(--ease)!important;pointer-events:none}
+.avals-rail.fade .aval.on{opacity:1!important;transform:none!important;pointer-events:auto}
+.avals-rail.fade .aval-balao{padding:26px 30px 22px}
+.avals-rail.fade .aval-balao blockquote{font-size:16px;line-height:1.7}
+.aval-pontos{display:flex;justify-content:center;gap:8px;margin:18px 0 0}
+.aval-pontos button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(62,77,89,.22);cursor:pointer;transition:width .4s var(--ease),background .4s}
+.aval-pontos button.on{width:22px;background:var(--rose-dark)}
+@media (max-width:767px){
+  .aval-dest{display:none!important}
+  .avals-rail.fade .aval-balao{padding:20px 20px 18px}
+  .avals-rail.fade .aval-balao blockquote{font-size:14px;line-height:1.6}
+}
+@media (min-width:768px){
+  .avals:has(.avals-rail.fade) > .eyebrow{display:block;text-align:center}
+  .avals:has(.avals-rail.fade) .aval-dest{align-items:center;text-align:center}
+  .avals:has(.avals-rail.fade) .aval-dest-l{justify-content:center}
+}

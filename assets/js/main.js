@@ -760,7 +760,27 @@ document.addEventListener('DOMContentLoaded', () => {
       /* no celular sempre passam sozinhas, lado a lado; no computador, até 3 ficam paradas */
       if (n <= 3 && window.innerWidth >= 760) { rail.classList.add('poucas', 'n' + n); return; }
       if (n === 1) { rail.classList.add('poucas', 'n1'); return; }
-      rail.classList.add('gira');
+      /* uma por vez, em destaque: troca suave a cada 7s, com pontinhos para escolher */
+      rail.classList.add('fade');
+      const cards = Array.from(rail.children);
+      const pontos = document.createElement('div');
+      pontos.className = 'aval-pontos';
+      pontos.innerHTML = cards.map((_, i) => `<button type="button" aria-label="avaliação ${i + 1}"></button>`).join('');
+      rail.after(pontos);
+      let i = 0, timer = 0, visto = false;
+      const vai = (k) => {
+        i = (k + cards.length) % cards.length;
+        cards.forEach((c, j) => c.classList.toggle('on', j === i));
+        Array.from(pontos.children).forEach((b, j) => b.classList.toggle('on', j === i));
+      };
+      const roda = () => { clearInterval(timer); timer = setInterval(() => { if (visto && !document.hidden) vai(i + 1); }, 7000); };
+      Array.from(pontos.children).forEach((b, j) => b.addEventListener('click', () => { vai(j); roda(); }));
+      let x0 = null;
+      rail.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      rail.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { vai(i + (dx < 0 ? 1 : -1)); roda(); } });
+      new IntersectionObserver(([e]) => { visto = e.isIntersecting; }, { threshold: 0.2 }).observe(rail);
+      vai(0); roda();
+      return;
       const orig = Array.from(rail.children);
       orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });
       let pos = 0, ult = 0, visivel = false, mexendo = 0;
