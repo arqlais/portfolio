@@ -3,7 +3,7 @@
   softwares e créditos). Parâmetros: lista (projetos), id (prefixo único), ajuste ("inteira" = capa sem corte),
   fiz e softwares (padrão da seção, quando o projeto não tem os seus), papel ("arquiteto" ou "aluno").
 {%- endcomment -%}
-<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% elsif include.ajuste == 'slide' %} wide{% endif %}" data-trilho>
+<div class="rail{% if include.ajuste == 'inteira' %} fit{% elsif include.ajuste == 'redondo' %} round{% elsif include.ajuste == 'slide' %} wide{% elsif include.ajuste == 'doc' %} wide doc{% endif %}" data-trilho>
   {%- for p in include.lista %}
   {%- assign capa = p.imagens | first %}
   {%- assign fiz = p.fiz | default: include.fiz %}

@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!trilho.querySelector('.card')) return;
     $$('img', trilho).forEach((im) => { im.draggable = false; });
     const cards = () => $$('.card', trilho);
-    const centro = redondo || !!trilho.closest('#slides');
+    const centro = redondo || (!!trilho.closest('#slides') && !trilho.classList.contains('doc'));
     const pad = () => parseFloat(getComputedStyle(trilho).paddingLeft) || 0;
     const alvo = (c) => {
       const tr = trilho.getBoundingClientRect(), cr = c.getBoundingClientRect();
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     bordas();
     window.addEventListener('resize', bordas);
-    trilho.addEventListener('touchstart', () => segurar(6000), { passive: true });
+    trilho.addEventListener('touchstart', () => segurar(redondo ? 2500 : 6000), { passive: true });
 
     /* rodinha do mouse: um cartão por vez */
     let tRoda = 0;
@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* só os mapas passam sozinhos: o do centro desce, desliza pro próximo, que sobe */
     if (!redondo) return;
     let visivel = false;
-    new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.35 }).observe(trilho);
+    new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.05 }).observe(trilho);
     let sobre = false, pos = trilho.scrollLeft, tAnt = 0;
     trilho.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
     trilho.addEventListener('pointerleave', () => { sobre = false; });
@@ -212,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tAnt = t;
       if (volta > 0) {
         if (Math.abs(trilho.scrollLeft - pos) > 2) pos = trilho.scrollLeft;
-        if (visivel && !quieto && !sobre && !pegando && !document.hidden && Date.now() >= parado) pos += dt * 0.03;
+        if (visivel && !quieto && !pegando && !document.hidden && Date.now() >= parado) pos += dt * 0.03;
         if (pos >= volta) pos -= volta;
         if (pos < 1 && Date.now() < parado) pos += volta;
         if (Math.abs(trilho.scrollLeft - pos) > 0.4) trilho.scrollLeft = pos;
@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ---------- Cartões de projeto: as fotos do projeto passam sozinhas na capa (esmaecendo) ---------- */
-  $$('.rail:not(.fit):not(.round):not(.wide) [data-projeto]').forEach((card, k) => {
+  $$('.rail:not(.fit):not(.round):not(.wide) [data-projeto], .rail.doc [data-projeto]').forEach((card, k) => {
     const tpl = card.querySelector('template');
     const box = card.querySelector('.card-img');
     const base = box && box.querySelector('img');
@@ -371,6 +371,18 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(passo, 250);
     }, { threshold: 0.5 });
     ob.observe(tl);
+  });
+
+  /* ---------- Apresentações e portfólios: duas listas, um botão troca entre elas ---------- */
+  $$('.docs-sw').forEach((sw) => {
+    const sec = sw.closest('section');
+    const bts = $$('[data-docs]', sw);
+    bts.forEach((b, j) => b.addEventListener('click', () => {
+      bts.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      sw.classList.toggle('is-est', j === 1);
+      $$('[data-docs-lista]', sec).forEach((l) => { l.hidden = l.dataset.docsLista !== b.dataset.docs; });
+      window.dispatchEvent(new Event('resize'));
+    }));
   });
 
   /* ---------- Notebook: a tela desce pelas páginas de cada trabalho e depois troca de aba ---------- */

@@ -45,8 +45,15 @@ permalink: /estudantes/
       {%- if s.comparacoes.size > 0 %}{% include comparar.html lista=s.comparacoes %}{% if s.projetos.size > 0 %}<p class="sub">trabalhos de TCC <span>{{ s.projetos.size }}</span></p>{% endif %}{% endif %}
       {%- if s.tipo == 'mapas' %}{% assign aj = 'redondo' %}{% elsif s.tipo == 'slides' %}{% assign aj = 'slide' %}{% elsif s.id == 'diagramas' %}{% assign aj = 'slide' %}{% elsif s.id == 'pranchas' %}{% assign aj = 'inteira' %}{% else %}{% assign aj = '' %}{% endif %}
       {%- if s.tipo == 'slides' %}{% assign am = 'aqui vai só uma amostra: a apresentação completa fica com o cliente.' %}{% else %}{% assign am = '' %}{% endif %}
-      {%- if s.tipo == 'notebook' %}
-      {% include notebook.html lista=s.projetos fiz=s.fiz softwares=s.softwares amostra='aqui vai só uma amostra: o trabalho completo fica com o cliente.' %}
+      {%- if s.tipo == 'docs' %}
+      {%- assign tccs = s.projetos | where: 'grupo', 'tcc' %}
+      {%- assign ports = s.projetos | where: 'grupo', 'portfolio' %}
+      <div class="switch docs-sw" role="tablist">
+        <button type="button" role="tab" class="on" data-docs="tcc" aria-selected="true">apresentações <small>{{ tccs.size }}</small></button>
+        <button type="button" role="tab" data-docs="portfolio" aria-selected="false">portfólios <small>{{ ports.size }}</small></button>
+      </div>
+      <div data-docs-lista="tcc">{% include projetos.html lista=tccs id='tcc' ajuste='doc' fiz=s.fiz softwares=s.softwares amostra='aqui vai só uma amostra: a apresentação completa fica com o cliente.' %}</div>
+      <div data-docs-lista="portfolio" hidden>{% include projetos.html lista=ports id='portfolio' ajuste='doc' fiz=s.fiz softwares=s.softwares amostra='aqui vai só uma amostra: o portfólio completo fica com o cliente.' %}</div>
       {%- elsif s.projetos.size > 0 %}
       {% include projetos.html lista=s.projetos id=s.id ajuste=aj fiz=s.fiz softwares=s.softwares amostra=am %}
       {%- endif %}

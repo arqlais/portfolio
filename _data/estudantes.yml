@@ -215,42 +215,48 @@ secoes:
     - imagem: /assets/img/estudantes/diag-estrutural.webp
       legenda: ''
 - id: slides
-  tipo: notebook
+  tipo: docs
   chamada: apresentações e portfólios
-  titulo: da apresentação do *TCC* ao portfólio
+  titulo: da apresentação ao *portfólio*
   texto: slides pra banca e portfólios pra estágio, emprego ou mestrado, cada um com uma identidade só dele.
   capa: /assets/img/estudantes/slides-poty-02.webp
   botao: quero minha apresentação ou portfólio
   projetos:
   - nome: Arena Poty
-    aba: TCC · Arena Poty
-    credito: Teresina, PI · Cláudio C.
+    credito: TCC · Cláudio C.
+    grupo: tcc
     imagens:
+    - imagem: /assets/img/estudantes/slides-poty-02.webp
+      legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-03.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-01.webp
+    - imagem: /assets/img/estudantes/slides-poty-06.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-poty-02.webp
+    - imagem: /assets/img/estudantes/slides-poty-09.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-poty-10.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-poty-04.webp
       legenda: ''
-    capa: /assets/img/estudantes/slides-poty-03.webp
   - nome: Centro de Reabilitação do Idoso
-    aba: TCC · Centro do Idoso
-    credito: Mooca, SP · Rafaela M.
+    credito: TCC · Rafaela M.
+    grupo: tcc
     imagens:
     - imagem: /assets/img/estudantes/slides-idoso-02.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-idoso-01.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-03.webp
+    - imagem: /assets/img/estudantes/slides-idoso-10.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-idoso-04.webp
+    - imagem: /assets/img/estudantes/slides-idoso-09.webp
       legenda: ''
-    capa: /assets/img/estudantes/slides-idoso-02.webp
+    - imagem: /assets/img/estudantes/slides-idoso-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-idoso-11.webp
+      legenda: ''
   - nome: Vértice Canoas
-    aba: TCC · Vértice Canoas
-    credito: RS · Bárbara F.
+    credito: TCC · Bárbara F.
+    grupo: tcc
     imagens:
     - imagem: /assets/img/estudantes/slides-vertice-04.webp
       legenda: ''
@@ -258,25 +264,31 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/slides-vertice-02.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-vertice-03.webp
+    - imagem: /assets/img/estudantes/slides-vertice-10.webp
       legenda: ''
-    capa: /assets/img/estudantes/slides-vertice-04.webp
+    - imagem: /assets/img/estudantes/slides-vertice-12.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-vertice-08.webp
+      legenda: ''
   - nome: Estação Bom Retiro
-    aba: TCC · Estação Bom Retiro
-    credito: SP · Kevin R.
+    credito: TCC · Kevin R.
+    grupo: tcc
     imagens:
     - imagem: /assets/img/estudantes/slides-bomretiro-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/slides-bomretiro-01.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-02.webp
+    - imagem: /assets/img/estudantes/slides-bomretiro-07.webp
       legenda: ''
-    - imagem: /assets/img/estudantes/slides-bomretiro-04.webp
+    - imagem: /assets/img/estudantes/slides-bomretiro-08.webp
       legenda: ''
-    capa: /assets/img/estudantes/slides-bomretiro-03.webp
-  - nome: portfólio de interiores
-    aba: portfólio · interiores
-    credito: Giulia S.
+    - imagem: /assets/img/estudantes/slides-bomretiro-10.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/slides-bomretiro-11.webp
+      legenda: ''
+  - nome: Portfólio da Giulia S.
+    credito: estudante de arquitetura
+    grupo: portfolio
     imagens:
     - imagem: /assets/img/estudantes/portfolio-giulia-02.webp
       legenda: ''
@@ -286,13 +298,16 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-giulia-04.webp
       legenda: ''
-    capa: /assets/img/estudantes/portfolio-giulia-02.webp
+    - imagem: /assets/img/estudantes/portfolio-giulia-05.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-giulia-06.webp
+      legenda: ''
     fiz: diagramação do portfólio
     softwares:
     - Canva
-  - nome: portfólio de arquitetura
-    aba: portfólio · arquitetura
-    credito: Kevin R.
+  - nome: Portfólio do Kevin R.
+    credito: estudante de arquitetura
+    grupo: portfolio
     imagens:
     - imagem: /assets/img/estudantes/portfolio-kevin-02.webp
       legenda: ''
@@ -302,7 +317,10 @@ secoes:
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-kevin-04.webp
       legenda: ''
-    capa: /assets/img/estudantes/portfolio-kevin-02.webp
+    - imagem: /assets/img/estudantes/portfolio-kevin-07.webp
+      legenda: ''
+    - imagem: /assets/img/estudantes/portfolio-kevin-09.webp
+      legenda: ''
     fiz: diagramação do portfólio
     softwares:
     - Canva
@@ -356,8 +374,6 @@ secoes:
     - imagem: /assets/img/projetos/paralimpico-01.webp
       legenda: ''
     - imagem: /assets/img/projetos/paralimpico-02.webp
-      legenda: ''
-    - imagem: /assets/img/projetos/paralimpico-03.webp
       legenda: ''
     - imagem: /assets/img/projetos/paralimpico-04.webp
       legenda: ''
