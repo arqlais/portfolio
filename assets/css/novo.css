@@ -1390,3 +1390,8 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .nb-abrir{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:500 13px/1 "Poppins",sans-serif;color:var(--rose-dark);padding:4px 0}
 .nb-abrir svg{width:14px;height:14px}
 @media (max-width:759px){.nb-tela{padding:7px 7px 9px;border-radius:14px 14px 5px 5px}.nb-aba{font-size:10.5px;padding:7px 11px}.nb-base{height:10px}}
+/* borda esmaecida mais suave: só sugere que tem mais do lado */
+.rail.mais-dir{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 95%,rgba(0,0,0,.45) 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 95%,rgba(0,0,0,.45) 100%)!important}
+.rail.mais-esq{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 100%)!important}
+.rail.mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 95%,rgba(0,0,0,.45) 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.45) 0,#000 5%,#000 95%,rgba(0,0,0,.45) 100%)!important}
+.rail.round{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,#000 6%,#000 94%,rgba(0,0,0,.3) 100%)!important;mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,#000 6%,#000 94%,rgba(0,0,0,.3) 100%)!important}
