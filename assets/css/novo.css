@@ -1361,12 +1361,12 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 }
 /* mapas: giram sem parar, todos do mesmo tamanho, com o raio tracejado em volta */
 .rail.round{padding-top:14px!important;padding-bottom:6px!important;margin-top:0!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)!important}
-.rail.round .card .card-img,.rail.round .card.on .card-img{transform:none!important;border-radius:50%;outline:1.5px dashed rgba(62,77,89,.42);outline-offset:6px}
+.rail.round .card .card-img,.rail.round .card.on .card-img{transform:none!important;border-radius:50%;outline:1.5px dashed rgba(62,77,89,.45);outline-offset:2px}
 .rail.round .card figcaption,.rail.round .card.on figcaption{opacity:1!important;transform:none!important;margin-top:12px}
 .rail.round .card:hover .card-img{transform:scale(1.03)!important}
 .hero-circulo{overflow:visible!important;background:none!important}
 .hero-circulo img{border-radius:50%}
-.hero-circulo::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px dashed rgba(62,77,89,.42);pointer-events:none}
+.hero-circulo::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(62,77,89,.42);pointer-events:none}
 .hero-circulo{position:relative}
 /* notebook: apresentações e portfólios em abas, a tela desce sozinha */
 .nb{max-width:900px;margin:8px auto 0;position:relative}
@@ -1401,6 +1401,19 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .aval-dest-l{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 10px;min-height:44px;opacity:0;transform:translateY(6px);transition:opacity .45s ease,transform .45s var(--ease)}
 .aval-dest-l.on{opacity:1;transform:none}
 .ad{display:inline-flex;align-items:baseline;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(202,159,159,.28)}
-.ad b{font:italic 400 17px/1 "The Seasons",serif;color:var(--navy-dark)}
+.ad b{font:500 13px/1.2 "Poppins",system-ui,sans-serif;color:var(--navy-dark)}
 .ad small{font-size:11px;color:rgba(62,77,89,.55)}
-@media (max-width:759px){.ad{padding:8px 13px}.ad b{font-size:15px}}
+@media (max-width:759px){.ad{padding:8px 13px}.ad b{font-size:12.5px}}
+/* apresentações e portfólios: dois botões e os cartões que passam as páginas sozinhos */
+.docs-sw{max-width:440px;margin:4px 0 18px}
+.docs-sw button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.docs-sw small{font-size:11px;font-weight:500;color:rgba(62,77,89,.5)}
+.rail.doc .card-img{aspect-ratio:16/9!important;background:#fff}
+.rail.doc .card-img img{object-fit:cover}
+.rail.doc .card{flex:0 0 82%!important;width:82%!important;max-width:420px!important}
+.rail.doc .card-img img{padding:0!important;object-fit:cover!important}
+@media (min-width:760px){.rail.doc .card{flex:0 0 calc((100% - 32px)/3)!important;width:calc((100% - 32px)/3)!important;max-width:none!important}}
+.docs-sw button{font-size:13.5px}
+#slides .rail.doc{scroll-snap-type:x proximity!important;gap:16px!important}
+#slides .rail.doc .card{flex:0 0 82%!important;width:82%!important;max-width:420px!important;scroll-snap-align:start}
+@media (min-width:760px){#slides .rail.doc .card{flex:0 0 calc((100% - 32px)/3)!important;width:calc((100% - 32px)/3)!important;max-width:none!important}#slides .rail.doc .card figcaption b{font-size:15px}}
