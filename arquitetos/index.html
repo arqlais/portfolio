@@ -136,7 +136,14 @@ permalink: /arquitetos/
         {%- endfor %}
       </ul>
       <p class="sub-t">o book do jeito que foi entregue · {{ aq.book_paginas }} páginas</p>
-      <div class="bk-mock">{% include notebook.html lista=aq.book_mock %}</div>
+      <div class="bk-rev" data-rev aria-label="páginas do book de vendas passando">
+        <div class="bk-rev-pags">
+          {%- for im in aq.book_mock.first.imagens %}
+          <img class="bk-pg{% if forloop.first %} on{% endif %}" src="{{ im.imagem | relative_url }}" alt="{{ im.legenda | escape }}" {% unless forloop.index < 3 %}loading="lazy" {% endunless %}decoding="async" draggable="false">
+          {%- endfor %}
+        </div>
+        <span class="bk-rev-n" data-rev-n aria-hidden="true">01 / {{ aq.book_paginas }}</span>
+      </div>
       <p class="book-pdf"><a class="pill pill-line" href="{{ '/assets/pdf/terra-vitta-book.pdf' | relative_url }}" target="_blank" rel="noopener">{% include icone.html nome="livro" %} abrir o book em PDF</a></p>
       <p class="sub-t">antes e depois: print × imagem final</p>
       {% include comparar.html lista=aq.book_comparacoes %}
