@@ -1574,3 +1574,52 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .svx-temas button:hover{background:var(--navy-dark);color:#fff}
 .svx-temas button:hover svg{color:var(--rose-soft)}
 .detalh-temas{margin:0 0 18px}
+
+/* ficha do projeto: uma imagem por vez, centralizada */
+.pj-stage{gap:16px!important;padding:6px 0!important;scroll-padding-inline:0!important}
+.pj-slide{flex:0 0 100%!important;width:100%!important;max-width:none!important;scroll-snap-align:center;scroll-snap-stop:always;justify-content:center!important}
+
+/* arquitetos: nível de detalhe (prancha com números e zoom) */
+.nv{margin-top:34px;background:var(--white);border-radius:28px;padding:20px 16px 16px}
+.nv-head h3{margin:6px 0 4px;font-size:26px;font-weight:600;color:var(--navy-dark);line-height:1.15}
+.nv-head p{margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.5}
+.nv-corpo{display:grid;gap:14px}
+.nv-tela{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px #efe8e2}
+.nv-zoom{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.65,0,.35,1);will-change:transform}
+.nv-zoom img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;user-select:none}
+.nv-pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--navy-dark);color:#fff;font:600 12px/26px "Poppins",sans-serif;box-shadow:0 0 0 4px rgba(255,255,255,.85),0 4px 12px rgba(43,52,58,.25);transition:opacity .4s,transform .3s}
+.nv-pin:hover{transform:scale(1.1)}
+.nv.perto .nv-pin{opacity:0;pointer-events:none}
+.nv-tela .wm{position:absolute;right:10px;bottom:8px;font:400 9px/1 "Poppins",sans-serif;font-style:normal;color:rgba(62,77,89,.35);pointer-events:none}
+.nv-tudo{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;background:var(--navy-dark);color:#fff;border-radius:99px;padding:7px 12px 7px 9px;font:500 11.5px/1 "Poppins",sans-serif;box-shadow:0 6px 16px rgba(43,52,58,.2)}
+.nv-tudo svg{width:13px;height:13px}
+.nv-tudo[hidden]{display:none}
+.nv-lista{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.nv-lista button{width:100%;display:flex;align-items:flex-start;gap:12px;border:0;cursor:pointer;background:none;text-align:left;padding:9px 10px;border-radius:14px;transition:background .3s}
+.nv-lista button:hover{background:var(--bg)}
+.nv-lista button.on{background:var(--bg)}
+.nv-n{flex:0 0 auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--rose-tint);color:#94766e;font:600 11.5px/1 "Poppins",sans-serif;transition:background .3s,color .3s}
+.nv-lista button.on .nv-n{background:var(--navy-dark);color:#fff}
+.nv-lista b{display:block;font-size:14px;font-weight:600;color:var(--navy-dark);line-height:1.3}
+.nv-lista small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+@media (max-width:559px){.nv-pin{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:10.5px;line-height:22px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 8px rgba(43,52,58,.25)}}
+@media (min-width:760px){
+  .nv{padding:30px 30px 26px;margin-top:44px}
+  .nv-head{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:40px;margin-bottom:20px}
+  .nv-head .eyebrow,.nv-head h3{grid-column:1}
+  .nv-head p{grid-column:2;grid-row:1 / span 2;margin:0;text-align:right;justify-self:end;max-width:44ch}
+  .nv-head h3{font-size:34px}
+  .nv-corpo{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center}
+}
+
+/* como funciona: cada etapa surge quando a linha chega nela (uma vez) */
+.tl-anim.espera .tl-trilho{background:none}
+.tl-anim.espera .tl-trilho i{transition:clip-path .95s cubic-bezier(.45,0,.25,1)}
+.tl-anim.espera .tl-i .tl-ic{opacity:0;transform:scale(.4)}
+.tl-anim.espera .tl-i b,.tl-anim.espera .tl-i span{opacity:0;transform:translateY(10px);transition:opacity .5s ease .2s,transform .6s var(--ease) .2s}
+.tl-anim.espera .tl-i.feito .tl-ic{opacity:1;transform:none;transition:opacity .35s ease,transform .6s cubic-bezier(.34,1.56,.64,1),background .5s,color .5s,box-shadow .5s}
+.tl-anim.espera .tl-i.feito b,.tl-anim.espera .tl-i.feito span{opacity:1;transform:none}
+.tl-anim.espera .tl-i.feito span{transition-delay:.32s}
+.tl-anim .tl-i.agora .tl-ic{animation:tlPulso 1s ease-out .25s 1}
+@keyframes tlPulso{0%{box-shadow:0 0 0 0 rgba(171,142,134,.45)}100%{box-shadow:0 0 0 14px rgba(171,142,134,0)}}
+@media (prefers-reduced-motion:reduce){.tl-anim.espera .tl-i .tl-ic,.tl-anim.espera .tl-i b,.tl-anim.espera .tl-i span{opacity:1;transform:none}}
