@@ -215,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let sobre = false, pos = trilho.scrollLeft, tAnt = 0;
     trilho.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
     trilho.addEventListener('pointerleave', () => { sobre = false; });
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = false;
     const girar = (t) => {
       const dt = tAnt ? Math.min(64, t - tAnt) : 0;
       tAnt = t;
@@ -372,12 +372,11 @@ document.addEventListener('DOMContentLoaded', () => {
       medir();
       if (k < itens.length - 1) setTimeout(passo, 950);
     };
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = false;
     tl.classList.add('espera');
     const ob = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       ob.disconnect();
-      if (quieto) { k = itens.length - 2; }
       setTimeout(passo, 200);
     }, { threshold: 0.6, rootMargin: '0px 0px -12% 0px' });
     ob.observe(tl);
@@ -445,7 +444,6 @@ document.addEventListener('DOMContentLoaded', () => {
     itens.forEach((b, n) => b.addEventListener('click', () => { parar(); ver(b.classList.contains('on') ? -1 : n); }));
     pins.forEach((b, n) => b.addEventListener('click', () => { parar(); ver(n); }));
     if (tudo) tudo.addEventListener('click', () => { parar(); ver(-1); });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ob = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       ob.disconnect();
@@ -457,6 +455,34 @@ document.addEventListener('DOMContentLoaded', () => {
       tour = setTimeout(passo, 900);
     }, { threshold: 0.55 });
     ob.observe(nv.querySelector('.nv-tela'));
+  });
+
+  /* ---------- Animação do detalhamento: o armário vai sendo desenhado em 5 passos, uma vez quando a pessoa chega ---------- */
+  $$('[data-da]').forEach((da) => {
+    const passos = $$('.da-passos li', da);
+    const deNovo = da.querySelector('[data-da-de-novo]');
+    let t = null;
+    const rodar = () => {
+      clearTimeout(t);
+      da.classList.add('sem-trans');
+      for (let n = 1; n <= 5; n += 1) da.classList.remove('s' + n);
+      passos.forEach((p) => p.classList.remove('on'));
+      if (deNovo) deNovo.hidden = true;
+      void da.offsetHeight;
+      da.classList.remove('sem-trans');
+      let n = 0;
+      const passo = () => {
+        n += 1;
+        da.classList.add('s' + n);
+        passos.forEach((p, m) => p.classList.toggle('on', m === n - 1));
+        if (n < 5) t = setTimeout(passo, 1300);
+        else t = setTimeout(() => { passos.forEach((p) => p.classList.add('on')); if (deNovo) deNovo.hidden = false; }, 1400);
+      };
+      t = setTimeout(passo, 300);
+    };
+    if (deNovo) deNovo.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); rodar(); });
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ob.disconnect(); rodar(); } }, { threshold: 0.5 });
+    ob.observe(da);
   });
 
   /* ---------- Apresentações e portfólios: duas listas, um botão troca entre elas ---------- */
@@ -478,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const cont = nb.querySelector('[data-nb-n]');
     if (!pags.length || !vista) return;
     let i = 0, k = 0, t = null, visivel = false, pausa = 0;
-    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const quieto = false;
     const total = () => pags[i].children.length;
     const conta = () => {
       const h = vista.clientHeight || 1;
