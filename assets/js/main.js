@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ---------- Cartões de projeto: as fotos do projeto passam sozinhas na capa (esmaecendo) ---------- */
-  $$('.rail:not(.fit):not(.round):not(.wide) [data-projeto], .rail.doc [data-projeto]').forEach((card, k) => {
+  $$('.rail:not(.fit):not(.round):not(.wide):not(.diag) [data-projeto], .rail.doc [data-projeto]').forEach((card, k) => {
     const tpl = card.querySelector('template');
     const box = card.querySelector('.card-img');
     const base = box && box.querySelector('img');
@@ -382,11 +382,44 @@ document.addEventListener('DOMContentLoaded', () => {
     ob.observe(tl);
   });
 
-  /* ---------- Diagramas: o "como chegou" entra uma vez, quando a pessoa chega ---------- */
-  $$('[data-adr]').forEach((r) => {
-    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { r.classList.add('visto'); ob.disconnect(); } }, { threshold: 0.2 });
-    ob.observe(r);
+  /* ---------- Diagramas: antes e depois no mesmo cartão. Ao chegar, mostra "como chegou" e revela "como ficou" uma vez ---------- */
+  $$('[data-ad]').forEach((box) => {
+    const ver = (q) => {
+      box.classList.toggle('mostra-antes', q === 'antes');
+      $$('[data-ad-ver]', box).forEach((bt) => bt.classList.toggle('on', bt.dataset.adVer === q));
+    };
+    $$('[data-ad-ver]', box).forEach((bt) => bt.addEventListener('click', (e) => { e.stopPropagation(); box.classList.add('mexeu'); ver(bt.dataset.adVer); }));
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      ob.disconnect();
+      if (box.classList.contains('mexeu')) return;
+      box.classList.add('sem-trans'); ver('antes'); void box.offsetHeight; box.classList.remove('sem-trans');
+      setTimeout(() => { if (!box.classList.contains('mexeu')) ver('depois'); }, 1700);
+    }, { threshold: 0.6 });
+    ob.observe(box);
   });
+
+  /* ---------- Início: serviços. Os símbolos trocam a prancha do detalhamento; os cartões entram uma vez ---------- */
+  $$('.svx').forEach((sec) => {
+    const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { sec.classList.add('visto'); ob.disconnect(); } }, { threshold: 0.12 });
+    ob.observe(sec);
+    const imgs = $$('.svx-dest-img img', sec), bts = $$('.svx-temas button', sec);
+    const ver = (j) => {
+      imgs.forEach((im, n) => im.classList.toggle('on', n === j));
+      bts.forEach((b, n) => { b.classList.toggle('on', n === j); b.setAttribute('aria-selected', n === j ? 'true' : 'false'); });
+    };
+    bts.forEach((b, j) => {
+      b.addEventListener('click', () => ver(j));
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') ver(j); });
+    });
+  });
+
+  /* ---------- Arquitetos: os símbolos do detalhamento abrem as pranchas daquele tema ---------- */
+  $$('[data-detalh]').forEach((bt) => bt.addEventListener('click', () => {
+    const sec = bt.closest('section');
+    const card = sec && $$('[data-projeto]', sec).find((c) => (c.querySelector('figcaption b') || {}).textContent === bt.dataset.detalh);
+    if (card) card.click();
+  }));
 
   /* ---------- Apresentações e portfólios: duas listas, um botão troca entre elas ---------- */
   $$('.docs-sw').forEach((sw) => {
@@ -400,55 +433,50 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
-  /* ---------- Notebook: a tela desce pelas páginas de cada trabalho e depois troca de aba ---------- */
+  /* ---------- Notebook: os slides passam sozinhos pra baixo dentro da tela; dá pra rolar com o dedo ou o mouse ---------- */
   $$('[data-nb]').forEach((nb) => {
-    const abas = $$('.nb-aba', nb), pags = $$('.nb-pag', nb), fichas = $$('.nb-ficha', nb);
+    const abas = $$('.nb-aba', nb), pags = $$('.nb-pag', nb);
     const vista = nb.querySelector('.nb-vista');
-    const nome = nb.querySelector('[data-nb-nome]'), cred = nb.querySelector('[data-nb-cred]');
-    if (!pags.length) return;
-    let i = 0, t = null, visivel = false, sobre = false;
+    const cont = nb.querySelector('[data-nb-n]');
+    if (!pags.length || !vista) return;
+    let i = 0, k = 0, t = null, visivel = false, pausa = 0;
     const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const descer = () => {
-      const pg = pags[i];
-      const falta = Math.max(0, pg.scrollHeight - vista.clientHeight);
-      const n = Math.max(1, pg.children.length - 1);
-      pg.style.transition = 'none';
-      pg.style.transform = 'translateY(0)';
-      void pg.offsetHeight;
-      const dur = quieto ? 0 : n * 1.9;
-      pg.style.transition = `transform ${dur}s cubic-bezier(.45,0,.3,1)`;
-      pg.style.transform = `translateY(${-falta}px)`;
-      return (dur * 1000) + 1600;
+    const total = () => pags[i].children.length;
+    const conta = () => {
+      const h = vista.clientHeight || 1;
+      k = Math.max(0, Math.min(total() - 1, Math.round(vista.scrollTop / h)));
+      if (cont) cont.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(total()).padStart(2, '0');
     };
-    const mostrar = (k) => {
-      i = (k + pags.length) % pags.length;
-      abas.forEach((a, j) => { a.classList.toggle('on', j === i); a.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
-      pags.forEach((pg, j) => pg.classList.toggle('on', j === i));
-      const f = fichas[i];
-      if (f) { nome.textContent = f.querySelector('template').content.querySelector('.pj-info').dataset.nome; cred.textContent = f.dataset.cred || ''; }
-      const a = abas[i];
-
+    const ir = (j) => vista.scrollTo({ top: j * vista.clientHeight, behavior: quieto ? 'auto' : 'smooth' });
+    const mostrar = (j) => {
+      i = (j + pags.length) % pags.length;
+      abas.forEach((a, n) => { a.classList.toggle('on', n === i); a.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
+      pags.forEach((pg, n) => pg.classList.toggle('on', n === i));
+      vista.scrollTop = 0;
+      conta();
     };
-    const ciclo = () => {
+    const passo = () => {
       clearTimeout(t);
       if (!visivel) return;
-      const espera = descer();
-      t = setTimeout(function seguir() {
-        if (sobre || document.hidden) { t = setTimeout(seguir, 800); return; }
-        mostrar(i + 1);
-        setTimeout(ciclo, 500);
-      }, espera + 600);
+      t = setTimeout(() => {
+        if (document.hidden || Date.now() < pausa) { passo(); return; }
+        conta();
+        if (k + 1 < total()) ir(k + 1); else mostrar(i + 1);
+        passo();
+      }, 3200);
     };
-    abas.forEach((a, j) => a.addEventListener('click', () => { mostrar(j); clearTimeout(t); setTimeout(ciclo, 300); }));
-    vista.addEventListener('click', () => { if (fichas[i]) fichas[i].click(); });
-    const abrir = nb.querySelector('[data-nb-abrir]');
-    if (abrir) abrir.addEventListener('click', () => { if (fichas[i]) fichas[i].click(); });
-    vista.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
-    vista.addEventListener('pointerleave', () => { sobre = false; });
+    const parar = () => { pausa = Date.now() + 6000; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => vista.addEventListener(ev, parar, { passive: true }));
+    vista.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausa = Date.now() + 2500; });
+    let rq = 0;
+    vista.addEventListener('scroll', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(conta); }, { passive: true });
+    abas.forEach((a, n) => a.addEventListener('click', () => { mostrar(n); pausa = Date.now() + 2500; passo(); }));
+    window.addEventListener('resize', () => { vista.scrollTop = k * vista.clientHeight; });
+    conta();
     new IntersectionObserver(([e]) => {
       const antes = visivel;
       visivel = e.isIntersecting;
-      if (visivel && !antes) ciclo();
+      if (visivel && !antes) passo();
       if (!visivel) clearTimeout(t);
     }, { threshold: 0.4 }).observe(nb);
   });

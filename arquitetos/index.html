@@ -49,6 +49,11 @@ permalink: /arquitetos/
         <h2>{% include destaque.html texto=aq.detalh_titulo %}</h2>
         <p>{{ aq.detalh_texto | escape }}</p>
       </div>
+      <div class="svx-temas detalh-temas" aria-label="especialidades: toque pra ver as pranchas">
+        {%- for t in site.data.inicio.servicos_destaque.temas %}
+        <button type="button" data-detalh="{{ t.nome | escape }}">{% include icone.html nome=t.icone %}<span>{{ t.nome | escape }}</span></button>
+        {%- endfor %}
+      </div>
       {% include projetos.html lista=aq.detalhamentos id="detalh" ajuste="inteira" %}
       <a class="next" href="#ia">próximo: <span>render com IA</span>{% include icone.html nome="seta" %}</a>
     </section>
