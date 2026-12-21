@@ -192,11 +192,14 @@ detalhamentos:
   - LayOut
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
-ia_texto: a modelagem e a composição são minhas; a IA entra só no acabamento da imagem. arraste pra ver a diferença.
+ia_texto: a modelagem e a composição são minhas; a IA entra no acabamento. e todas as cenas do projeto saem com a mesma luz, como se tivessem sido fotografadas na mesma hora do dia.
 ia_vantagens:
 - icone: alvo
   titulo: fiel ao projeto
   texto: segue o seu modelo
+- icone: sol
+  titulo: a mesma luz em tudo
+  texto: cenas no mesmo horário
 - icone: imagem
   titulo: entrega rápida
   texto: em dias, não semanas
@@ -587,8 +590,13 @@ vray_projetos:
   - SketchUp
   - V-Ray
 modelagem_chamada: modelagem 3D
-modelagem_titulo: o projeto em *3D*
-modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, seguindo o projeto do arquiteto.
+modelagem_titulo: modelado do *zero*
+modelagem_texto: cada projeto aqui foi modelado por mim do zero no SketchUp, a partir da planta do arquiteto. nada de modelo pronto.
+modelagem_pontos:
+- paredes, esquadrias e forro
+- marcenaria e mobiliário
+- materiais e iluminação
+- pronto pra render ou apresentar
 modelagem_projetos:
 - nome: apartamento de família
   credito: sala, gourmet e suítes

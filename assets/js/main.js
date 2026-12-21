@@ -307,6 +307,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.4 }).observe(card);
   });
 
+
+  /* ---------- Passo a passo: as etapas se pintam uma a uma até a entrega, e recomeça ---------- */
+  $$('[data-tl]').forEach((tl) => {
+    const itens = $$('.tl-i', tl);
+    if (!itens.length) return;
+    let k = -1, t = null, visivel = false;
+    const pinta = () => itens.forEach((x, i) => x.classList.toggle('feito', i <= k));
+    const passo = () => {
+      if (!visivel || document.hidden) return;
+      k = k >= itens.length + 1 ? -1 : k + 1;
+      pinta();
+    };
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      clearInterval(t);
+      if (visivel) { passo(); t = setInterval(passo, 1100); }
+    }, { threshold: 0.35 }).observe(tl);
+  });
+
   /* ---------- Ampliar imagem (book, comparações, recentes e zoom da ficha) ---------- */
   const lb = document.querySelector('.lightbox');
   let abrirZoom = () => {};
@@ -404,6 +423,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const curto = (n) => { const p = String(n || '').trim().replace(/\.$/, '').split(/\s+/).filter(Boolean); return p.length > 1 ? cap(p[0]) + ' ' + p[p.length - 1].charAt(0).toLocaleUpperCase('pt-BR') + '.' : cap(p[0] || ''); };
     // os "destaques" que o cliente marca ficam só na planê: no site, só o texto dele
     const limpo = (t) => String(t || '').replace(/\s*destaques:[\s\S]*$/i, '').trim();
+    // serviço em minúsculo, mas siglas ficam (3D, IA, BIM, V-Ray)
+    const minusc = (t) => String(t || '').trim().split(/(\s+)/).map((w) => (/^v-ray$/i.test(w) ? 'V-Ray' : /\d/.test(w) || /^[A-ZÀ-Ú]{2,}$/.test(w) || /^ia$/i.test(w) ? w.toUpperCase() : w.toLocaleLowerCase('pt-BR'))).join('');
     const frase = (t) => { const x = String(t || '').trim(); return x ? x.charAt(0).toLocaleUpperCase('pt-BR') + x.slice(1) : ''; };
     const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     fetch(URL_SUPA, { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: '{}' })
@@ -416,7 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="aval-balao">
               <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
               <blockquote>${esc(limpo(a.texto))}</blockquote>
-              ${a.servico ? '<p class="aval-feito">' + esc(frase(a.servico)) + '</p>' : ''}
+              ${a.servico ? '<p class="aval-feito">' + esc(minusc(a.servico)) + '</p>' : ''}
             </div>
             <figcaption>
               <span class="aval-ini">${esc(curto(a.nome).charAt(0))}</span>
