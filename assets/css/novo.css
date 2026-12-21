@@ -1329,10 +1329,10 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 /* passo a passo animado: quando a pessoa chega, o tracejado se preenche até a entrega (uma vez só) */
 .tl-anim{position:relative}
 .tl-anim .tl-i::before,.tl-anim .tl-i::after{content:none!important}
-.tl-trilho{position:absolute;width:1.5px;pointer-events:none;z-index:0;background:repeating-linear-gradient(to bottom,rgba(62,77,89,.16) 0 5px,transparent 5px 10px)}
-.tl-trilho.deitado{height:1.5px;background:repeating-linear-gradient(to right,rgba(62,77,89,.16) 0 5px,transparent 5px 10px)}
-.tl-trilho i{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--rose-dark) 0 5px,transparent 5px 10px);clip-path:inset(0 0 var(--cheio,100%) 0);transition:clip-path .75s cubic-bezier(.45,0,.25,1)}
-.tl-trilho.deitado i{background:repeating-linear-gradient(to right,var(--rose-dark) 0 5px,transparent 5px 10px);clip-path:inset(0 var(--cheio,100%) 0 0)}
+.tl-trilho{position:absolute;width:2px;margin-left:-1px;pointer-events:none;z-index:0;background:repeating-linear-gradient(to bottom,rgba(62,77,89,.22) 0 6px,transparent 6px 12px)}
+.tl-trilho.deitado{height:2px;margin:-1px 0 0 0;background:repeating-linear-gradient(to right,rgba(62,77,89,.22) 0 6px,transparent 6px 12px)}
+.tl-trilho i{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--rose-dark) 0 6px,transparent 6px 12px);clip-path:inset(0 0 var(--cheio,100%) 0);transition:clip-path .75s cubic-bezier(.45,0,.25,1)}
+.tl-trilho.deitado i{background:repeating-linear-gradient(to right,var(--rose-dark) 0 6px,transparent 6px 12px);clip-path:inset(0 var(--cheio,100%) 0 0)}
 .tl-anim .tl-i{position:relative;z-index:1}
 .tl-anim .tl-ic{background:var(--white);color:rgba(62,77,89,.4);transition:background .5s ease,color .5s ease,transform .5s var(--ease),box-shadow .5s ease}
 .tl-anim .tl-i:last-child .tl-ic{background:var(--white);color:rgba(62,77,89,.4)}
@@ -1341,8 +1341,13 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .tl-anim .tl-i b,.tl-anim .tl-i span{transition:opacity .5s ease}
 .tl-anim .tl-i:not(.feito) b,.tl-anim .tl-i:not(.feito) span{opacity:.5}
 @media (min-width:760px){
-  .tl-anim .tl-i:last-child{justify-items:end;text-align:right}
-  .tl-anim .tl-i:last-child span{margin-left:auto}
+  .tl-anim{gap:24px!important;align-items:start!important}
+  .sec-como .sec-head,.como-inicio .sec-head{display:block!important;text-align:center}
+  .sec-como .sec-head .step,.como-inicio .sec-head .step{justify-content:center}
+  .tl-anim .tl-i{justify-items:center;text-align:center}
+  .tl-anim .tl-ic{margin:0 auto!important;width:44px!important;height:44px!important;min-width:44px;border-radius:50%!important}
+  .tl-anim .tl-i b{padding-top:14px}
+  .tl-anim .tl-i span{max-width:26ch;margin:4px auto 0}
 }
 
 /* serviço da avaliação: minúsculo em itálico (estilo B) */
