@@ -1477,3 +1477,9 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .adc:hover .adc-antes{transform:rotate(-1deg) translateY(-4px)}
 .adc figcaption b,.adc figcaption span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 @media (max-width:759px){.adc-antes{width:40%}.adc figcaption{padding-left:46%}.adc figcaption b{font-size:14px}.adc figcaption span{font-size:12px}}
+/* notebook: moldura fininha */
+.nb-tela{padding:1.1% 1.1% 1.5%!important;border-radius:12px 12px 3px 3px!important;box-shadow:0 0 0 1px #b9bec4,0 0 0 2px #e4e6e9,0 30px 60px -20px rgba(43,52,58,.35)!important}
+.nb-tela::before{top:.35%!important;width:4px!important;height:4px!important;margin-left:-2px!important}
+.nb-vista{border-radius:2px!important}
+.nb-base{padding-top:2.4%!important;margin:0 -3.5%!important}
+@media (max-width:559px){.nb-tela{padding:1.4% 1.4% 1.8%!important;border-radius:9px 9px 2px 2px!important}.nb-tela::before{display:none}}
