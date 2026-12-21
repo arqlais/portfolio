@@ -502,22 +502,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
-  /* ---------- Book em revista: as páginas viram sozinhas enquanto aparece na tela ---------- */
-  $$('[data-rev]').forEach((rv) => {
-    const pgs = $$('.bk-pg', rv), n = rv.querySelector('[data-rev-n]');
-    if (pgs.length < 2) return;
-    let i = 0, t = null, vis = false;
-    const tot = String(pgs.length).padStart(2, '0');
-    const virar = () => {
-      const a = pgs[i], j = (i + 1) % pgs.length, b = pgs[j];
-      b.classList.add('vem');
-      a.classList.remove('on'); a.classList.add('virando');
-      setTimeout(() => { a.classList.remove('virando'); b.classList.remove('vem'); b.classList.add('on'); }, 900);
-      i = j;
-      if (n) n.textContent = String(i + 1).padStart(2, '0') + ' / ' + tot;
+  /* ---------- Book no celular: as páginas rolam sozinhas; dá pra rolar com o dedo ---------- */
+  $$('[data-bkcel]').forEach((cel) => {
+    const tela = cel.querySelector('[data-bkcel-tela]');
+    if (!tela || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let vis = false, pausa = 0, pos = 0, raf = 0;
+    const parar = () => { pausa = performance.now() + 2500; pos = tela.scrollTop; };
+    ['wheel', 'touchstart', 'pointerdown'].forEach((ev) => tela.addEventListener(ev, parar, { passive: true }));
+    const passo = (t) => {
+      raf = 0;
+      if (!vis) return;
+      if (t > pausa && !document.hidden) {
+        const fim = tela.scrollHeight - tela.clientHeight;
+        if (tela.scrollTop >= fim - 1) { pausa = t + 2600; pos = 0; setTimeout(() => tela.scrollTo({ top: 0, behavior: 'smooth' }), 1200); }
+        else { pos += .45; tela.scrollTop = pos; }
+      } else pos = tela.scrollTop;
+      raf = requestAnimationFrame(passo);
     };
-    const roda = () => { clearTimeout(t); if (!vis) return; t = setTimeout(() => { if (!document.hidden) virar(); roda(); }, 2600); };
-    new IntersectionObserver(([e]) => { const antes = vis; vis = e.isIntersecting; if (vis && !antes) roda(); if (!vis) clearTimeout(t); }, { threshold: .4 }).observe(rv);
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(passo); }, { threshold: .3 }).observe(cel);
   });
 
   /* ---------- Notebook: os slides passam sozinhos pra baixo dentro da tela; dá pra rolar com o dedo ou o mouse ---------- */
