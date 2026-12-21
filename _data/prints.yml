@@ -1,0 +1,13 @@
+# Print do SketchUp de cada render (para comparar dentro da ficha do projeto). Chave = imagem do projeto.
+/assets/img/projetos/carol-ia-01.webp: /assets/img/compare/carol-01-print.webp
+/assets/img/projetos/carol-ia-02.webp: /assets/img/compare/carol-02-print.webp
+/assets/img/projetos/carol-ia-03.webp: /assets/img/compare/carol-03-print.webp
+/assets/img/projetos/carol-ia-04.webp: /assets/img/compare/carol-04-print.webp
+/assets/img/projetos/carol-ia-05.webp: /assets/img/compare/carol-05-print.webp
+/assets/img/projetos/carol-ia-06.webp: /assets/img/compare/carol-06-print.webp
+/assets/img/projetos/carol-ia-09.webp: /assets/img/compare/carol-09-print.webp
+/assets/img/projetos/carol-ia-10.webp: /assets/img/compare/carol-10-print.webp
+/assets/img/projetos/natasha-vi-02.webp: /assets/img/compare/natasha-01-print.webp
+/assets/img/projetos/natasha-vi-06.webp: /assets/img/compare/natasha-02-print.webp
+/assets/img/projetos/natasha-vi-08.webp: /assets/img/compare/natasha-03-print.webp
+/assets/img/projetos/natasha-vi-12.webp: /assets/img/compare/natasha-04-print.webp

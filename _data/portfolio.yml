@@ -97,7 +97,7 @@ imagens:
     tipo: ia
   - imagem: /assets/img/gallery/g26.jpg
     projeto: Marla Riva
-    tipo: ia
+    tipo: vray
   - imagem: /assets/img/gallery/g27.jpg
     projeto: Marla Riva
     tipo: vray

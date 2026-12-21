@@ -272,7 +272,7 @@ portfolio:
     tipo: "vray"
   - imagem: "/assets/img/gallery/g26.jpg"
     projeto: "Marla Riva"
-    tipo: "ia"
+    tipo: "vray"
   - imagem: "/assets/img/gallery/g08.jpg"
     projeto: "Barlô Arquitetura"
     tipo: "vray"

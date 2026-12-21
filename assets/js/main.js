@@ -237,14 +237,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const abrir = (card) => {
       const tpl = card.querySelector('template').content;
       const info = tpl.querySelector('.pj-info');
-      imagens = $$('img', tpl).map((i) => ({ src: i.dataset.src, alt: i.alt }));
+      imagens = $$('img', tpl).map((i) => ({ src: i.dataset.src, alt: i.alt, print: i.dataset.print || '' }));
       titulo.textContent = info.dataset.nome;
       meta.innerHTML = info.innerHTML;
-      palco.innerHTML = imagens.map((im, i) => `<div class="pj-slide"><span class="wm-box"><img src="${im.src}" alt="${im.alt}" ${i > 1 ? 'loading="lazy"' : ''}><i class="wm">lais3d.com.br · @lais_3d</i></span></div>`).join('');
+      palco.innerHTML = imagens.map((im, i) => `<div class="pj-slide"><span class="wm-box"><img src="${im.src}" alt="${im.alt}" ${i > 1 ? 'loading="lazy"' : ''}><i class="wm">lais3d.com.br · @lais_3d</i>${im.print ? `<button type="button" class="pj-print" data-i="${i}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>comparar com o print</button>` : ''}</span></div>`).join('');
+      $$('.pj-print', palco).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const im = imagens[+b.dataset.i]; window.abrirCmpSrc && window.abrirCmpSrc(im.src, im.print, info.dataset.nome); }));
       miniaturas.innerHTML = imagens.length > 1 ? imagens.map((im, i) => `<button aria-label="imagem ${i + 1}"><img src="${im.src}" alt="" loading="lazy"></button>`).join('') : '';
       miniaturas.hidden = imagens.length < 2;
       $$('button', miniaturas).forEach((b, i) => b.addEventListener('click', () => ir(i)));
       pj.hidden = false;
+      fundo && (fundo.hidden = false);
       pj.scrollTop = 0;
       palco.scrollLeft = 0;
       travar(true);
@@ -254,22 +256,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const fechar = (voltar = true) => {
       if (pj.hidden) return;
       pj.hidden = true;
+      fundo && (fundo.hidden = true);
       travar(false);
       if (voltar && history.state && history.state.pj) history.back();
     };
     pj.querySelector('.pj-close').addEventListener('click', () => fechar());
+    const fundo = document.querySelector('.pj-fundo');
+    if (fundo) fundo.addEventListener('click', () => fechar());
     window.addEventListener('popstate', () => fechar(false));
     $$('[data-projeto]').forEach((card) => {
       card.addEventListener('click', () => abrir(card));
       card.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(card); });
     });
     document.addEventListener('keydown', (e) => {
-      if (pj.hidden || document.querySelector('.lightbox.open')) return;
+      if (pj.hidden || document.querySelector('.lightbox.open') || document.querySelector('.cmpx')) return;
       if (e.key === 'Escape') fechar();
       if (e.key === 'ArrowRight') ir(Math.min(imagens.length - 1, atual + 1));
       if (e.key === 'ArrowLeft') ir(Math.max(0, atual - 1));
     });
   }
+
+
+  /* ---------- Cartões de projeto: as fotos do projeto passam sozinhas na capa (esmaecendo) ---------- */
+  $$('.rail:not(.fit):not(.round):not(.wide) [data-projeto]').forEach((card, k) => {
+    const tpl = card.querySelector('template');
+    const box = card.querySelector('.card-img');
+    const base = box && box.querySelector('img');
+    if (!tpl || !base) return;
+    const fotos = $$('img', tpl.content).map((i) => i.dataset.src).slice(0, 8);
+    if (fotos.length < 2) return;
+    const camada = document.createElement('img');
+    camada.className = 'card-gira'; camada.alt = ''; camada.decoding = 'async'; camada.setAttribute('aria-hidden', 'true');
+    box.insertBefore(camada, base.nextSibling);
+    let n = 0, visivel = false, t = null;
+    const passo = () => {
+      if (!visivel || document.hidden) return;
+      n = (n + 1) % fotos.length;
+      const pre = new Image();
+      pre.onload = () => {
+        camada.src = fotos[n];
+        camada.classList.add('on');
+        setTimeout(() => { base.src = fotos[n]; camada.classList.toggle('on', false); }, 950);
+      };
+      pre.src = fotos[n];
+    };
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      clearInterval(t);
+      if (visivel) setTimeout(() => { clearInterval(t); t = setInterval(passo, 3400); }, (k % 4) * 850);
+    }, { threshold: 0.4 }).observe(card);
+  });
 
   /* ---------- Ampliar imagem (book, comparações, recentes e zoom da ficha) ---------- */
   const lb = document.querySelector('.lightbox');
@@ -363,7 +399,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (avBox) {
     const URL_SUPA = 'https://lbggvjebkhdcybpkxzxs.supabase.co/rest/v1/rpc/avaliacoes_portfolio';
     const CHAVE = 'sb_publishable_uqo6nAVMS7iZsidCPNQRhg_YA9RNaYA';
-    const curto = (n) => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0] + ' ' + p[p.length - 1].charAt(0).toUpperCase() + '.' : p[0] || ''; };
+    // nome sempre com inicial maiúscula (o cliente às vezes digita tudo minúsculo): "mariana m." vira "Mariana M."
+    const cap = (w) => (w ? w.charAt(0).toLocaleUpperCase('pt-BR') + w.slice(1) : '');
+    const curto = (n) => { const p = String(n || '').trim().replace(/\.$/, '').split(/\s+/).filter(Boolean); return p.length > 1 ? cap(p[0]) + ' ' + p[p.length - 1].charAt(0).toLocaleUpperCase('pt-BR') + '.' : cap(p[0] || ''); };
+    // os "destaques" que o cliente marca ficam só na planê: no site, só o texto dele
+    const limpo = (t) => String(t || '').replace(/\s*destaques:[\s\S]*$/i, '').trim();
+    const frase = (t) => { const x = String(t || '').trim(); return x ? x.charAt(0).toLocaleUpperCase('pt-BR') + x.slice(1) : ''; };
     const esc = (t) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     fetch(URL_SUPA, { method: 'POST', headers: { apikey: CHAVE, Authorization: 'Bearer ' + CHAVE, 'Content-Type': 'application/json' }, body: '{}' })
       .then((r) => (r.ok ? r.json() : []))
@@ -373,13 +414,12 @@ document.addEventListener('DOMContentLoaded', () => {
         avBox.querySelector('[data-avals-lista]').innerHTML = lista.map((a) => `
           <figure class="aval">
             <div class="aval-balao">
-              <div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>
-              <blockquote>${esc(a.texto)}</blockquote>
+              <div class="aval-top"><div class="aval-stars" aria-label="${a.estrelas} de 5">${estrela.repeat(Math.max(1, Math.min(5, a.estrelas || 5)))}</div>${a.servico ? '<em class="aval-serv" title="' + esc(a.servico) + '">' + esc(a.servico) + '</em>' : ''}</div>
+              <blockquote>${esc(limpo(a.texto))}</blockquote>
             </div>
             <figcaption>
-              <span class="aval-ini">${esc(curto(a.nome).charAt(0).toUpperCase())}</span>
-              <span class="aval-quem"><b>${esc(curto(a.nome))}</b>${a.papel ? '<small>' + esc(a.papel) + '</small>' : ''}</span>
-              ${a.servico ? '<em class="aval-serv">' + esc(a.servico) + '</em>' : ''}
+              <span class="aval-ini">${esc(curto(a.nome).charAt(0))}</span>
+              <span class="aval-quem"><b>${esc(curto(a.nome))}</b>${a.papel ? '<small>' + esc(frase(a.papel)) + '</small>' : ''}</span>
             </figcaption>
           </figure>`).join('');
         avBox.hidden = false;
@@ -430,11 +470,15 @@ document.addEventListener('DOMContentLoaded', () => {
   function abrirCmp(cmp) {
     const ia = cmp.querySelector('.base img'), pr = cmp.querySelector('.over img');
     const cap = cmp.parentElement.querySelector('.cmp-cap');
+    abrirCmpSrc(ia.currentSrc || ia.src, pr.currentSrc || pr.src, cap ? cap.innerHTML : '');
+  }
+  window.abrirCmpSrc = abrirCmpSrc;
+  function abrirCmpSrc(iaSrc, prSrc, capHtml) {
     const box = document.createElement('div');
     box.className = 'cmpx';
     box.innerHTML = `<button type="button" class="cmpx-x" aria-label="fechar"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <div class="cmpx-stage"><div class="cmpx-wrap"><span class="wm-box"><img class="cmpx-ia" src="${ia.currentSrc || ia.src}" alt=""><i class="wm">lais3d.com.br · @lais_3d</i></span><div class="cmpx-over"><img src="${pr.currentSrc || pr.src}" alt=""></div><div class="cmpx-handle"></div><span class="lbl lb-base">IA</span><span class="lbl lb-over">PRINT</span></div></div>
-      <div class="cmpx-foot"><p class="cmpx-cap">${cap ? cap.innerHTML : ''}</p><div class="cmpx-modo" role="group"><button type="button" data-m="cmp" class="on">comparar</button><button type="button" data-m="zoom">zoom</button></div></div>`;
+      <div class="cmpx-stage"><div class="cmpx-wrap"><span class="wm-box"><img class="cmpx-ia" src="${iaSrc}" alt=""><i class="wm">lais3d.com.br · @lais_3d</i></span><div class="cmpx-over"><img src="${prSrc}" alt=""></div><div class="cmpx-handle"></div><span class="lbl lb-base">IA</span><span class="lbl lb-over">PRINT</span></div></div>
+      <div class="cmpx-foot"><p class="cmpx-cap">${capHtml}</p><div class="cmpx-modo" role="group"><button type="button" data-m="cmp" class="on">comparar</button><button type="button" data-m="zoom">zoom</button></div></div>`;
     document.body.appendChild(box);
     document.documentElement.classList.add('cmpx-aberto');
     const stage = box.querySelector('.cmpx-stage'), wrap = box.querySelector('.cmpx-wrap'), over = box.querySelector('.cmpx-over'), handle = box.querySelector('.cmpx-handle');

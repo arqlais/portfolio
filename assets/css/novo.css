@@ -1227,3 +1227,51 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
   .intro-txt .so-pc{display:inline}
   .intro-txt{max-width:46ch!important}
 }
+
+/* cartões de projeto: fotos passando sozinhas na capa */
+.card-img{position:relative}
+.card-gira{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.card-gira.on{opacity:1}
+.card-img .count{z-index:2}
+
+/* ficha do projeto: card flutuante (não parece outra página) */
+.pj-fundo{position:fixed;inset:0;z-index:1499;background:rgba(36,46,56,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fundoIn .3s ease}
+@keyframes fundoIn{from{opacity:0}to{opacity:1}}
+.pj{inset:auto 0 0 0!important;top:5vh!important;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(36,46,56,.18);animation:pjSobe .38s var(--ease)!important}
+@keyframes pjSobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.pj-top{border-radius:26px 26px 0 0}
+.pj-slide{position:relative}
+.pj-print{position:absolute;left:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 12px/1 Poppins,sans-serif;color:var(--navy-dark);box-shadow:0 4px 14px rgba(36,46,56,.12);cursor:pointer}
+.pj-print:hover{background:#fff}
+@media (min-width:760px){
+  .pj{top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(1120px,92vw);max-height:90vh;transform:translate(-50%,-50%);border-radius:28px;box-shadow:0 30px 80px rgba(36,46,56,.28);animation:pjAbre .34s var(--ease)!important}
+  @keyframes pjAbre{from{opacity:0;transform:translate(-50%,-48%) scale(.98)}to{opacity:1;transform:translate(-50%,-50%)}}
+  .pj-top{border-radius:28px 28px 0 0;padding:16px 28px 12px!important}
+  .pj-stage{padding:6px 28px!important;gap:14px}
+  /* fotos uma do lado da outra: a próxima aparece pela metade, convidando a passar */
+  .pj-slide{flex:0 0 auto!important;width:auto!important;height:min(56vh,560px)!important;max-height:none!important;aspect-ratio:auto!important;background:transparent!important;scroll-snap-align:start}
+  .pj-slide .wm-box{height:100%;width:auto;display:block}
+  .pj-slide img{height:100%!important;width:auto!important;max-width:none!important;max-height:none!important;object-fit:contain}
+  .pj-thumbs{padding:12px 28px 4px!important}
+  .pj-body{max-width:none!important;padding:14px 28px 26px!important;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+  .pj-meta dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pj-cta{width:auto!important;margin:0!important;white-space:nowrap}
+}
+.cmpx{z-index:1700!important}
+
+/* avaliações: serviço no alto do balão (nunca encosta no nome), nome em uma linha */
+.aval-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.aval-top .aval-stars{flex:0 0 auto}
+.aval-top .aval-serv{margin:0!important;min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.aval figcaption{flex-wrap:nowrap}
+.aval-quem b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pj-stage{scroll-padding-inline:16px}
+@media (min-width:760px){.pj-stage{scroll-padding-inline:28px}}
+@media (max-width:759px){
+  .pj-stage{align-items:center}
+  .pj-slide{aspect-ratio:auto!important;max-height:none!important;height:auto!important;background:transparent!important}
+  .pj-slide .wm-box{width:100%}
+  .pj-slide img{width:100%;height:auto!important;max-height:68vh;object-fit:contain}
+}
+
+.pj-slide .wm-box .pj-print{line-height:1}
