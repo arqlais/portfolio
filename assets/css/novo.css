@@ -1878,7 +1878,3 @@ body.bk-aberto{overflow:hidden}
 .aval-resumo-ini i{width:26px;height:26px;margin-left:-4px}
 .aval-resumo-ini i:first-child{margin-left:0}
 @media (max-width:767px){.aval-resumo-ini{display:none}}
-/* apresentações e portfólios: a página inteira (o meu trabalho é a página, não o render) */
-.svx-img:has(img[src*="portfolio-mariana-01"]){background:linear-gradient(160deg,#efe9e3,#e4dcd5)}
-.svx-img img[src*="portfolio-mariana-01"]{object-fit:contain;padding:5%;filter:drop-shadow(0 6px 10px rgba(43,52,58,.18))}
-.svx-card:hover .svx-img img[src*="portfolio-mariana-01"]{transform:scale(1.03)}
