@@ -1805,3 +1805,12 @@ body.bk-aberto{overflow:hidden}
   .wrap:has(> .intro) > .avals,.wrap:has(> .intro) > .cta,.wrap:has(> .intro) > .cta-wrap{order:3}
 }
 @media (max-width:1023px){.wrap:has(> .intro) > .como-inicio{margin-bottom:0}.wrap:has(> .intro) > .svx{margin-top:36px}}
+/* book: o celular cresce com a tela (sem exagero, com respiro em volta) */
+.bk-modal .bk-cel{width:min(78vw,440px,calc((100dvh - 110px) * .484))}
+/* início no celular: menos texto, só o essencial */
+@media (max-width:767px){
+  .idx-wrap .row-t small{display:none}
+  .como-inicio .step,.svx .sec-head .step,.svx .sec-head p{display:none}
+  .como-inicio .tl-i > div > span{display:none}
+  .como-inicio .tl-i > div{align-self:center}
+}
