@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const trilho = btn.closest('.rail-foot').previousElementSibling;
       const card = trilho.querySelector('.card');
-      const passo = card ? card.getBoundingClientRect().width + 10 : trilho.clientWidth;
+      const passo = card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(trilho).columnGap) || 10) : trilho.clientWidth;
       trilho.scrollBy({ left: passo * parseInt(btn.dataset.trilhoIr, 10), behavior: 'smooth' });
     });
   });
@@ -120,6 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const max = trilho.scrollWidth - trilho.clientWidth;
       trilho.classList.toggle('mais-esq', trilho.scrollLeft > 4);
       trilho.classList.toggle('mais-dir', trilho.scrollLeft < max - 4);
+      /* setinhas: aparecem quando tem mais cartão pro lado, e apagam na ponta */
+      if (pe && pe.classList.contains('rail-foot') && !redondo) {
+        pe.classList.toggle('tem-mais', max > 4);
+        const [ant, prox] = pe.querySelectorAll('.rail-btn');
+        if (ant) ant.disabled = trilho.scrollLeft <= 4;
+        if (prox) prox.disabled = trilho.scrollLeft >= max - 4;
+      }
     };
 
     /* mapas: o do centro sobe; os outros descem. Sem cópias: o primeiro vai pro fim sem ninguém ver */
@@ -212,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!redondo) return;
     let visivel = false;
     new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.05 }).observe(trilho);
-    let sobre = false, pos = trilho.scrollLeft, tAnt = 0;
+    let sobre = false, pos = trilho.scrollLeft, tAnt = 0, focado = null, ultimoFoco = null;
     trilho.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
     trilho.addEventListener('pointerleave', () => { sobre = false; });
     const quieto = false;
@@ -225,6 +232,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (pos >= volta) pos -= volta;
         if (pos < 1 && Date.now() < parado) pos += volta;
         if (Math.abs(trilho.scrollLeft - pos) > 0.4) trilho.scrollLeft = pos;
+        /* o mapa que chega no meio dá uma paradinha e um zoom */
+        if (visivel && !pegando && !sobre) {
+          const agora = Date.now();
+          if (agora >= parado && focado) { focado.classList.remove('foco'); }
+          const meio = trilho.getBoundingClientRect().left + trilho.clientWidth / 2;
+          let perto = null, dm = Infinity;
+          cards().forEach((c) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - meio); if (d < dm) { dm = d; perto = c; } });
+          if (perto && dm < 2 && perto !== ultimoFoco && agora >= parado) {
+            ultimoFoco = perto; focado = perto; perto.classList.add('foco'); parado = agora + 1500;
+          }
+        }
       }
       requestAnimationFrame(girar);
     };
@@ -327,10 +345,14 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       pre.src = fotos[n];
     };
+    /* já deixa a próxima foto carregada, pra troca não demorar */
+    const preparar = () => { const i = new Image(); i.src = fotos[(n + 1) % fotos.length]; };
+    const pos = Array.prototype.indexOf.call(card.parentElement.children, card) % 4;
+    let tIni = null;
     new IntersectionObserver(([e]) => {
       visivel = e.isIntersecting;
-      clearInterval(t);
-      if (visivel) setTimeout(() => { clearInterval(t); t = setInterval(passo, 3400); }, (k % 4) * 850);
+      clearInterval(t); clearTimeout(tIni);
+      if (visivel) { preparar(); tIni = setTimeout(() => { passo(); t = setInterval(() => { passo(); setTimeout(preparar, 1000); }, 2800); }, 700 + pos * 450); }
     }, { threshold: 0.4 }).observe(card);
   });
 
@@ -495,29 +517,41 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cont) cont.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(total()).padStart(2, '0');
     };
     const ir = (j) => vista.scrollTo({ top: j * vista.clientHeight, behavior: quieto ? 'auto' : 'smooth' });
-    const mostrar = (j) => {
+    const tit = nb.querySelector('[data-nb-t]');
+    let tTit = null;
+    const anunciar = () => {
+      if (!tit) return;
+      const a = abas[i]; const b = a && a.querySelector('b');
+      tit.textContent = b ? b.textContent : '';
+      tit.classList.remove('on'); void tit.offsetWidth; tit.classList.add('on');
+      clearTimeout(tTit); tTit = setTimeout(() => tit.classList.remove('on'), 1900);
+    };
+    const mostrar = (j, avisar) => {
       i = (j + pags.length) % pags.length;
       abas.forEach((a, n) => { a.classList.toggle('on', n === i); a.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
       pags.forEach((pg, n) => pg.classList.toggle('on', n === i));
       vista.scrollTop = 0;
       conta();
+      if (avisar) anunciar();
     };
     const passo = () => {
       clearTimeout(t);
       if (!visivel) return;
       t = setTimeout(() => {
-        if (document.hidden || Date.now() < pausa) { passo(); return; }
+        if (document.hidden || Date.now() < pausa) { espera(); return; }
         conta();
-        if (k + 1 < total()) ir(k + 1); else mostrar(i + 1);
+        if (k + 1 < total()) ir(k + 1); else mostrar(i + 1, true);
         passo();
-      }, 3200);
+      }, 2600);
     };
-    const parar = () => { pausa = Date.now() + 6000; };
+    /* parou de mexer: volta a descer logo */
+    const espera = () => { clearTimeout(t); if (!visivel) return; t = setTimeout(() => { if (document.hidden || Date.now() < pausa) { espera(); return; } conta(); if (k + 1 < total()) ir(k + 1); else mostrar(i + 1, true); passo(); }, Math.max(300, pausa - Date.now() + 300)); };
+    const parar = () => { pausa = Date.now() + 2200; };
     ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => vista.addEventListener(ev, parar, { passive: true }));
     vista.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pausa = Date.now() + 2500; });
     let rq = 0;
     vista.addEventListener('scroll', () => { cancelAnimationFrame(rq); rq = requestAnimationFrame(conta); }, { passive: true });
-    abas.forEach((a, n) => a.addEventListener('click', () => { mostrar(n); pausa = Date.now() + 2500; passo(); }));
+    abas.forEach((a, n) => a.addEventListener('click', () => { mostrar(n, true); pausa = Date.now() + 2000; passo(); }));
     window.addEventListener('resize', () => { vista.scrollTop = k * vista.clientHeight; });
     conta();
     new IntersectionObserver(([e]) => {
@@ -647,6 +681,8 @@ document.addEventListener('DOMContentLoaded', () => {
             </figcaption>
           </figure>`).join('');
         avBox.hidden = false;
+        const obAv = new IntersectionObserver(([e]) => { if (e.isIntersecting) { avBox.classList.add('visto'); obAv.disconnect(); } }, { threshold: 0.2 });
+        obAv.observe(avBox);
         arruma(avBox.querySelector('[data-avals-lista]'), lista.length);
         destaques(lista);
       })
@@ -671,13 +707,15 @@ document.addEventListener('DOMContentLoaded', () => {
       caixa.innerHTML = '<span class="aval-dest-t">o que mais aparece nas avaliações</span><div class="aval-dest-l"></div>';
       avBox.appendChild(caixa);
       const l = caixa.querySelector('.aval-dest-l');
-      l.innerHTML = conta.slice(0, 4).map((x) => `<span class="ad"><b>${esc(x.nome)}</b><small>${x.n} ${x.n === 1 ? 'avaliação' : 'avaliações'}</small></span>`).join('');
+      l.innerHTML = conta.slice(0, 4).map((x) => `<span class="ad"><b>${esc(x.nome)}</b></span>`).join('');
       const ob = new IntersectionObserver(([e]) => { if (e.isIntersecting) { caixa.classList.add('on'); ob.disconnect(); } }, { threshold: 0.3 });
       ob.observe(caixa);
     }
     /* até 3: grandes e parados; 4 ou mais: passam sozinhos, devagar, sem parar */
     function arruma(rail, n) {
-      if (n <= 3) { rail.classList.add('poucas', 'n' + n); return; }
+      /* no celular sempre passam sozinhas, lado a lado; no computador, até 3 ficam paradas */
+      if (n <= 3 && window.innerWidth >= 760) { rail.classList.add('poucas', 'n' + n); return; }
+      if (n === 1) { rail.classList.add('poucas', 'n1'); return; }
       rail.classList.add('gira');
       const orig = Array.from(rail.children);
       orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });
@@ -722,19 +760,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!modo) { const dx = Math.abs(t.clientX - x0), dy = Math.abs(t.clientY - y0); if (dx < 4 && dy < 4) return; modo = dx > dy ? 'x' : 'y'; }
       if (modo === 'x') { e.preventDefault(); e.stopPropagation(); setPos(t.clientX); }
     }, { passive: false });
-    cmp.addEventListener('touchend', (e) => { if (!modo) setPos(x0); modo = ''; });
+    cmp.addEventListener('touchend', (e) => { if (!modo && !e.target.closest('.cmp-open')) { e.preventDefault(); abrirCmp(cmp); } modo = ''; });
     /* mouse */
-    let arrastando = false;
-    cmp.addEventListener('mousedown', (e) => { arrastando = true; setPos(e.clientX); e.preventDefault(); });
-    window.addEventListener('mousemove', (e) => { if (arrastando) setPos(e.clientX); });
-    window.addEventListener('mouseup', () => { arrastando = false; });
+    let arrastando = false, mx = 0, moveu = false;
+    cmp.addEventListener('mousedown', (e) => { arrastando = true; mx = e.clientX; moveu = false; e.preventDefault(); });
+    window.addEventListener('mousemove', (e) => { if (!arrastando) return; if (Math.abs(e.clientX - mx) > 4) moveu = true; if (moveu) setPos(e.clientX); });
+    window.addEventListener('mouseup', (e) => { if (arrastando && !moveu && cmp.contains(e.target) && !e.target.closest('.cmp-open')) abrirCmp(cmp); arrastando = false; });
   });
 
   /* ---------- Comparação em tela cheia, com zoom ---------- */
-  const lupa = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+  const lupa = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>';
   $$('[data-cmp]').forEach((cmp) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'cmp-open'; b.setAttribute('aria-label', 'abrir maior'); b.innerHTML = lupa;
+    b.type = 'button'; b.className = 'cmp-open'; b.setAttribute('aria-label', 'ver maior'); b.innerHTML = lupa;
     ['touchstart', 'mousedown'].forEach((ev) => b.addEventListener(ev, (e) => e.stopPropagation(), { passive: true }));
     b.addEventListener('click', (e) => { e.stopPropagation(); abrirCmp(cmp); });
     cmp.appendChild(b);

@@ -37,7 +37,6 @@
     </section>
 
 
-    {% include servicos-inicio.html %}
 
     <!-- ============ ÍNDICE: escolhe o público e vê os tipos de trabalho ============ -->
     {%- assign aq = site.data.arquitetos -%}
@@ -68,6 +67,8 @@
         {%- endfor %}
       </div>
     </section>
+
+    {% include servicos-inicio.html %}
 
     {%- assign cf = site.data.como_funciona -%}
     <section class="sec sec-como como-inicio" id="como">
