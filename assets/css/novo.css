@@ -1203,3 +1203,17 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 @media (min-width:760px){.aval{flex:0 0 340px!important;width:340px;max-width:340px!important}}
 .aval-quem small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .aval-quem{flex:1 1 auto}
+
+/* sobre mim: escala proporcional (título, papéis e frase conversam entre si) */
+.intro-name h1{font-size:26px!important;line-height:1.05}
+.intro-roles li{font-size:12.5px!important}
+.intro-txt{font-size:14px!important;line-height:1.6!important;color:rgba(62,77,89,.72)!important}
+.intro-txt strong,.intro-txt b{font-weight:600}
+@media (min-width:1000px){
+  .intro-name h1{font-size:50px!important}
+  .intro-roles{margin-top:14px!important;gap:8px 20px!important}
+  .intro-roles li{font-size:14px!important}
+  .intro-txt{font-size:16px!important;max-width:42ch;margin:18px 0 0!important}
+  .nums-row{margin-top:30px!important}
+  .nums-row b{font-size:40px!important}
+}
