@@ -26,7 +26,7 @@
           {%- for r in inicio.papeis %}<li>{% include icone.html nome=r.icone %}<span>{{ r.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>{% endfor %}
         </ul>
       </div>
-      <p class="intro-txt">{{ inicio.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <p class="intro-txt"><span class="so-cel">{{ inicio.texto | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% if inicio.texto_pc %}<span class="so-pc">{{ inicio.texto_pc | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}</p>
     </section>
 
     <!-- ============ NÚMEROS (contador) ============ -->
