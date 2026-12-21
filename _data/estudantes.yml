@@ -310,11 +310,11 @@ secoes:
     - Canva
     - Illustrator
     imagens:
+    - imagem: /assets/img/estudantes/portfolio-mariana-03.webp
+      legenda: ''
     - imagem: /assets/img/estudantes/portfolio-mariana-01.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-mariana-02.webp
-      legenda: ''
-    - imagem: /assets/img/estudantes/portfolio-mariana-03.webp
       legenda: ''
     - imagem: /assets/img/estudantes/portfolio-mariana-04.webp
       legenda: ''
@@ -392,18 +392,6 @@ secoes:
       legenda: pátio interno
     - imagem: /assets/img/estudantes/modelagem-08.webp
       legenda: playground
-  - nome: mirante e nascente
-    credito: Fabrício C.
-    imagens:
-    - imagem: /assets/img/projetos/mirante-01.webp
-      legenda: implantação
-    - imagem: /assets/img/projetos/mirante-02.webp
-      legenda: mirante
-    - imagem: /assets/img/projetos/mirante-03.webp
-      legenda: nascente
-    fiz: modelagem 3D e imagens das pranchas
-    softwares:
-    - SketchUp
   - nome: centro paralímpico
     credito: Bernardo G.
     imagens:
@@ -414,6 +402,18 @@ secoes:
     - imagem: /assets/img/projetos/paralimpico-04.webp
       legenda: ''
     fiz: modelagem 3D completa do projeto, do zero
+    softwares:
+    - SketchUp
+  - nome: mirante e nascente
+    credito: Fabrício C.
+    imagens:
+    - imagem: /assets/img/projetos/mirante-01.webp
+      legenda: implantação
+    - imagem: /assets/img/projetos/mirante-02.webp
+      legenda: mirante
+    - imagem: /assets/img/projetos/mirante-03.webp
+      legenda: nascente
+    fiz: modelagem 3D e imagens das pranchas
     softwares:
     - SketchUp
   fiz: modelagem 3D do zero

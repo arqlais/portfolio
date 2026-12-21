@@ -105,7 +105,7 @@ recentes:
 avaliacoes_chamada: "quem já contratou"
 servicos_chamada: "pra quem faz arquitetura"
 servicos_titulo: "o que dá pra fazer *juntos*"
-servicos_texto: "tudo o que eu faço. cada serviço mostra se é pra profissionais (arquitetos, designers, escritórios e construtoras), pra estudantes ou pros dois."
+servicos_texto: "tudo o que eu faço, e pra quem é cada um."
 servicos_destaque:
   titulo: "detalhamento e executivo"
   texto: "pranchas cotadas e prontas pra obra, por especialidade."
@@ -121,14 +121,15 @@ servicos_destaque:
     - {nome: "paginação", icone: "grade", imagem: "/assets/img/nichos/capa-paginao.webp"}
     - {nome: "executivo", icone: "cota", imagem: "/assets/img/nichos/capa-executivo.webp"}
 servicos_lista:
+  - {titulo: "detalhamento e executivo", para: ["profissionais"], imagem: "/assets/img/inicio/sv-detalh.webp", link: "/arquitetos/#detalhamento"}
   - {titulo: "render com IA", para: ["profissionais", "estudantes"], imagem: "/assets/img/compare/natasha-01-ia.webp", link: "/arquitetos/#ia"}
-  - {titulo: "render com V-Ray", para: ["profissionais", "estudantes"], imagem: "/assets/img/gallery/g11.jpg", link: "/arquitetos/#vray"}
+  - {titulo: "render com V‑Ray", para: ["profissionais", "estudantes"], imagem: "/assets/img/gallery/g11.jpg", link: "/arquitetos/#vray"}
   - {titulo: "modelagem 3D", para: ["profissionais", "estudantes"], imagem: "/assets/img/projetos/modelagem-natasha-01.webp", link: "/arquitetos/#modelagem"}
   - {titulo: "book de vendas", para: ["profissionais"], imagem: "/assets/img/ia/terra-31.webp", link: "/arquitetos/#book"}
-  - {titulo: "mapas urbanos", para: ["estudantes"], imagem: "/assets/img/estudantes/canoas-01-c.webp", link: "/estudantes/#mapas"}
+  - {titulo: "mapas urbanos", para: ["estudantes"], imagem: "/assets/img/inicio/sv-mapas.webp", link: "/estudantes/#mapas"}
   - {titulo: "pranchas", para: ["estudantes"], imagem: "/assets/img/estudantes/aurora-prancha-1.webp", link: "/estudantes/#pranchas"}
   - {titulo: "diagramas", para: ["estudantes"], imagem: "/assets/img/estudantes/diag-estrutural.webp", link: "/estudantes/#diagramas"}
-  - {titulo: "apresentações e portfólios", para: ["profissionais", "estudantes"], imagem: "/assets/img/estudantes/slides-poty-02.webp", link: "/estudantes/#slides"}
+  - {titulo: "apresentações e portfólios", para: ["profissionais", "estudantes"], imagem: "/assets/img/inicio/sv-portfolio.webp", link: "/estudantes/#slides"}
 servicos_publicos:
   profissionais: "profissionais"
   estudantes: "estudantes"

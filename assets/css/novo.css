@@ -1634,3 +1634,119 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 .nv-mini{margin:0;padding:0;background:none;border-radius:0}
 .nv-mini .nv-corpo{display:block}
 @media (max-width:759px){.svx-dest .svx-sim{display:none}}
+
+/* comparar: toque na foto abre; lupinha discreta */
+.cmp{cursor:zoom-in}
+.cmp-open{width:26px;height:26px;top:8px;right:8px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:none;backdrop-filter:none}
+.cmp-open svg{width:13px;height:13px}
+/* planta humanizada: legenda em Poppins */
+.plan-cap{font:500 13px/1.3 "Poppins",sans-serif;letter-spacing:.02em;color:var(--navy-dark)}
+/* especialidades do detalhamento: linhas cheias, sem chip sozinho */
+@media (max-width:759px){
+  .detalh-temas{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .detalh-temas button{padding:8px 10px;font-size:12px;gap:6px}
+  .detalh-temas button svg{width:14px;height:14px}
+  .detalh-temas button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
+}
+/* nível de detalhe: lista enxuta no celular */
+@media (max-width:759px){
+  .nv-lista{grid-template-columns:1fr 1fr;gap:2px 6px}
+  .nv-lista small{display:none}
+  .nv-lista button{padding:7px 8px;gap:8px;align-items:center}
+  .nv-lista b{font-size:12.5px}
+}
+
+/* início: serviços enxutos, 3 por linha, com foto */
+.svx-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.svx-card{padding:5px 5px 9px;border-radius:16px;gap:6px}
+.svx-img{aspect-ratio:1/1;border-radius:12px}
+.svx-img img[src*="marc-"]{object-position:8% 12%;transform-origin:left top}
+.svx-card b{font-size:12px;line-height:1.25;padding:0 3px}
+.svx-card .svx-pub{padding:0 3px;gap:3px}
+.svx-pub i{font-size:8px;padding:3px 6px;letter-spacing:.06em}
+@media (min-width:760px){
+  .svx-grid{gap:14px!important}
+  .svx-card{flex-direction:row;align-items:center;gap:14px;padding:8px 14px 8px 8px}
+  .svx-img{flex:0 0 92px;width:92px;height:92px}
+  .svx-card > b + .svx-pub,.svx-card .svx-pub{margin-top:6px}
+  .svx-txt{display:flex;flex-direction:column;min-width:0}
+  .svx-card b{font-size:14.5px}
+  .svx-pub i{font-size:9px;padding:4px 8px}
+}
+.svx.visto .svx-grid li:nth-child(9){transition-delay:.48s}
+/* avaliações: no celular, lado a lado e menores, passando sozinhas */
+@media (max-width:759px){
+  .avals-rail.gira .aval{flex:0 0 74%!important;max-width:290px!important}
+  .avals-rail.gira .aval-balao{padding:15px 16px 13px}
+  .avals-rail.gira .aval-balao blockquote{font-size:13px;line-height:1.55}
+  .aval-dest-l{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .aval-dest .ad{justify-content:center;text-align:center;padding:9px 10px}
+  .aval-dest .ad b{font-size:12px}
+}
+.svx-txt{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-width:0}
+.svx-txt .svx-pub{margin-top:auto}
+/* "pra quem é": texto discreto, sem pílulas coloridas */
+.svx-card .svx-pub{gap:0 6px;flex-wrap:wrap}
+.svx-card .svx-pub i{background:none!important;color:rgba(62,77,89,.6)!important;padding:0!important;border-radius:0;font:400 10.5px/1.35 "Poppins",sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;white-space:nowrap}
+.svx-card .svx-pub i + i::before{content:"·";margin-right:6px;color:var(--rose)}
+@media (min-width:760px){.svx-card .svx-pub i{font-size:12px!important}}
+@media (max-width:759px){.svx-card .svx-pub{flex-direction:column;gap:0}.svx-card .svx-pub i + i::before{content:none}}
+/* anel do botão de orçamento acompanha a pílula (não fica oval) */
+.top-cta::before{border-radius:999px!important}
+
+/* trilhos: setinhas visíveis quando tem mais pro lado (celular e computador) */
+.rail-foot.tem-mais{display:flex!important;justify-content:flex-end;gap:8px;margin-top:6px}
+.rail-foot.tem-mais .rail-btn{display:grid!important;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;background:var(--white);color:var(--navy-dark);box-shadow:inset 0 0 0 1px rgba(171,142,134,.45);transition:opacity .3s,background .3s,color .3s}
+.rail-foot.tem-mais .rail-btn:hover:not(:disabled){background:var(--navy-dark);color:#fff}
+.rail-foot.tem-mais .rail-btn:disabled{opacity:.35;cursor:default}
+.rail-foot.tem-mais .rail-btn svg{width:16px;height:16px}
+.sec-ia .rail-foot.tem-mais .rail-btn{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+/* modelagem no computador: exatamente 2 cenas por vez, sem pedaço da próxima */
+@media (min-width:1024px){
+  .sec-split .split-rail .rail{margin:0!important;padding-left:0!important;padding-right:0!important;gap:16px!important;scroll-padding:0!important}
+  .sec-split .split-rail .rail::after{content:none!important}
+  .sec-split .split-rail .rail > .card{flex:0 0 calc(50% - 8px)!important}
+  .sec-split .split-rail .rail.mais-dir,.sec-split .split-rail .rail.mais-esq{-webkit-mask-image:none!important;mask-image:none!important}
+}
+/* início: nível de detalhe só no computador (no celular fica no arquitetos) */
+.svx-nv{display:none}
+@media (min-width:1024px){
+  .svx-nv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:center;margin:0 0 28px;padding:20px;background:var(--white);border-radius:26px}
+  .svx-nv .nv-mini .nv-tela{border-radius:16px}
+  .svx-nv-txt h3{font-size:34px;margin:6px 0 10px;color:var(--navy-dark);font-weight:600;line-height:1.1}
+  .svx-nv-txt p{font-size:14.5px;line-height:1.6;color:rgba(62,77,89,.75);margin:0 0 16px;max-width:40ch}
+}
+/* quem já contratou: mais vivo, e chega com animação (uma vez) */
+.avals .eyebrow{color:var(--rose-dark)}
+.aval-balao{box-shadow:0 14px 34px -14px rgba(43,52,58,.28)!important}
+.aval-balao blockquote{color:var(--navy-dark)!important}
+.aval-stars{color:var(--rose-dark)!important}
+.aval-ini{background:var(--navy-dark)!important;color:#fff!important}
+.avals .aval{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .7s ease,transform .7s var(--ease)}
+.avals.visto .aval{opacity:1;transform:none}
+.avals.visto .aval:nth-child(2){transition-delay:.12s}.avals.visto .aval:nth-child(3){transition-delay:.24s}.avals.visto .aval:nth-child(4){transition-delay:.36s}
+.aval-stars svg{opacity:0;transform:scale(.4);transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.avals.visto .aval-stars svg{opacity:1;transform:none}
+.avals.visto .aval-stars svg:nth-child(1){transition-delay:.5s}.avals.visto .aval-stars svg:nth-child(2){transition-delay:.62s}.avals.visto .aval-stars svg:nth-child(3){transition-delay:.74s}.avals.visto .aval-stars svg:nth-child(4){transition-delay:.86s}.avals.visto .aval-stars svg:nth-child(5){transition-delay:.98s}
+
+/* notebook: quando troca de trabalho, o nome aparece no topo da tela */
+.nb-t{position:absolute;left:50%;top:10px;z-index:3;transform:translate(-50%,-8px);max-width:86%;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.95);color:var(--navy-dark);font:600 12px/1.2 "Poppins",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s var(--ease)}
+.nb-t:empty{display:none}
+.nb-t.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:559px){.nb-t{font-size:10.5px;padding:5px 11px;top:6px}}
+.nb-pag.on{animation:nbEntra .7s ease}
+@keyframes nbEntra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* mapas: o do meio cresce um pouco quando para; sombra com espaço pra não cortar */
+.rail.round{padding-top:26px!important;padding-bottom:22px!important;margin-top:-12px!important;margin-bottom:-8px!important}
+.round .card .card-img{transition:transform .6s var(--ease)}
+.round .card.foco .card-img{transform:scale(1.12)}
+.round .card figcaption{transition:transform .6s var(--ease)}
+.round .card.foco figcaption{transform:translateY(10px)}
+.round .card-img img{filter:drop-shadow(0 8px 12px rgba(62,77,89,.16))!important}
+/* diagramas: pílula com respiro */
+.ad-tg{padding:4px!important}
+.ad-tg button{padding:9px 16px!important}
+.ad-tg i{top:4px!important;bottom:4px!important;left:4px!important;width:calc(50% - 4px)!important}
+/* comparar: respeita o enquadramento escolhido (ex.: portaria do Terra Vitta mostra a placa inteira) */
+.cmp img[style*="--fx"]{object-position:var(--fx,50%) var(--fy,50%);transform:scale(var(--fz,1));transform-origin:var(--fx,50%) var(--fy,50%)}

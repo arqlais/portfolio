@@ -1,9 +1,8 @@
 {%- comment -%}
-  Página inicial: o detalhamento em destaque (com a prancha real se montando) e os outros serviços em cartões.
+  Página inicial: todos os serviços em cartões pequenos, com foto.
   Cada cartão diz pra quem é: profissionais, estudantes ou os dois. Textos e imagens em _data/inicio.yml (servicos_*).
 {%- endcomment -%}
 {%- assign i = site.data.inicio -%}
-{%- assign d = i.servicos_destaque -%}
 {%- assign pub = i.servicos_publicos -%}
 <section class="sec svx" id="servicos-inicio">
   <div class="sec-head">
@@ -11,24 +10,21 @@
     <h2>{% include destaque.html texto=i.servicos_titulo %}</h2>
     <p>{{ i.servicos_texto | escape }}</p>
   </div>
-  <article class="svx-dest">
+  <div class="svx-nv">
     {% include nivel.html mini="sim" %}
-    <div class="svx-dest-txt">
-      <span class="svx-pub">{% for q in d.para %}<i class="q-{{ q }}">{{ pub[q] }}</i>{% endfor %}</span>
-      <h3>{{ d.titulo | escape }}</h3>
-      <p>{{ d.texto | escape }}</p>
-      <ul class="svx-sim">
-        {%- for t in d.temas %}<li>{% include icone.html nome=t.icone %}<span>{{ t.nome | escape }}</span></li>{% endfor %}
-      </ul>
-      <a class="svx-link" href="{{ d.link | relative_url }}">{{ d.botao | escape }} {% include icone.html nome="seta" %}</a>
+    <div class="svx-nv-txt">
+      <span class="eyebrow">{{ site.data.arquitetos.nivel_chamada | escape }}</span>
+      <h3>{% include destaque.html texto=site.data.arquitetos.nivel_titulo %}</h3>
+      <p>{{ site.data.arquitetos.nivel_texto | escape }}</p>
+      <a class="svx-link" href="{{ '/arquitetos/#detalhamento' | relative_url }}">ver as pranchas {% include icone.html nome="seta" %}</a>
     </div>
-  </article>
+  </div>
   <ul class="svx-grid">
     {%- for s in i.servicos_lista %}
     <li><a class="svx-card" href="{{ s.link | relative_url }}">
       <span class="svx-img"><img src="{{ s.imagem | relative_url }}" alt="" loading="lazy" decoding="async"></span>
-      <b>{{ s.titulo | escape }}</b>
-      <span class="svx-pub">{% for q in s.para %}<i class="q-{{ q }}">{{ pub[q] }}</i>{% endfor %}</span>
+      <span class="svx-txt"><b>{{ s.titulo | escape }}</b>
+      <span class="svx-pub">{% for q in s.para %}<i class="q-{{ q }}">{{ pub[q] }}</i>{% endfor %}</span></span>
     </a></li>
     {%- endfor %}
   </ul>

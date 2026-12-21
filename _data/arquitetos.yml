@@ -192,21 +192,21 @@ detalhamentos:
   - LayOut
 nivel_chamada: "uma prancha de perto"
 nivel_titulo: "nível de *detalhe*"
-nivel_texto: "uma prancha real de marcenaria. toque nos números e veja o que vai em cada parte."
-nivel_imagem: /assets/img/nichos/capa-marcenaria.webp
-nivel_alt: "Prancha de marcenaria com planta, vistas cotadas, detalhe do painel ripado e isométrica"
+nivel_texto: "uma prancha real de marcenaria residencial. toque nos números e veja o que vai em cada parte."
+nivel_imagem: /assets/img/nichos/marc-godoy.webp
+nivel_alt: "Prancha de marcenaria residencial com isométricas, detalhe da fita de LED, vistas cotadas, materiais e bancada em pedra"
 nivel_pontos:
-  - {titulo: "planta com as vistas", texto: "cada parede ganha uma vista (V1 a V4), pra ninguém se perder na obra", x: 0.05, y: 0.14, w: 0.33, h: 0.37, px: 0.245, py: 0.36}
-  - {titulo: "vistas cotadas", texto: "todas as medidas, da altura do painel ao vão da porta", x: 0.40, y: 0.14, w: 0.32, h: 0.39, px: 0.57, py: 0.25}
-  - {titulo: "detalhe ampliado", texto: "ripas, espaçamento e fixação desenhados em escala maior", x: 0.73, y: 0.29, w: 0.23, h: 0.21, px: 0.84, py: 0.41}
-  - {titulo: "material especificado", texto: "cor, acabamento e fornecedor de cada peça", x: 0.78, y: 0.2, w: 0.15, h: 0.08, px: 0.805, py: 0.243}
-  - {titulo: "isométrica", texto: "o volume em 3D, pro marceneiro entender de primeira", x: 0.04, y: 0.54, w: 0.22, h: 0.31, px: 0.15, py: 0.66}
-  - {titulo: "peças cotadas", texto: "vista frontal e lateral com cada medida, pronta pra fabricar", x: 0.28, y: 0.54, w: 0.43, h: 0.32, px: 0.47, py: 0.64}
+  - {titulo: "isométrica", texto: "o móvel em 3D, pra entender o todo antes das medidas", x: 0.05, y: 0.05, w: 0.2, h: 0.29, px: 0.15, py: 0.2}
+  - {titulo: "detalhe ampliado", texto: "a fita de LED entre as ripas, desenhada de perto", x: 0.215, y: 0.08, w: 0.12, h: 0.18, px: 0.28, py: 0.17}
+  - {titulo: "vistas cotadas", texto: "planta, frente e lateral com todas as medidas", x: 0.05, y: 0.37, w: 0.3, h: 0.48, px: 0.2, py: 0.7}
+  - {titulo: "materiais", texto: "cada acabamento com nome e fornecedor", x: 0.27, y: 0.29, w: 0.07, h: 0.29, px: 0.305, py: 0.42}
+  - {titulo: "corte do armário", texto: "prateleiras e alturas internas, uma a uma", x: 0.375, y: 0.6, w: 0.23, h: 0.27, px: 0.49, py: 0.74}
+  - {titulo: "bancada em pedra", texto: "isométrica, planta e vistas da cuba esculpida", x: 0.655, y: 0.06, w: 0.3, h: 0.31, px: 0.8, py: 0.22}
 ia_chamada: render com inteligência artificial
 ia_titulo: do print do SketchUp ao *render*
 ia_texto: a modelagem e a composição são minhas; a IA entra no acabamento. e todas as cenas do projeto saem com a mesma luz, como se tivessem sido fotografadas na mesma hora do dia.
 ia_vantagens:
-- icone: alvo
+- icone: cubo
   titulo: fiel ao projeto
   texto: segue o seu modelo
 - icone: sol
@@ -264,18 +264,34 @@ comparacoes:
   imagem_print: /assets/img/compare/tv-estar-print.webp
   imagem_ia: /assets/img/compare/tv-estar-ia.webp
 book_comparacoes:
-- ambiente: portaria
-  credito: Residencial Terra Vitta
-  imagem_print: /assets/img/compare/tv-portaria-print.webp
-  imagem_ia: /assets/img/compare/tv-portaria-ia.webp
-- ambiente: área de lazer
-  credito: Residencial Terra Vitta
-  imagem_print: /assets/img/compare/tv-praca-print.webp
-  imagem_ia: /assets/img/compare/tv-praca-ia.webp
 - ambiente: vista aérea
   credito: Residencial Terra Vitta
   imagem_print: /assets/img/compare/tv-aerea-print.webp
   imagem_ia: /assets/img/compare/tv-aerea-ia.webp
+- ambiente: fachada
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-fachada-print.webp
+  imagem_ia: /assets/img/compare/tv-fachada-ia.webp
+- ambiente: portaria
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-portaria-print.webp
+  imagem_ia: /assets/img/compare/tv-portaria-ia.webp
+  enquadramento:
+    x: 0
+    y: 50
+    zoom: 1
+- ambiente: área de lazer
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-praca-print.webp
+  imagem_ia: /assets/img/compare/tv-praca-ia.webp
+- ambiente: estar
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-estar-print.webp
+  imagem_ia: /assets/img/compare/tv-estar-ia.webp
+- ambiente: cozinha
+  credito: Residencial Terra Vitta
+  imagem_print: /assets/img/compare/tv-cozinha-print.webp
+  imagem_ia: /assets/img/compare/tv-cozinha-ia.webp
 book_chamada: book de vendas
 book_botao: quero um book pro meu empreendimento
 ia_botao: quero meus renders com IA
@@ -362,6 +378,23 @@ projetos_chamada: outros projetos
 projetos_titulo: mais projetos com *IA*
 projetos_texto: um projeto por cartão. toque pra ver as imagens.
 projetos:
+- nome: Residencial Terra Vitta
+  credito: fachadas e áreas externas
+  imagens:
+  - imagem: /assets/img/ia/terra-24.webp
+    legenda: fachada
+  - imagem: /assets/img/ia/terra-30.webp
+    legenda: vista aérea
+  - imagem: /assets/img/ia/terra-27.webp
+    legenda: fachada da portaria
+  - imagem: /assets/img/ia/terra-09.webp
+    legenda: quintal
+  - imagem: /assets/img/ia/terra-08.webp
+    legenda: piscina
+  fiz: modelagem 3D completa e render com IA (método próprio)
+  softwares:
+  - SketchUp
+  - IA (método próprio)
 - nome: apartamento de família
   credito: sala, cozinha, gourmet e suítes
   imagens:
@@ -610,6 +643,24 @@ modelagem_pontos:
 - materiais e iluminação
 - pronto pra render ou apresentar
 modelagem_projetos:
+- nome: Residencial Terra Vitta
+  credito: casas, fachadas e condomínio
+  imagens:
+  - imagem: /assets/img/compare/tv-aerea-print.webp
+    legenda: vista aérea
+  - imagem: /assets/img/compare/tv-fachada-print.webp
+    legenda: fachada
+  - imagem: /assets/img/compare/tv-portaria-print.webp
+    legenda: portaria
+  - imagem: /assets/img/compare/tv-praca-print.webp
+    legenda: área de lazer
+  - imagem: /assets/img/compare/tv-estar-print.webp
+    legenda: estar
+  - imagem: /assets/img/compare/tv-cozinha-print.webp
+    legenda: cozinha
+  fiz: modelagem 3D no SketchUp do condomínio inteiro (casas, fachadas, áreas comuns e interiores)
+  softwares:
+  - SketchUp
 - nome: apartamento de família
   credito: sala, gourmet e suítes
   arquiteto: Natasha V.
