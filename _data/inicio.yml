@@ -105,10 +105,10 @@ recentes:
 avaliacoes_chamada: "quem já contratou"
 servicos_chamada: "pra quem faz arquitetura"
 servicos_titulo: "o que dá pra fazer *juntos*"
-servicos_texto: "arquitetos, designers de interiores, escritórios, construtoras e estudantes: veja tudo o que eu faço e pra quem é cada serviço."
+servicos_texto: "tudo o que eu faço e pra quem é cada serviço."
 servicos_destaque:
   titulo: "detalhamento e executivo"
-  texto: "o projeto pronto pra obra: pranchas cotadas e organizadas por especialidade, com materiais e acabamentos definidos."
+  texto: "pranchas cotadas e prontas pra obra, por especialidade."
   para: "profissionais"
   link: "/arquitetos/#detalhamento"
   botao: "ver as pranchas"
