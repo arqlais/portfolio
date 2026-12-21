@@ -25,7 +25,8 @@
         {%- if include.amostra %}<p class="pj-amostra">{{ include.amostra | escape }}</p>{% endif %}
       </div>
       {%- for im in p.imagens %}
-      <img data-src="{{ im.imagem | relative_url }}" alt="{{ im.legenda | default: p.nome | escape }}">
+      {%- assign pr = site.data.prints[im.imagem] %}
+      <img data-src="{{ im.imagem | relative_url }}"{% if pr %} data-print="{{ pr | relative_url }}"{% endif %} alt="{{ im.legenda | default: p.nome | escape }}">
       {%- endfor %}
     </template>
   </figure>

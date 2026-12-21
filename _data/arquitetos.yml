@@ -1,8 +1,12 @@
 chamada: para arquitetos, escritórios e construtoras
 titulo: você projeta, eu *produzo*
 texto: detalhamento executivo, marcenaria, renders com IA e book de vendas. você entrega mais, sem aumentar a equipe.
-imagem: /assets/img/projetos/apto-integrado-04.webp
-imagem_alt: Render de quarto com painel de madeira e iluminação embutida
+imagem: /assets/img/projetos/natasha-vi-01.webp
+imagem_enquadramento:
+  x: 35
+  y: 50
+  zoom: 1
+imagem_alt: Render de cozinha integrada com ilha em pedra e marcenaria amadeirada
 botao: pedir orçamento
 mensagem_whatsapp: Olá, Laís! Sou arquiteto(a) e quero um orçamento.
 etiquetas:
@@ -453,38 +457,6 @@ projetos:
   softwares:
   - SketchUp
   - IA (método próprio)
-- nome: escritório
-  credito: sala de reunião e recepção
-  imagens:
-  - imagem: /assets/img/projetos/escritorio-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/escritorio-02.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/escritorio-03.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/escritorio-04.webp
-    legenda: ''
-  arquiteto: Pâmella E.
-  fiz: render com IA, com método próprio, a partir do modelo 3D
-  softwares:
-  - SketchUp
-  - IA (método próprio)
-- nome: cozinha e gourmet
-  credito: apartamento
-  imagens:
-  - imagem: /assets/img/projetos/cozinha-gourmet-01.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/cozinha-gourmet-02.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/cozinha-gourmet-03.webp
-    legenda: ''
-  - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
-    legenda: ''
-  arquiteto: Marla R.
-  fiz: render com IA, com método próprio, a partir do modelo 3D
-  softwares:
-  - SketchUp
-  - IA (método próprio)
 - nome: lavabo e sala
   credito: apartamento
   imagens:
@@ -598,6 +570,22 @@ vray_projetos:
   - V-Ray
   - Photoshop
   credito: fachada e área de lazer
+- nome: cozinha e gourmet
+  credito: apartamento
+  imagens:
+  - imagem: /assets/img/projetos/cozinha-gourmet-01.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-02.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-03.webp
+    legenda: ''
+  - imagem: /assets/img/projetos/cozinha-gourmet-04.webp
+    legenda: ''
+  arquiteto: Marla R.
+  fiz: modelagem 3D, materiais, iluminação, render em V-Ray e pós-produção
+  softwares:
+  - SketchUp
+  - V-Ray
 modelagem_chamada: modelagem 3D
 modelagem_titulo: o projeto em *3D*
 modelagem_texto: modelo no SketchUp com mobiliário, materiais e iluminação, seguindo o projeto do arquiteto.
