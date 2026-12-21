@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(trilho).columnGap) || 0) : 0;
     };
     const equilibrar = () => {
-      if (!redondo) return;
+      return;
       const lista = cards(), ativo = trilho.querySelector('.card.on') || perto();
       const i = lista.indexOf(ativo), meio = Math.floor(lista.length / 2);
       const prev = trilho.style.scrollBehavior;
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let k = i; k < meio; k++) { const p = passo(); trilho.insertBefore(cards()[cards().length - 1], trilho.querySelector('.card')); trilho.scrollLeft += p; }
       trilho.style.scrollBehavior = prev;
     };
-    const acender = (c) => { cards().forEach((x) => x.classList.toggle('on', x === c)); };
+    const acender = () => {};
 
     let parado = 0, tFim;
     const segurar = (ms) => { parado = Math.max(parado, Date.now() + ms); };
@@ -137,12 +137,21 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(tFim);
       tFim = setTimeout(() => { if (redondo) { acender(perto()); equilibrar(); } }, 140);
     }, { passive: true });
+    /* mapas: uma segunda volta igual à primeira, pra girar sem fim e sem buraco */
+    let volta = 0;
     if (redondo) {
       trilho.style.scrollBehavior = 'auto';
-      const lista = cards();
-      acender(lista[0]); equilibrar();
-      trilho.scrollLeft = alvo(trilho.querySelector('.card.on'));
-      trilho.style.scrollBehavior = '';
+      const orig = cards();
+      $$('img', trilho).forEach((im) => { im.loading = 'eager'; });
+      orig.forEach((c) => {
+        const k = c.cloneNode(true);
+        k.setAttribute('aria-hidden', 'true');
+        $$('a,button', k).forEach((a) => a.setAttribute('tabindex', '-1'));
+        trilho.appendChild(k);
+      });
+      const medir = () => { const t = cards(); volta = t[orig.length].offsetLeft - t[0].offsetLeft; };
+      medir();
+      window.addEventListener('resize', medir);
     }
     bordas();
     window.addEventListener('resize', bordas);
@@ -194,14 +203,23 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!redondo) return;
     let visivel = false;
     new IntersectionObserver((v) => { visivel = v[0].isIntersecting; }, { threshold: 0.35 }).observe(trilho);
-    setInterval(() => {
-      if (!visivel || pegando || document.hidden || Date.now() < parado) return;
-      const atual = trilho.querySelector('.card.on') || perto();
-      const prox = atual && atual.nextElementSibling;
-      if (!prox) return;
-      acender(null);
-      setTimeout(() => ir(prox), 380);
-    }, 3200);
+    let sobre = false, pos = trilho.scrollLeft, tAnt = 0;
+    trilho.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
+    trilho.addEventListener('pointerleave', () => { sobre = false; });
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const girar = (t) => {
+      const dt = tAnt ? Math.min(64, t - tAnt) : 0;
+      tAnt = t;
+      if (volta > 0) {
+        if (Math.abs(trilho.scrollLeft - pos) > 2) pos = trilho.scrollLeft;
+        if (visivel && !quieto && !sobre && !pegando && !document.hidden && Date.now() >= parado) pos += dt * 0.03;
+        if (pos >= volta) pos -= volta;
+        if (pos < 1 && Date.now() < parado) pos += volta;
+        if (Math.abs(trilho.scrollLeft - pos) > 0.4) trilho.scrollLeft = pos;
+      }
+      requestAnimationFrame(girar);
+    };
+    requestAnimationFrame(girar);
   });
 
 
@@ -308,22 +326,49 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  /* ---------- Passo a passo: as etapas se pintam uma a uma até a entrega, e recomeça ---------- */
+  /* ---------- Passo a passo: quando a pessoa chega, o tracejado se preenche etapa por etapa até a entrega (uma vez só) ---------- */
   $$('[data-tl]').forEach((tl) => {
     const itens = $$('.tl-i', tl);
-    if (!itens.length) return;
-    let k = -1, t = null, visivel = false;
-    const pinta = () => itens.forEach((x, i) => x.classList.toggle('feito', i <= k));
-    const passo = () => {
-      if (!visivel || document.hidden) return;
-      k = k >= itens.length + 1 ? -1 : k + 1;
-      pinta();
+    if (itens.length < 2) return;
+    const trilho = document.createElement('span');
+    trilho.className = 'tl-trilho';
+    trilho.setAttribute('aria-hidden', 'true');
+    trilho.innerHTML = '<i></i>';
+    tl.insertBefore(trilho, tl.firstChild);
+    const cheio = trilho.firstChild;
+    let k = -1;
+    const centro = (el) => {
+      const r = el.getBoundingClientRect(), base = tl.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2 };
     };
-    new IntersectionObserver(([e]) => {
-      visivel = e.isIntersecting;
-      clearInterval(t);
-      if (visivel) { passo(); t = setInterval(passo, 1100); }
-    }, { threshold: 0.35 }).observe(tl);
+    const medir = () => {
+      const ic = itens.map((x) => x.querySelector('.tl-ic'));
+      const a0 = centro(ic[0]), a1 = centro(ic[ic.length - 1]);
+      const deitado = Math.abs(a1.x - a0.x) > Math.abs(a1.y - a0.y);
+      trilho.classList.toggle('deitado', deitado);
+      trilho.style.left = `${a0.x}px`; trilho.style.top = `${a0.y}px`;
+      trilho.style.width = deitado ? `${a1.x - a0.x}px` : '';
+      trilho.style.height = deitado ? '' : `${a1.y - a0.y}px`;
+      const total = deitado ? a1.x - a0.x : a1.y - a0.y;
+      const ate = k < 0 ? 0 : (deitado ? centro(ic[k]).x - a0.x : centro(ic[k]).y - a0.y);
+      cheio.style.setProperty('--cheio', total > 0 ? `${Math.max(0, 100 - (ate / total) * 100)}%` : '100%');
+    };
+    medir();
+    window.addEventListener('resize', medir);
+    const passo = () => {
+      k += 1;
+      itens.forEach((x, i) => x.classList.toggle('feito', i <= k));
+      medir();
+      if (k < itens.length - 1) setTimeout(passo, 750);
+    };
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ob = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      ob.disconnect();
+      if (quieto) { k = itens.length - 2; }
+      setTimeout(passo, 250);
+    }, { threshold: 0.5 });
+    ob.observe(tl);
   });
 
   /* ---------- Ampliar imagem (book, comparações, recentes e zoom da ficha) ---------- */

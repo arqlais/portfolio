@@ -59,7 +59,7 @@ permalink: /estudantes/
         <span class="step"><b>{{ est.secoes.size | plus: 1 }}</b>{{ est.etapas_chamada | escape }}</span>
         <h2>{% include destaque.html texto=est.etapas_titulo %}</h2>
       </div>
-      <ol class="tl">
+      <ol class="tl tl-anim" data-tl>
         {%- for e in est.etapas %}
         <li class="tl-i"><span class="tl-ic">{% include icone.html nome=e.icone %}</span><div><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div></li>
         {%- endfor %}
