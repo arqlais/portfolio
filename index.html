@@ -66,6 +66,19 @@
       </div>
     </section>
 
+    {%- assign cf = site.data.como_funciona -%}
+    <section class="sec sec-como como-inicio" id="como">
+      <div class="sec-head">
+        <span class="step">{{ cf.chamada | escape }}</span>
+        <h2>{% include destaque.html texto=cf.titulo %}</h2>
+      </div>
+      <ol class="tl tl-anim" data-tl>
+        {%- for e in cf.etapas %}
+        <li class="tl-i"><span class="tl-ic">{% include icone.html nome=e.icone %}</span><div><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div></li>
+        {%- endfor %}
+      </ol>
+    </section>
+
     <section class="avals" id="avaliacoes" data-avaliacoes hidden aria-label="avaliações de clientes">
       <span class="eyebrow">{{ inicio.avaliacoes_chamada | default: 'quem já contratou' }}</span>
       <div class="avals-rail" data-avals-lista></div>

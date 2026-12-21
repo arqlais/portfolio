@@ -1346,3 +1346,9 @@ img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit
 /* serviço da avaliação: minúsculo em itálico (estilo B) */
 .aval-feito{font:italic 300 12.5px/1.45 "Poppins",system-ui,sans-serif!important}
 .split-txt .step{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dark)}
+/* início: passo a passo geral */
+.como-inicio{margin-top:40px}
+@media (min-width:1024px){
+  .wrap:has(> .intro){grid-template-areas:"foto nome" "foto txt" "foto nums" "idx idx" "como como" "avals avals"!important}
+  .como-inicio{grid-area:como;margin-top:72px}
+}
