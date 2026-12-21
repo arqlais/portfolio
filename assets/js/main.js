@@ -760,32 +760,40 @@ document.addEventListener('DOMContentLoaded', () => {
       /* no celular sempre passam sozinhas, lado a lado; no computador, até 3 ficam paradas */
       
       if (n === 1) { rail.classList.add('poucas', 'n1'); return; }
-      /* compacto e parado: nota + iniciais em cima, uma avaliação curta por vez; só muda quando a pessoa passa */
-      rail.classList.add('fade');
+      /* nota + iniciais em cima; embaixo, 4 avaliações (2 no celular) que trocam uma de cada vez, em cascata, sem parar */
+      rail.classList.add('troca');
       const cards = Array.from(rail.children);
       const media = (lista.reduce((t, a) => t + (a.estrelas || 5), 0) / lista.length).toFixed(1).replace('.', ',');
       const resumo = document.createElement('div');
       resumo.className = 'aval-resumo';
-      resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">${lista.length} clientes</span><span class="aval-resumo-ini">${lista.slice(0, 5).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
+      resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">${lista.length === 1 ? '1 cliente avaliou' : lista.length + ' clientes já avaliaram'}</span><span class="aval-resumo-ini">${lista.slice(0, 6).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
       rail.before(resumo);
-      const nav = document.createElement('div');
-      nav.className = 'aval-nav';
-      nav.innerHTML = '<button type="button" aria-label="avaliação anterior"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span></span><button type="button" aria-label="próxima avaliação"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
-      rail.after(nav);
-      const cont = nav.querySelector('span');
-      let i = 0;
-      const vai = (k) => {
-        i = (k + cards.length) % cards.length;
-        cards.forEach((c, j) => c.classList.toggle('on', j === i));
-        cont.textContent = `${i + 1} de ${cards.length}`;
-      };
-      const [ant, prox] = nav.querySelectorAll('button');
-      ant.addEventListener('click', () => vai(i - 1));
-      prox.addEventListener('click', () => vai(i + 1));
-      let x0 = null;
-      rail.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-      rail.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) vai(i + (dx < 0 ? 1 : -1)); });
-      vai(0);
+      const vagas = Math.min(cards.length, window.innerWidth >= 760 ? 4 : 2);
+      rail.innerHTML = '';
+      const slots = [];
+      for (let k = 0; k < vagas; k++) {
+        const sl = document.createElement('div');
+        sl.className = 'aval-slot';
+        sl.appendChild(cards[k].cloneNode(true));
+        rail.appendChild(sl);
+        slots.push(k);
+      }
+      if (cards.length <= vagas) return;
+      let prox = vagas, vez = 0, visto = false;
+      new IntersectionObserver(([e]) => { visto = e.isIntersecting; }, { threshold: 0.2 }).observe(rail);
+      setInterval(() => {
+        if (!visto || document.hidden) return;
+        const k = vez % vagas; vez++;
+        const sl = rail.children[k];
+        sl.classList.add('sai');
+        setTimeout(() => {
+          sl.innerHTML = '';
+          sl.appendChild(cards[prox].cloneNode(true));
+          slots[k] = prox; prox = (prox + 1) % cards.length;
+          while (slots.includes(prox) && cards.length > vagas) prox = (prox + 1) % cards.length;
+          sl.classList.remove('sai');
+        }, 650);
+      }, 3200);
       return;
       const orig = Array.from(rail.children);
       orig.forEach((c) => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); rail.appendChild(d); });
