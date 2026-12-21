@@ -39,7 +39,7 @@
     {%- for s in i.servicos_lista %}
     <li><a class="svx-card" href="{{ s.link | relative_url }}">
       <span class="svx-img"><img src="{{ s.imagem | relative_url }}" alt="{{ s.titulo | escape }}" loading="lazy" decoding="async"></span>
-      <span class="svx-txt"><i class="svx-tag p-{{ s.para }}">{{ rot[s.para] }}</i><b>{{ s.titulo | escape }}</b><small>{{ s.texto | escape }}</small></span>
+      <span class="svx-txt"><b>{{ s.titulo | escape }}</b><i class="svx-tag p-{{ s.para }}">{{ rot[s.para] }}</i></span>
     </a></li>
     {%- endfor %}
   </ul>
