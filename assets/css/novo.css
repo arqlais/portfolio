@@ -1939,6 +1939,11 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 .aval-trilha .aval[style*="--cor: 2"] .aval-ini{background:var(--rose-dark)!important;color:#fff!important}
 @media (max-width:759px){.aval-trilha .aval{flex-basis:258px!important;width:258px!important;height:200px}}
 @media (min-width:768px){.avals:has(.avals-faixas) > .eyebrow{display:block;text-align:center}.avals:has(.avals-faixas) .aval-dest{align-items:center;text-align:center}.avals:has(.avals-faixas) .aval-dest-l{justify-content:center}}
-@media (prefers-reduced-motion:reduce){.aval-faixa{overflow-x:auto}.aval-trilha{animation:none}}
+
 .aval-trilha .aval-balao blockquote{flex:0 0 auto!important;max-height:calc(1.6em * 4);margin:0!important}
 .aval-trilha .aval-feito{margin-top:auto!important;padding-top:6px}
+/* avaliações: giram sempre (mesmo com animações reduzidas no computador), sem barra e sem degradê nas pontas */
+.avals-faixas{-webkit-mask-image:none!important;mask-image:none!important;margin-left:0!important;margin-right:0!important}
+.aval-faixa{overflow:hidden!important;scrollbar-width:none}
+.aval-faixa::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.aval-trilha{animation:aval-passa var(--dur,40s) linear infinite!important}.aval-faixa.volta .aval-trilha{animation-direction:reverse!important}}

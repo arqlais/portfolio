@@ -768,7 +768,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const media = (lista.reduce((t, a) => t + (a.estrelas || 5), 0) / lista.length).toFixed(1).replace('.', ',');
       const resumo = document.createElement('div');
       resumo.className = 'aval-resumo';
-      resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">${lista.length === 1 ? '1 cliente avaliou' : lista.length + ' clientes já avaliaram'}</span><span class="aval-resumo-ini">${lista.slice(0, 6).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
+      resumo.innerHTML = `<b>${media}</b><span class="aval-resumo-e">${'<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'.repeat(5)}</span><span class="aval-resumo-n">mais de 100 clientes atendidos · ${lista.length === 1 ? '1 avaliou' : lista.length + ' avaliaram'}</span><span class="aval-resumo-ini">${lista.slice(0, 6).map((a) => `<i>${esc(curto(a.nome).charAt(0))}</i>`).join('')}</span>`;
       rail.before(resumo);
       const duas = window.innerWidth >= 900 && cards.length >= 6;
       const grupos = duas ? [cards.filter((_, i) => i % 2 === 0), cards.filter((_, i) => i % 2 === 1)] : [cards];
