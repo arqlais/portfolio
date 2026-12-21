@@ -502,6 +502,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }));
   });
 
+  /* ---------- Book em revista: as páginas viram sozinhas enquanto aparece na tela ---------- */
+  $$('[data-rev]').forEach((rv) => {
+    const pgs = $$('.bk-pg', rv), n = rv.querySelector('[data-rev-n]');
+    if (pgs.length < 2) return;
+    let i = 0, t = null, vis = false;
+    const tot = String(pgs.length).padStart(2, '0');
+    const virar = () => {
+      const a = pgs[i], j = (i + 1) % pgs.length, b = pgs[j];
+      b.classList.add('vem');
+      a.classList.remove('on'); a.classList.add('virando');
+      setTimeout(() => { a.classList.remove('virando'); b.classList.remove('vem'); b.classList.add('on'); }, 900);
+      i = j;
+      if (n) n.textContent = String(i + 1).padStart(2, '0') + ' / ' + tot;
+    };
+    const roda = () => { clearTimeout(t); if (!vis) return; t = setTimeout(() => { if (!document.hidden) virar(); roda(); }, 2600); };
+    new IntersectionObserver(([e]) => { const antes = vis; vis = e.isIntersecting; if (vis && !antes) roda(); if (!vis) clearTimeout(t); }, { threshold: .4 }).observe(rv);
+  });
+
   /* ---------- Notebook: os slides passam sozinhos pra baixo dentro da tela; dá pra rolar com o dedo ou o mouse ---------- */
   $$('[data-nb]').forEach((nb) => {
     const abas = $$('.nb-aba', nb), pags = $$('.nb-pag', nb);
