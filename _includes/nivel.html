@@ -6,6 +6,7 @@
   Parâmetro lado="sim" (página inicial, computador): título, texto e lista numerada à direita da prancha, sem marca d'água.
 {%- endcomment -%}
 {%- assign aq = site.data.arquitetos -%}
+{%- if include.fonte -%}{%- assign aq = site.data[include.fonte] -%}{%- endif -%}
 {%- assign img = aq.nivel_imagem | relative_url -%}
 <div class="nv{% if include.mini %} nv-mini{% endif %}{% if include.lado %} nv-lado{% endif %}" data-nv>
   {%- unless include.mini or include.lado %}

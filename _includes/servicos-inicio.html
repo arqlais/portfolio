@@ -10,7 +10,7 @@
     <h2>{% include destaque.html texto=i.servicos_titulo %}</h2>
     <p>{{ i.servicos_texto | escape }}</p>
   </div>
-  <div class="svx-nv">{% include nivel.html lado="sim" %}</div>
+  <div class="svx-nv">{% include nivel.html lado="sim" fonte="inicio" %}</div>
   <ul class="svx-grid">
     {%- for s in i.servicos_lista %}
     <li><a class="svx-card" href="{{ s.link | relative_url }}">
