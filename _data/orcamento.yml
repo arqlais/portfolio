@@ -192,7 +192,7 @@ prazos:
   - icone: "calendar"
     texto: "De **algumas horas a alguns dias**, conforme o método e a quantidade de imagens."
   - icone: "refresh"
-    texto: "Revisões grandes podem mudar o prazo. **Aviso sempre antes.**"
+    texto: "Alterações e demora no retorno **podem mudar o prazo**. Fins de semana e feriados não contam."
   - icone: "zap"
     texto: "Precisa com urgência? **Acréscimo combinado.**"
 saber_titulo: "bom saber"
