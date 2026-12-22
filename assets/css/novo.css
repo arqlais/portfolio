@@ -1978,3 +1978,18 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 .aval-trilha .aval-stars svg{opacity:1!important;transform:none!important;width:13px;height:13px}
 .aval-trilha .aval{height:232px}
 @media (max-width:759px){.aval-trilha .aval{height:226px}}
+
+/* ---------- revisão: correções ---------- */
+/* animações dos botões: uma vez só, ao chegar (sem pulsar nem mudar de tamanho) */
+.cta-anim{animation:none!important}
+.cta-anim::after{animation-iteration-count:1!important}
+.top-cta::before,.tabbar a.wa::after{animation-iteration-count:1!important}
+/* nomes e legendas dos cartões: quebram em até 2 linhas, sem "…" e todos na mesma altura */
+.card b,.card figcaption span,#detalhamento .card figcaption span,.acv figcaption span{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card figcaption span,#detalhamento .card figcaption span{min-height:2.7em}
+/* modelagem 3D (arquitetos): o mesmo degradê fino das outras faixas quando tem mais */
+.sec-split .split-rail .rail.mais-dir:not(.mais-esq){-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
+.sec-split .split-rail .rail.mais-esq:not(.mais-dir){-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 100%)!important}
+.sec-split .split-rail .rail.mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
+/* book: texto e botão alinhados, com respiro antes do antes e depois */
+#book .bk-abrir{justify-content:flex-start;margin:12px 0 40px}

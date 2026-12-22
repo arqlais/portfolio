@@ -6,16 +6,16 @@ ia_texto: "renderização com inteligência artificial: parte de uma imagem-base
 comparacoes:
   - ambiente: sala de estar / home office
     descricao_alt: Sala de estar e home office
-    credito: proj. Natasha Vieira · render Laís
+    credito: proj. Natasha V. · render Laís
     imagem_ia: /assets/img/compare/sala-ia.jpg
     imagem_print: /assets/img/compare/sala-print.jpg
   - ambiente: quarto
     descricao_alt: Quarto
-    credito: proj. Natasha Vieira · render Laís
+    credito: proj. Natasha V. · render Laís
     imagem_ia: /assets/img/compare/quarto-ia.jpg
     imagem_print: /assets/img/compare/quarto-print.jpg
   - ambiente: área externa gourmet
     descricao_alt: Área externa gourmet
-    credito: proj. Natasha Vieira · render Laís
+    credito: proj. Natasha V. · render Laís
     imagem_ia: /assets/img/compare/area-ia.jpg
     imagem_print: /assets/img/compare/area-print.jpg
