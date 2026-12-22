@@ -171,6 +171,7 @@ permalink: /portfolio-pdf/
       <li><span class="passo">{{ forloop.index }}</span><h4>{{ e.titulo | escape }}</h4><p>{{ e.texto | escape }}</p></li>
       {%- endfor %}
     </ol>
+    {%- if cf.nota %}<p class="como-nota">{{ cf.nota | escape }}</p>{% endif %}
     {%- if sv.softwares.size > 0 %}
     <div class="softwares"><span class="eyebrow">{{ pdf.softwares_chamada | default: 'softwares que utilizo' | escape }}</span><div class="chips">{% for x in sv.softwares %}<span>{{ x | escape }}</span>{% endfor %}</div></div>
     {%- endif %}

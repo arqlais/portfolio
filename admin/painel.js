@@ -383,6 +383,7 @@
           { type: 'list', name: 'etapas', label: '', singular: 'etapa', resumo: (e) => e.titulo,
             fields: [{ type: 'icon', name: 'icone', label: 'ícone' }, texto('titulo', 'título'), textoLongo('texto', 'texto')], novo: () => ({ icone: 'check', titulo: '', texto: '' }) },
         ] },
+        { titulo: 'aviso sobre prazos', campos: [textoLongo('nota', 'frase embaixo das etapas')] },
         { titulo: 'textos da seção', campos: cabecalho },
       ],
     },

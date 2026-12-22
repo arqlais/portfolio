@@ -6,7 +6,7 @@ etapas:
     texto: você me manda o projeto, as referências e o prazo.
     icone: conversa
   - titulo: orçamento
-    texto: te passo valor e prazo fechados, sem surpresa.
+    texto: te passo o valor e o prazo antes de começar, sem surpresa.
     icone: maleta
   - titulo: produção
     texto: modelo, detalho, renderizo ou diagramo, com prévias no caminho.
@@ -14,3 +14,4 @@ etapas:
   - titulo: entrega
     texto: arquivos prontos pra apresentar ao cliente, à obra ou à banca.
     icone: check
+nota: prazos em dias úteis (fins de semana e feriados não contam). alterações e demora no retorno podem mudar a data de entrega.

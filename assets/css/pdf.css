@@ -174,3 +174,5 @@ h2 .script,h3 .script,h1 .script{font-size:1.12em;line-height:.9;padding:0 .08em
 .contatos{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
 .contatos a{display:flex;align-items:center;gap:9px;color:rgba(255,255,255,.88)}
 .contatos svg{width:17px;height:17px;color:var(--terra-soft)}
+
+.como-nota{margin:10px 0 0;font-size:11px;line-height:1.5;color:#6b7680}

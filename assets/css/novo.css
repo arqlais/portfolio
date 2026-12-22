@@ -2001,3 +2001,7 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 .aval-trilha .aval-balao blockquote{display:block!important;-webkit-line-clamp:none;max-height:none!important;overflow:visible!important}
 
 @media (max-width:759px){.aval-trilha .aval{flex-basis:288px!important;width:288px!important}}
+
+/* aviso de prazo embaixo do passo a passo */
+.como-nota{margin:22px auto 0;max-width:62ch;font-size:13px;line-height:1.55;text-align:center;color:#6b7680;text-wrap:balance}
+@media (max-width:1023px){.como-nota{margin-top:16px;text-align:left}}
