@@ -23,7 +23,7 @@
     <div class="nb-lista" role="tablist">
       {%- for p in include.lista %}
       <button type="button" role="tab" class="nb-aba{% if forloop.first %} on{% endif %}" data-i="{{ forloop.index0 }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-        <img src="{{ p.imagens.first.imagem | relative_url }}" alt="" loading="lazy" decoding="async">
+        {% include mini.html src=p.imagens.first.imagem %}
         <span><b>{{ p.nome | escape }}</b><small>{{ p.credito | escape }}</small></span>
       </button>
       {%- endfor %}

@@ -49,6 +49,9 @@ Ele guarda o contexto do projeto e o jeito de trabalhar combinado com a Laís, p
   Ao criar campo novo no YAML, crie também o campo no painel.
 - `admin/orcamento/` e `admin/moradores/`: PDFs de orçamento e proposta montados no navegador a partir do painel.
 - `/prompt/` é gerado pelo repositório `arqlais/prompt` (script de lá). **Não edite aqui**: edite lá.
+- `assets/mini/` e `assets/medio/`: versões leves das imagens (quadradinhos e capas dos cartões), feitas por
+  `node ferramentas/montar.mjs && python3 ferramentas/minis.py`. Imagem nova sem versão leve usa a original sozinha;
+  rode o script de vez em quando (ou ao trocar uma imagem mantendo o mesmo nome).
 - `versao.json` e `assets/pdf/info.json`: o painel usa para saber quando a publicação terminou.
 
 ## Portfólio em PDF (`portfolio-pdf.html` + `assets/css/pdf.css` + `_data/pdf.yml`)
