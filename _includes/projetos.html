@@ -17,7 +17,8 @@
     </div>
     {%- else %}
     <div class="card-img">
-      <img src="{{ p.capa | default: capa.imagem | relative_url }}" alt="{{ p.nome | escape }}" loading="lazy" decoding="async">
+      {%- assign im_capa = p.capa | default: capa.imagem %}
+      <img src="{{ im_capa | replace: 'assets/img/', 'assets/medio/' | relative_url }}" data-mini alt="{{ p.nome | escape }}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('/assets/medio/','/assets/img/')">
       {%- if p.imagens.size > 1 %}<span class="count glass">{% include icone.html nome="fotos" %}{{ p.imagens.size }}</span>{% endif %}
     </div>
     {%- endif %}

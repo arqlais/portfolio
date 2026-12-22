@@ -1,0 +1,2 @@
+{%- comment -%} Miniatura leve (assets/mini, até 480 px). Sem miniatura ainda, abre a original. {%- endcomment -%}
+<img src="{{ include.src | replace: 'assets/img/', 'assets/mini/' | relative_url }}" data-mini alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('/assets/mini/','/assets/img/')">

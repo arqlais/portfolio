@@ -2,6 +2,6 @@
 {%- assign fotos = include.fotos | strip | split: '|' -%}
 <a class="row" href="{{ include.link | append: include.link2 | relative_url }}">
   <span class="row-t"><b>{{ include.titulo | escape }}</b><small>{{ include.info | escape }}</small></span>
-  <span class="stack{% if include.redondo == 'sim' %} is-round{% endif %}{% if include.inteira == 'sim' %} is-fit{% endif %}">{% for f in fotos %}{% assign f2 = f | strip %}{% if f2 != '' %}<img src="{{ f2 | relative_url }}" alt="" decoding="async">{% endif %}{% endfor %}</span>
+  <span class="stack{% if include.redondo == 'sim' %} is-round{% endif %}{% if include.inteira == 'sim' %} is-fit{% endif %}">{% for f in fotos %}{% assign f2 = f | strip %}{% if f2 != '' %}{% include mini.html src=f2 %}{% endif %}{% endfor %}</span>
   <span class="row-go">{% include icone.html nome="seta2" %}</span>
 </a>
