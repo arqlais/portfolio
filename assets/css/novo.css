@@ -1993,3 +1993,11 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 .sec-split .split-rail .rail.mais-esq.mais-dir{-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.6) 30px,#000 64px,#000 calc(100% - 64px),rgba(0,0,0,.6) calc(100% - 30px),transparent 100%)!important}
 /* book: texto e botão alinhados, com respiro antes do antes e depois */
 #book .bk-abrir{justify-content:flex-start;margin:12px 0 40px}
+/* o serviço da avaliação aparece inteiro, e a chamada fica no centro também no celular */
+.aval-trilha .aval-feito{white-space:normal;overflow:visible;text-overflow:clip}
+.avals:has(.avals-faixas) > .eyebrow{display:block;text-align:center}
+.aval-trilha{align-items:stretch!important}
+.aval-trilha .aval{height:auto!important}
+.aval-trilha .aval-balao blockquote{display:block!important;-webkit-line-clamp:none;max-height:none!important;overflow:visible!important}
+
+@media (max-width:759px){.aval-trilha .aval{flex-basis:288px!important;width:288px!important}}
