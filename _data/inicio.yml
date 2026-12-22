@@ -39,7 +39,7 @@ faixa_rolante:
   - "projeto executivo"
   - "render com IA"
   - "book de vendas"
-  - "modelagem 3d"
+  - "modelagem 3D"
   - "mapas urbanos"
   - "pranchas e monografia"
   - "slides de TCC"
@@ -118,8 +118,8 @@ servicos_destaque:
     - {nome: "elétrica", icone: "raio", imagem: "/assets/img/nichos/capa-eltrica.webp"}
     - {nome: "hidráulica", icone: "gota", imagem: "/assets/img/nichos/capa-hidrulica.webp"}
     - {nome: "iluminação e forro", icone: "lampada", imagem: "/assets/img/nichos/capa-iluminaoeforro.webp"}
-    - {nome: "paginação", icone: "grade", imagem: "/assets/img/nichos/capa-paginao.webp"}
     - {nome: "executivo", icone: "cota", imagem: "/assets/img/nichos/capa-executivo.webp"}
+    - {nome: "paginação", icone: "grade", imagem: "/assets/img/nichos/capa-paginao.webp"}
 servicos_lista:
   - {titulo: "detalhamento e executivo", para: ["profissionais"], imagem: "/assets/img/inicio/sv-detalh.webp", link: "/arquitetos/#detalhamento"}
   - {titulo: "render com IA", para: ["profissionais", "estudantes"], imagem: "/assets/img/compare/natasha-01-ia.webp", link: "/arquitetos/#ia"}
