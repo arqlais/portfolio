@@ -2005,3 +2005,20 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 /* aviso de prazo embaixo do passo a passo */
 .como-nota{margin:22px auto 0;max-width:62ch;font-size:13px;line-height:1.55;text-align:center;color:#6b7680;text-wrap:balance}
 @media (max-width:1023px){.como-nota{margin-top:16px;text-align:left}}
+
+/* início: miniaturas lado a lado, no mesmo tamanho; ao passar o mouse, a foto cresce e as outras acompanham */
+.idx-wrap .stack{gap:6px}
+.idx-wrap .stack img{width:44px;height:50px;margin-left:0;border:0;border-radius:11px;transition:transform .35s var(--ease),box-shadow .35s}
+.idx-wrap .stack.is-fit img{border:0;padding:4px;background:#fff}
+.idx-wrap .stack.is-round img{width:44px;height:44px;border-radius:50%}
+.idx.idx-entra .stack img{animation-fill-mode:backwards}
+@media (min-width:760px){
+  .idx-wrap .stack{gap:8px}
+  .idx-wrap .stack img{width:62px;height:70px;border-radius:13px}
+  .idx-wrap .stack.is-round img{width:62px;height:62px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .idx-wrap .row:hover .stack img,.idx-wrap .row:hover .stack img:nth-child(1),.idx-wrap .row:hover .stack img:nth-child(3){transform:translateY(-3px)}
+  .idx-wrap .row .stack:hover img,.idx-wrap .row .stack:hover img:nth-child(1),.idx-wrap .row .stack:hover img:nth-child(3){transform:scale(.94)}
+  .idx-wrap .row .stack:hover img:hover,.idx-wrap .row .stack:hover img:hover:nth-child(1),.idx-wrap .row .stack:hover img:hover:nth-child(3){transform:scale(1.2);position:relative;z-index:2;box-shadow:0 8px 18px rgba(62,77,89,.22)}
+}
