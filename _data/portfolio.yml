@@ -18,6 +18,12 @@ imagens:
   - imagem: /assets/img/gallery/g09.jpg
     projeto: Lucas Oliveira
     tipo: vray
+  - imagem: /assets/img/gallery/g32.jpg
+    projeto: Natasha V.
+    tipo: ia
+  - imagem: /assets/img/gallery/g11.jpg
+    projeto: Laís Vieira
+    tipo: vray
   - imagem: /assets/img/ia/terra-08.webp
     projeto: Residencial Terra Vitta
     tipo: ia
@@ -25,12 +31,6 @@ imagens:
       x: 39
       y: 50
       zoom: 1
-  - imagem: /assets/img/gallery/g11.jpg
-    projeto: Laís Vieira
-    tipo: vray
-  - imagem: /assets/img/gallery/g32.jpg
-    projeto: Natasha V.
-    tipo: ia
   - imagem: /assets/img/gallery/g03.jpg
     projeto: Natasha V.
     tipo: ia
@@ -46,13 +46,10 @@ imagens:
   - imagem: /assets/img/gallery/g14.jpg
     projeto: Natasha V.
     tipo: ia
-  - imagem: /assets/img/ia/terra-05.webp
+  - imagem: /assets/img/ia/terra-13.webp
     projeto: Residencial Terra Vitta
     tipo: ia
   - imagem: /assets/img/ia/terra-12.webp
-    projeto: Residencial Terra Vitta
-    tipo: ia
-  - imagem: /assets/img/ia/terra-13.webp
     projeto: Residencial Terra Vitta
     tipo: ia
   - imagem: /assets/img/ia/terra-21.webp
@@ -120,4 +117,7 @@ imagens:
     tipo: vray
   - imagem: /assets/img/gallery/g30.jpg
     projeto: Natasha V.
+    tipo: ia
+  - imagem: /assets/img/ia/terra-05.webp
+    projeto: Residencial Terra Vitta
     tipo: ia
