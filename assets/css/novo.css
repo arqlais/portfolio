@@ -2009,3 +2009,6 @@ html body section .wrap :is(.rail,.cmp-rail).cabe > *, html body section :is(.ra
 
 /* início: a entrada das miniaturas não pode travar a animação de passar o mouse */
 .idx.idx-entra .stack img{animation-fill-mode:backwards}
+
+/* tablet: título e texto na mesma coluna, os dois à esquerda */
+@media (min-width:701px) and (max-width:1023px){.sec-head:not(.sec-ia .sec-head)>p{justify-self:start;text-align:left}}

@@ -81,7 +81,7 @@
         <li class="tl-i"><span class="tl-ic">{% include icone.html nome=e.icone %}</span><div><b>{{ e.titulo | escape }}</b><span>{{ e.texto | escape }}</span></div></li>
         {%- endfor %}
       </ol>
-      {%- if cf.nota %}
+      {%- if cf.nota and cf.nota != '' %}
       <p class="como-nota">{{ cf.nota | escape }}</p>
       {%- endif %}
     </section>
